@@ -5,331 +5,218 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
   <meta name="color-scheme" content="dark">
-  <title>BAKH · Мануал редактора</title>
+  <title>BAKH · Мануал редактора (офлайн)</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:;">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23141518%22%2F%3E%3Cpath%20d%3D%22M16%204%2028%2016%2016%2028%204%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23a9cbff%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.5%22%20fill%3D%22%23a9cbff%22%2F%3E%3C%2Fsvg%3E%0A">
+  <link rel="icon" href="data:image/png;base64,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" type="image/png">
   <style>
-
-:root{color-scheme:dark;--bg:#141518;--side:#181a1f;--panel:#1b1e23;--line:#343942;--text:#f2f4f8;--muted:#a9b0bd;--accent:#a9cbff;--focus:#8fbaff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--pad:clamp(20px,4.4vw,70px)}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-a{color:inherit;text-underline-offset:.2em}
-button{color:inherit}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-main:focus{outline:none}
-h1,h2,h3,p,figure{margin:0}
-.skip{position:absolute;top:.5rem;left:.5rem;z-index:5;transform:translateY(-180%);background:var(--bg);padding:.5rem 1rem}
-.skip:focus{transform:none}
-.top{border-bottom:1px solid var(--line);background:#15171b}
-.top-inner{min-height:68px;max-width:1450px;margin:auto;padding:10px var(--pad);display:flex;align-items:center;gap:12px}
-.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;min-height:42px}
-.mark{width:24px;height:24px;color:var(--accent);flex:none}
-.logo{font:800 1.25rem/1 var(--mono);letter-spacing:.1em}
-.brand-label{font-size:.875rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
-.actions{margin-left:auto;display:flex;gap:8px;align-items:center}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 13px;border:1px solid var(--line);border-radius:5px;background:#232730;color:var(--text);text-decoration:none;font-size:.875rem;font-weight:650;cursor:pointer;text-align:center}
-.button:hover{background:#2c3442;border-color:#637b9b}
-.button.primary{background:#b6d2fb;border-color:#b6d2fb;color:#121d2e}
-.button.primary:hover{background:#d3e4ff}
-.button.subtle{background:transparent}
-.button.danger{color:#ffb7bb}
-.button:disabled{opacity:.52;cursor:wait}
-.menu-button{display:none}
-.layout{display:grid;grid-template-columns:244px minmax(0,1fr);max-width:1450px;margin:auto;min-height:calc(100vh - 69px);padding-inline:var(--pad)}
-#side{border-right:1px solid var(--line);padding:30px 18px 34px 0}
-#lessons{position:sticky;top:24px;max-height:calc(100dvh - 42px);overflow:auto;padding:4px}
-#lessons ul{padding:0;margin:0;list-style:none}
-.nav-link{display:block;color:var(--muted);text-decoration:none;padding:8px 10px;border-left:2px solid transparent;font-size:.9rem;line-height:1.35;min-height:38px;overflow-wrap:anywhere}
-.nav-link:hover{background:#21252c;color:var(--text)}
-.nav-link[aria-current=page]{color:var(--accent);background:#202a38;border-left-color:#9ac1ff}
-.nav-group{margin-top:24px}
-.nav-label{color:var(--text);padding:0 10px 8px;font-size:.875rem;font-weight:700}
-main{width:100%;max-width:1000px;padding:clamp(32px,5.5vw,76px) 0 72px clamp(26px,5.3vw,86px);min-width:0}
-.chapter-head{padding-bottom:25px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.eyebrow{font:650 .875rem/1.3 var(--mono);color:var(--accent);margin-bottom:12px}
-h1{font-size:clamp(2rem,4.8vw,3.8rem);line-height:1.05;letter-spacing:-.043em;font-weight:760;overflow-wrap:anywhere}
-.lead{margin-top:16px;max-width:64ch;color:var(--muted)}
-h2{font-size:1.36rem;line-height:1.26;letter-spacing:-.017em;overflow-wrap:anywhere}
-h3{font-size:1.07rem;line-height:1.4;overflow-wrap:anywhere}
-.catalog-section+.catalog-section{margin-top:38px}
-.catalog-section>p{margin-top:7px}
-.catalog{list-style:none;padding:0;margin:13px 0 0;border-top:1px solid var(--line)}
-.catalog-row{display:flex;align-items:center;gap:14px;padding:15px 11px 15px 7px;border-bottom:1px solid var(--line);text-decoration:none}
-.catalog-row:hover{background:var(--panel)}
-.catalog-row:hover h3{color:var(--accent)}
-.catalog-row p{margin-top:3px;overflow-wrap:anywhere}
-.num{flex:0 0 2.45rem;font:600 .93rem/1.45 var(--mono);color:var(--accent);align-self:flex-start;padding-top:2px}
-.muted,.hint,.step-count,figcaption{color:var(--muted)}
-.step-count{white-space:nowrap;margin-left:auto;font:.875rem/1.4 var(--mono)}
-.catalog-row .muted,.hint{font-size:.875rem}
-.back{display:inline-block;margin-bottom:18px;color:var(--accent);font-size:.9rem}
-.steps{padding:0;margin:0;list-style:none}
-.step{display:grid;grid-template-columns:2.45rem minmax(0,1fr);gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
-.step:first-child{padding-top:1px}
-.step-text{margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}
-.media{margin-top:14px}
-.media img,.media video{display:block;max-width:100%;max-height:min(65vh,600px);border:1px solid var(--line);border-radius:5px;background:#0d0e10}
-.media video{width:100%;height:auto}
-figcaption{margin-top:6px;overflow-wrap:anywhere}
-.media-link{display:inline-block;color:var(--accent);margin-top:10px}
-.next{margin-top:24px}
-.author{display:grid;gap:16px}
-.editor-top{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(180px,.5fr)}
-.field{display:grid;gap:6px;min-width:0}
-.field-label{color:var(--text);font-size:.9rem;font-weight:660}
-.field input,.field textarea,.field select{background:#13151a;color:var(--text);border:1px solid #49515d;border-radius:4px;padding:9px 10px;width:100%;min-width:0}
-.field textarea{resize:vertical;min-height:80px}
-.field select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#b5c5df 50%),linear-gradient(135deg,#b5c5df 50%,transparent 50%);background-position:calc(100% - 17px) 53%,calc(100% - 12px) 53%;background-size:5px 5px;background-repeat:no-repeat}
-.step-editor{border:1px solid var(--line);background:var(--panel);border-radius:6px;margin:0;padding:14px;min-inline-size:0;display:grid;gap:11px}
-.step-editor legend{padding:0 6px;color:var(--accent);font:650 .9rem var(--mono)}
-.inline-actions,.edit-footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.edit-footer{border-top:1px solid var(--line);padding-top:16px}
-.file-button{position:relative}
-.file-button:focus-within{outline:2px solid var(--focus);outline-offset:3px}
-.file-button input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.file-button:has(input:disabled){opacity:.52;cursor:wait}
-.notice{position:fixed;bottom:18px;right:var(--pad);left:auto;z-index:3;max-width:min(440px,calc(100% - 40px));border:1px solid #637b9b;background:#202a38;border-radius:6px;padding:10px 14px;box-shadow:0 8px 28px #0005;font-size:.95rem}
-.notice.error{background:#3e252c;border-color:#9e616f}
-.no-script{padding:1rem}
-@media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}}
-@media(max-width:660px){
-  .layout{display:block}
-  #side{display:none;padding:12px 0;border-right:0;border-bottom:1px solid var(--line)}
-  #side.opened{display:block} #lessons{position:static;max-height:unset}
-  .menu-button{display:inline-flex}
-  .top-inner{gap:7px;min-height:58px;flex-wrap:wrap}
-  .top-inner .button{padding-inline:8px;min-height:40px}
-  .brand{gap:6px}.brand-label{display:none}.mark{width:19px;height:19px}.logo{font-size:1.08rem}
-  main{padding:34px 0 58px}
-  .chapter-head{padding-bottom:19px;margin-bottom:22px}
-  .catalog-row{gap:9px;padding-inline:0}.catalog-row .num{flex-basis:1.9rem}
-  .step-count{display:none}
-  .step{grid-template-columns:1.7rem minmax(0,1fr)}
-  .editor-top{grid-template-columns:1fr}
-  .notice{left:var(--pad);right:var(--pad);max-width:none;bottom:12px}
+/* BAKH MonoTerminal — use the editor's palette without copying its panels. */
+:root {
+  color-scheme: dark;
+  --color-primary: #414141;
+  --color-bg: #101010;
+  --color-surface: #151515;
+  --font-heading: Menlo, Consolas, "Liberation Mono", monospace;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 2px;
+  --spacing-base: 4px;
+  --bar: #222;
+  --line: #454545;
+  --ink: #f0f0f0;
+  --meta: #a0a0a0;
+  --hover: #2d2d2d;
+  --danger: #ff7e86;
+  --gutter: clamp(16px, 5vw, 32px);
 }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--color-bg); color: var(--ink); font: 1rem/1.6 var(--font-body); }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: var(--ink); text-decoration-color: var(--meta); text-underline-offset: .2em; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible, .file-button:focus-within { outline: 1px solid var(--ink); outline-offset: 2px; }
+main:focus { outline: none; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-heading); overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.2; letter-spacing: -.025em; }
+h2 { font-size: 1.25rem; line-height: 1.35; letter-spacing: -.025em; }
+h3 { font-size: 1.0625rem; line-height: 1.4; }
 
+.skip { position: absolute; top: 8px; left: 8px; z-index: 2; transform: translateY(-150%); padding: 10px 16px; background: var(--bar); }
+.skip:focus { transform: none; }
+.top { background: var(--bar); border-bottom: 1px solid var(--line); }
+.top-inner, main { max-width: 54rem; margin-inline: auto; padding-inline: var(--gutter); }
+.top-inner { min-height: 48px; padding-block: 2px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+.mark { flex: none; object-fit: contain; }
+.logo { font: 700 1.0625rem/1 var(--font-heading); letter-spacing: .06em; }
+.brand-label { border-inline-start: 1px solid var(--line); padding-inline-start: 8px; font: 600 .875rem/1.4 var(--font-heading); text-decoration: underline; text-decoration-color: var(--meta); }
+.brand:hover .brand-label { text-decoration-color: var(--ink); }
+.actions:empty { display: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; min-height: 44px; background: var(--color-surface); border: 1px solid var(--meta); border-radius: var(--radius); font: 700 .875rem/1.4 var(--font-heading); cursor: pointer; text-align: center; }
+.button.primary { background: var(--color-primary); }
+.button.subtle { background: transparent; border-color: var(--line); }
+.button.danger { color: var(--danger); }
+.button:hover { background: var(--hover); border-color: var(--ink); }
+.button:active { background: var(--color-primary); }
+.button:disabled { background: var(--color-surface); border-color: var(--line); color: var(--meta); cursor: wait; }
 
-/* FROZEN FOUNDATION TOKENS · BAKH MonoTerminal */
-:root{
- --color-primary:#414141;--color-accent:#0074ff;--color-bg:#101010;--color-surface:#151515;
- --font-heading:Menlo,Consolas,"Liberation Mono",monospace;--font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
- --radius:2px;--spacing-base:4px;
- --bar:#222;--line:#454545;--ink:#f0f0f0;--meta:#a0a0a0;--on:#fff;--hover:#2d2d2d;
- --playhead:#ff6596;--danger:#ff7e86;--accent-ink:#91bfff;--focus:#f0f0f0;
- --bg:var(--color-bg);--side:var(--color-surface);--panel:var(--color-surface);
- --text:var(--ink);--muted:var(--meta);--accent:var(--accent-ink);--mono:var(--font-heading)
-}
-body{font-family:var(--font-body)}
-.top{background:var(--bar);box-shadow:inset 0 1px #ffffff08}
-.top-inner{min-height:56px;padding-block:6px;max-width:1452px}
-.mark{color:var(--ink);width:24px;height:24px;vertical-align:-.125em}
-.logo{letter-spacing:.13em}
-.brand-label{font:500 .875rem/1.5 var(--mono)}
-.button{background:var(--color-surface);border:1px solid var(--line);border-radius:var(--radius);min-height:44px;padding-inline:12px;transition:background .14s cubic-bezier(.25,1,.5,1),border-color .14s cubic-bezier(.25,1,.5,1),box-shadow .14s cubic-bezier(.25,1,.5,1)}
-.button:hover{background:var(--hover);border-color:var(--meta)}
-.button:active{background:var(--color-primary);border-color:var(--ink)}
-.button.primary{background:var(--color-primary);border-color:var(--meta);color:var(--on);box-shadow:inset 0 0 0 1px #ffffff12}
-.button.primary:hover{background:var(--hover);border-color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff24}
-.button.primary:active{background:var(--color-surface);border-color:var(--ink)}
-.button.danger{color:var(--danger)}
-.button:disabled{background:var(--color-surface);color:var(--meta);border-color:var(--line)}
-.layout{grid-template-columns:244px minmax(0,1fr);align-content:start;max-width:1452px;min-height:calc(100dvh - 57px);padding-top:16px;gap:8px}
-#side,.workbench{background:var(--color-surface);border:1px solid var(--line);box-shadow:inset 0 1px #ffffff0a;min-width:0}
-#side{align-self:start;padding:0;position:sticky;top:8px}
-#lessons{position:static;max-height:calc(100dvh - 64px);padding:4px 0 12px}
-.panel-bar{min-height:36px;background:linear-gradient(180deg,var(--bar),#1d1d1d);border-bottom:1px solid var(--line);box-shadow:inset 0 1px #ffffff08;padding:0 12px;display:flex;align-items:center;font:700 .875rem/1.5 var(--mono);letter-spacing:.02em}
-.workbench .panel-bar::after{content:'';margin-left:16px;flex:1;height:9px;opacity:.62;background:repeating-linear-gradient(90deg,transparent 0 15px,var(--line) 15px 16px)}
-.nav-link{padding:9px 12px;min-height:44px;color:var(--ink)}
-.nav-link:hover{background:var(--hover)}
-.nav-link[aria-current=page]{background:var(--color-primary);color:var(--on);border-color:var(--ink)}
-.nav-label{color:var(--meta);font:700 .875rem/1.5 var(--mono);padding:6px 12px}
-.nav-group{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
-main{width:100%;max-width:980px;padding:32px clamp(16px,4vw,48px) 64px}
-.chapter-head{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:20px;position:relative}
-.chapter-head::after{content:'';position:absolute;bottom:-1px;left:0;width:38px;height:1px;background:var(--playhead)}
-.eyebrow{color:var(--meta);letter-spacing:.02em}
-h1,h2,.catalog h3{font-family:var(--font-heading)}
-h1{font-size:clamp(1.75rem,4vw,3rem);letter-spacing:-.05em;line-height:1.13}
-h2{font-size:1.23rem;letter-spacing:-.025em}
-.catalog-section+.catalog-section{margin-top:32px}
-.catalog-row{padding:12px 8px;min-height:56px;border-left:1px solid transparent;transition:background .14s cubic-bezier(.25,1,.5,1),border-color .14s cubic-bezier(.25,1,.5,1)}
-.catalog-row:hover{background:var(--hover);border-left-color:var(--ink)}
-.catalog-row:active{background:var(--color-primary)}
-.catalog-row:hover h3{color:var(--on)}
-.num{color:var(--accent-ink);font-weight:700}
-.step{position:relative;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:24px 0}
-.step:first-child{padding-top:12px}
-.step::before{content:'';position:absolute;left:34px;top:0;bottom:0;border-left:1px solid var(--line)}
-.step::after{content:'';position:absolute;left:31px;top:30px;width:7px;height:7px;transform:rotate(45deg);background:var(--color-surface);border:1px solid var(--accent-ink)}
-.step:first-child::after{top:18px}
-.step .num{grid-column:1}
-.step-copy{min-width:0}
-.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}
-.step-editor,.field input,.field textarea,.field select,.media img,.media video,.notice{border-radius:var(--radius)}
-.step-editor{background:var(--color-bg);box-shadow:inset 0 1px #ffffff0a;padding:16px}
-.step-editor legend{color:var(--ink)}
-.field input,.field textarea,.field select{background:var(--color-surface);border:1px solid var(--line);border-bottom-color:var(--meta)}
-.field input:focus,.field textarea:focus,.field select:focus{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:0}
-.notice{background:var(--bar);border:1px solid var(--meta);box-shadow:0 4px 0 #0005,inset 0 1px #ffffff12}
-.notice.error{background:var(--bar);border-color:var(--danger);color:var(--danger)}
-@media(max-width:850px){.layout{grid-template-columns:192px minmax(0,1fr)}}
-@media(max-width:660px){
- .top-inner{min-height:56px}
- .top-inner .button{min-height:44px}
- .layout{display:block;padding-top:8px;padding-inline:8px}
- #side{position:static;margin-bottom:8px}
- #lessons{max-height:unset}
- main{padding-block:24px 40px}
- .chapter-head{padding-bottom:16px;margin-bottom:16px}
- .workbench .panel-bar::after{height:7px}
- .step{gap:8px;grid-template-columns:28px minmax(0,1fr)}
- .step::before{left:25px}.step::after{left:22px}
-}
-@media(prefers-reduced-motion:reduce){.button,.catalog-row{transition:none}}
+main { padding-block: clamp(20px, 3vw, 32px) 48px; }
+.chapter-head { margin-bottom: 20px; }
+.eyebrow { margin-bottom: 8px; color: var(--meta); font: 700 .875rem/1.4 var(--font-heading); }
+.lead { margin-top: 8px; max-width: 68ch; overflow-wrap: anywhere; }
+.lead, .muted, .hint, figcaption { color: var(--meta); }
+main nav { border: 1px solid var(--line); background: var(--color-surface); }
+.catalog-section + .catalog-section { border-top: 1px solid var(--line); }
+.catalog-section > h2 { padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--line); font-size: .9375rem; letter-spacing: 0; }
+.catalog { margin: 0; padding: 0; list-style: none; }
+.catalog li + li { border-top: 1px solid var(--line); }
+.catalog-row { display: block; min-height: 44px; padding: 8px 12px; text-decoration: none; }
+.catalog-row h3 { text-decoration: underline; text-decoration-color: var(--meta); }
+.catalog-row p { margin-top: 4px; overflow-wrap: anywhere; }
+.catalog-row:hover { background: var(--hover); }
+.catalog-row:hover h3 { text-decoration-color: var(--ink); }
+.catalog-row:focus-visible { outline-offset: -1px; }
+.catalog-row:active { background: var(--color-primary); }
 
+.steps { margin: 0; padding-inline-start: 2rem; }
+.steps > li { padding-inline-start: 8px; }
+.steps > li::marker { color: var(--meta); font: 700 .9375rem var(--font-heading); }
+.steps > li + li { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px; }
+.step-text { margin-top: 8px; max-width: 72ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.next { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; margin-top: 24px; overflow-wrap: anywhere; }
+.media { margin-top: 12px; }
+.media img, .media video { display: block; max-width: 100%; max-height: min(65dvh, 600px); border: 1px solid var(--line); border-radius: var(--radius); }
+.media video { width: 100%; height: auto; background: var(--color-bg); }
+figcaption { margin-top: 4px; overflow-wrap: anywhere; }
+.media-link { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* Dock layout based on the approved MonoTerminal editor reference. */
-:root{--signal:#ff7f86;--clip-bg:#202020;--canvas-grid:#1e1e1e;--frame-gap:8px;--ruler-step:36px}
-body{background:#101010}
-.top,.layout{max-width:none;border:0}
-.top{margin:8px 8px 0;border:1px solid var(--line);background:var(--bar)}
-.top-inner{min-height:36px;max-width:none;padding:0 12px;gap:12px}
-.brand{min-height:36px}
-.brand-label{letter-spacing:.025em}
-.actions .button{min-height:26px;padding:3px 8px;font:700 .8125rem/1.35 var(--mono)}
-.layout{position:relative;display:grid;grid-template-areas:"scene inspector content" "timeline timeline timeline" "status status status";grid-template-columns:minmax(0,2.4fr) minmax(176px,.85fr) minmax(210px,1.08fr);grid-template-rows:minmax(355px,calc(100dvh - 214px)) auto auto;gap:var(--frame-gap);align-content:start;margin:0;padding:8px}
-.dock{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--color-surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}
-.workbench{grid-area:scene;background-color:var(--color-bg);background-image:linear-gradient(to right,var(--canvas-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--canvas-grid) 1px,transparent 1px);background-size:28px 28px;background-position:12px 12px}
-#side{grid-area:content;position:static;align-self:stretch}
-#inspector{grid-area:inspector} #timeline{grid-area:timeline}
-.panel-bar{min-height:26px;padding:3px 8px;border-color:#393939;background:var(--bar);justify-content:space-between;gap:6px;line-height:1.28;font-size:.81rem;box-shadow:none}
-.panel-meta{font-size:.7rem;letter-spacing:.025em;color:var(--meta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.workbench .panel-bar::after{display:none}
-.dock-body,#lessons{min-height:0;overflow:auto;max-height:none;padding:0;scrollbar-color:#555 #1b1b1b}
-main{width:100%;margin-inline:auto;max-width:880px;overflow:auto;scrollbar-color:#555 #1b1b1b;min-height:0;padding:24px clamp(16px,3vw,40px) 36px;background:linear-gradient(to right,#101010e0 0%,#101010f2 26%,#101010f2 74%,#101010e0 100%)}
-.chapter-head{margin-bottom:18px;padding-bottom:16px}
-.chapter-head::after{display:none}
-h1{font-size:clamp(1.45rem,2.55vw,2.55rem);line-height:1.15;letter-spacing:-.04em}
-.eyebrow{font-size:.75rem;margin-bottom:8px}
-.lead{margin-top:10px;line-height:1.5}
-h2{font-size:1.07rem}
-.back{font:.81rem/1.2 var(--mono);min-height:26px;margin:0 0 14px}
-.catalog-section+.catalog-section{margin-top:20px}
-.catalog-section>p{margin-top:4px;font-size:.9rem}
-.catalog{margin-top:8px}
-.catalog-row{padding:9px 5px;min-height:44px;background:#151515ba}
-.catalog-row h3{font-size:.91rem}
-.catalog-row p,.step-count{font-size:.78rem}
-.catalog-row .num{font-size:.85rem;color:var(--ink);flex-basis:1.9rem}
-.step{padding:16px 0;scroll-margin-top:12px}
-.step:first-child{padding-top:8px}
-.step::after{top:22px;border-color:var(--ink)}
-.step:first-child::after{top:14px}
-.step.current::after{background:var(--ink);border-color:var(--ink)}
-.step.current .num{color:var(--ink)}
-.step-text{font-size:1rem}
-.step:focus{outline:none}
-.step:focus-visible .step-copy{outline:1px solid var(--focus);outline-offset:3px}
-.nav-link{padding:7px 10px 7px 22px;min-height:31px;border-left:0;border-bottom:1px solid #252525;font:500 .84rem/1.4 var(--mono)}
-#lessons>.nav-link{padding-left:10px;margin-bottom:4px}
-.nav-link[aria-current=page]{box-shadow:inset 0 1px #ffffff23,inset 0 -1px #ffffff23;border-bottom-color:#636363}
-.nav-group{border-top:1px solid #353535;margin-top:3px;padding:0}
-.nav-label{list-style:none;padding:8px 10px;border-bottom:1px dashed var(--line);font-size:.82rem;color:var(--ink);cursor:pointer}
-.nav-label::marker,.nav-label::-webkit-details-marker{display:none}
-.nav-label::before{content:'▸';margin-right:8px;color:var(--ink)}
-.nav-group[open] .nav-label::before{content:'▾'}
-.nav-label:hover{background:var(--hover)}
-.inspector-line{border-bottom:1px dashed var(--line);font:700 .83rem/1.4 var(--mono);padding:8px 10px}
-.inspector-line::before{content:'▾';margin-right:8px}
-.inspector-data{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:0 8px;padding:7px 2px;border-bottom:1px dashed var(--line);font:.77rem/1.35 var(--mono)}
-.inspector-value{color:var(--on);text-align:right}
-.inspector-note{margin:12px 10px;color:var(--meta);font-size:.81rem;line-height:1.5}
-.inspector-step{width:100%;display:flex;align-items:center;gap:8px;padding:7px 8px;min-height:31px;background:transparent;border:0;border-bottom:1px dashed #353535;text-align:left;font:600 .79rem/1.35 var(--mono);cursor:pointer}
-.inspector-step:hover{background:var(--hover)}
-.inspector-step[aria-current=step]{background:var(--color-primary);box-shadow:inset 0 1px #ffffff25,inset 0 -1px #ffffff25}
-.key-diamond{display:inline-block;flex:none;width:7px;height:7px;margin:0 3px;transform:rotate(45deg);border:1px solid var(--ink)}
-[aria-current=step] .key-diamond{background:var(--ink)}
-#timeline-body{overflow:auto;scrollbar-color:#555 #1b1b1b}
-.track{display:grid;grid-template-columns:68px minmax(0,1fr);min-height:34px;border-bottom:1px solid #353535}
-.track:last-child{border-bottom:0}
-.track-name{display:flex;align-items:center;padding:0 6px;border-right:1px solid var(--line);font:700 .77rem/1.35 var(--mono);background:var(--bar)}
-.lane{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(108px,1fr);overflow-x:auto;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--ruler-step) - 1px),#242424 calc(var(--ruler-step) - 1px) var(--ruler-step));padding:4px 6px;gap:4px;scrollbar-color:#555 #1b1b1b}
-.clip{min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:5px;min-height:27px;padding:4px 6px;color:var(--ink);background:var(--clip-bg);border:1px solid var(--line);border-radius:1px;font:700 .76rem/1.3 var(--mono);text-decoration:none;text-align:left;overflow-wrap:anywhere;cursor:pointer}
-.clip:hover,.tick:hover{background:var(--hover);border-color:var(--meta)}
-.clip[aria-current=step]{background:var(--color-primary);border-color:var(--ink)}
-.clip-number,.media-mark{color:var(--meta);font:.68rem/1 var(--mono)}
-.media-mark{margin-left:auto}
-.ruler{min-height:26px}
-.ruler .lane{padding-block:0;align-items:stretch}
-.tick{position:relative;background:transparent;color:var(--meta);border:0;border-left:1px solid var(--line);font:.73rem/1.1 var(--mono);text-align:left;padding:4px 6px;cursor:pointer}
-.tick[aria-current=step]{color:var(--on);border-left:1px solid var(--signal)}
-.tick[aria-current=step]::before{content:'';position:absolute;top:0;left:-4px;width:0;height:0;border:4px solid transparent;border-top:6px solid var(--signal)}
-.status-strip{grid-area:status;display:flex;justify-content:space-between;gap:8px;background:var(--bar);border:1px solid var(--line);padding:2px 8px;color:var(--ink);font:650 .7rem/1.5 var(--mono)}
-.layout.editing{grid-template-areas:"scene inspector content" "status status status";grid-template-rows:minmax(355px,calc(100dvh - 110px)) auto}
-@media(min-width:930px){#lessons{max-height:none}}
-@media(max-width:929px){
- .layout,.layout.editing{grid-template-areas:"scene content" "inspector content" "timeline timeline" "status status";grid-template-columns:minmax(0,1fr) minmax(175px,28%);grid-template-rows:auto}
- .layout.editing{grid-template-areas:"scene content" "inspector content" "status status"}
- main{max-width:720px;overflow:visible}
- #side{align-self:start}
-}
-@media(max-width:650px){
- .top-inner{gap:7px;min-height:44px;padding-inline:8px}
- .actions .button,.menu-button{font-size:.8rem;min-height:44px}
- .brand{min-height:44px}
- .brand .mark{width:18px;height:18px}
- .layout,.layout.editing{grid-template-areas:"content" "scene" "inspector" "timeline" "status";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding:6px}
- .layout.editing{grid-template-areas:"content" "scene" "inspector" "status"}
- #side{display:none;padding:0}
- #side.opened{display:grid}
- main{padding:18px 12px 26px}
- .nav-link,.nav-label,.inspector-step,.clip,.tick{min-height:44px}
- .clip{min-width:112px}
- .track{grid-template-columns:52px minmax(0,1fr)}
- .lane{scrollbar-width:thin}
- .inspector-data{font-size:.82rem}
+.author, .editor-top, .field { display: grid; }
+.author { gap: 16px; justify-items: start; }
+.author > :not(.button) { width: 100%; }
+.editor-top { gap: 12px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.field { gap: 4px; min-width: 0; }
+.field-label { font-size: .9375rem; font-weight: 650; }
+.field input, .field textarea, .field select { min-height: 44px; width: 100%; min-width: 0; padding: 8px 12px; background: var(--color-surface); border: 1px solid var(--meta); border-radius: var(--radius); }
+.field textarea { resize: vertical; }
+.step-editor { display: grid; gap: 12px; min-inline-size: 0; margin: 0; padding: 12px; border: 1px solid var(--line); }
+.step-editor legend { padding-inline: 8px; font: 700 .9375rem var(--font-heading); }
+.inline-actions, .edit-footer { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--spacing-base)); }
+.edit-footer { border-top: 1px solid var(--line); padding-top: 16px; }
+.hint { font-size: .875rem; overflow-wrap: anywhere; }
+.file-button { position: relative; }
+.file-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-button:has(input:disabled) { opacity: .6; }
+.file-button input:disabled { cursor: wait; }
+.notice { position: fixed; bottom: 16px; right: var(--gutter); z-index: 1; max-width: min(440px, calc(100% - 2 * var(--gutter))); padding: 8px 12px; background: var(--bar); border: 1px solid var(--meta); border-radius: var(--radius); overflow-wrap: anywhere; }
+.notice.error { color: var(--danger); border-color: var(--danger); }
+.no-script { padding: 16px var(--gutter); }
+@media (max-width: 640px) {
+  .editor-top { grid-template-columns: 1fr; }
 }
 
 </style>
-  <!-- Не требует сервера или подключения к интернету. -->
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
-  <header class="top" data-ai-id="bakh-toolbar">
+  <header class="top" data-ai-id="manual-header">
     <div class="top-inner">
-      <a class="brand" href="#/" aria-label="BAKH: оглавление">
-        <svg aria-hidden="true" class="mark" viewBox="0 0 32 32"><path d="M16 3 29 16 16 29 3 16Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
-        <span class="logo">BAKH</span><span class="brand-label">Мануал · локально</span>
+      <a class="brand" href="#/">
+        <img class="mark" src="data:image/png;base64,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" width="24" height="24" alt="">
+        <span class="logo">BAKH</span><span class="brand-label">Все уроки</span>
       </a>
       <div id="actions" class="actions"></div>
-      <button class="button menu-button" type="button" id="toggle-menu" aria-expanded="false" aria-controls="side">Уроки</button>
     </div>
   </header>
-  <div class="layout">
-    <div class="workbench dock" data-ai-id="manual-workbench">
-      <div class="panel-bar"><span class="dock-caption">[ урок ]</span><span id="scene-label" class="panel-meta">BAKH / мануал</span></div>
-      <main id="main" tabindex="-1"><h1>Мануал BAKH</h1><p class="lead">Загружаю уроки…</p></main>
-    </div>
-    <aside id="inspector" class="dock" aria-label="Инспектор урока" data-ai-id="manual-inspector">
-      <div class="panel-bar"><span class="dock-caption">[ инспектор ]</span></div>
-      <div id="inspector-body" class="dock-body"></div>
-    </aside>
-    <aside id="side" class="dock" data-ai-id="manual-sidebar">
-      <div class="panel-bar"><span class="dock-caption">[ содержание ]</span></div>
-      <nav id="lessons" class="dock-body" aria-label="Уроки" hidden></nav>
-    </aside>
-    <section id="timeline" class="dock" aria-label="Таймлайн уроков" data-ai-id="manual-timeline" hidden>
-      <div class="panel-bar"><span class="dock-caption">[ таймлайн ]</span><span id="timeline-label" class="panel-meta">порядок уроков</span></div>
-      <div id="timeline-body"></div>
-    </section>
-    <div id="view-status" class="status-strip" data-ai-id="manual-status"><span>◆ BAKH editor manual / OFFLINE</span><span id="step-status"></span></div>
-  </div>
+  <main id="main" tabindex="-1" data-ai-id="manual-content">
+    <h1>Мануал BAKH</h1><p class="lead">Загружаются уроки…</p>
+  </main>
   <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
   <noscript><p class="no-script">Включи JavaScript для просмотра уроков и загрузки медиа.</p></noscript>
 <script>
+'use strict';
+const q = (s) => document.querySelector(s);
+const create = (tag, cls, txt) => {
+  const x = document.createElement(tag);
+  if (cls) x.className = cls;
+  if (txt !== undefined) x.textContent = txt;
+  return x;
+};
+function link(text, href, cls) { const a = create('a', cls, text); a.href = href; return a; }
+const main = q('#main');
+const sections = {basics:'Первые шаги', advanced:'Продвинутая работа'};
+const home = () => '#/';
+const lessonUrl = (id) => '#/lesson/' + id;
+const findLesson = (lessons) => lessons.find((item) => location.hash.split('/')[2] === item.id);
+function heading(title, lead, label) {
+  const head = create('header','chapter-head');
+  if (label) head.append(create('p','eyebrow',label));
+  head.append(create('h1',null,title));
+  if (lead) head.append(create('p','lead',lead));
+  return head;
+}
+function showHome(lessons) {
+  main.append(heading('Мануал BAKH', 'Уроки по редактору уровней: от первого объекта до композиций и выражений.'));
+  if (!lessons.length) {
+    main.append(create('p','muted','Уроков пока нет.'));
+    return;
+  }
+  const catalog = create('nav');
+  catalog.setAttribute('aria-label','Уроки');
+  for (const [id,label] of Object.entries(sections)) {
+    const entries = lessons.filter((x)=>x.section===id);
+    if (!entries.length) continue;
+    const group = create('section','catalog-section');
+    const list = create('ul','catalog');
+    for (const lesson of entries) {
+      const li = create('li');
+      const a = link('',lessonUrl(lesson.id),'catalog-row');
+      a.append(create('h3',null,lesson.title));
+      if (lesson.intro) a.append(create('p','muted',lesson.intro));
+      li.append(a); list.append(li);
+    }
+    group.append(create('h2',null,label),list);
+    catalog.append(group);
+  }
+  main.append(catalog);
+}
+function mediaBlock(m, title, src) {
+  if (!src) return create('p','hint','Файл недоступен в этой версии.');
+  const isVideo = m.type.startsWith('video/');
+  const figure = create('figure','media');
+  const media = create(isVideo?'video':'img');
+  if (isVideo) {
+    media.controls = true; media.playsInline = true; media.preload = 'metadata';
+    media.setAttribute('aria-label',m.caption || title);
+  } else {
+    media.loading = 'lazy'; media.decoding = 'async'; media.alt = m.caption || title;
+  }
+  media.src = src;
+  figure.append(media);
+  if (m.caption) figure.append(create('figcaption',null,m.caption));
+  media.addEventListener('error',()=>figure.append(link('Открыть файл отдельно',src,'media-link')), { once:true });
+  return figure;
+}
+function showLesson(lesson, lessons, mediaUrl) {
+  main.append(heading(lesson.title,lesson.intro,sections[lesson.section]));
+  const order = create('ol','steps');
+  for (const step of lesson.steps) {
+    const row = create('li');
+    row.append(create('h2',null,step.title),create('p','step-text',step.body));
+    if (step.media) row.append(mediaBlock(step.media,step.title,mediaUrl(step.media.key)));
+    order.append(row);
+  }
+  main.append(order);
+  const local = lessons.filter((x)=>x.section===lesson.section);
+  const next = local[local.findIndex((x)=>x.id===lesson.id)+1];
+  if (next) main.append(link('Следующий урок: ' + next.title,lessonUrl(next.id),'next'));
+}
+function renderReading(lessons, current, mediaUrl) {
+  main.replaceChildren();
+  if (current) showLesson(current,lessons,mediaUrl); else showHome(lessons);
+  window.scrollTo(0,0);
+}
+q('.skip').addEventListener('click',(e)=>{e.preventDefault();main.focus();main.scrollIntoView();});
+
 const LOCAL_SEED = [{"id":"bullet","title":"Как создать пулю","intro":"Первый объект, два ключа позиции и проверка траектории.","section":"basics","steps":[{"title":"Выбери момент появления","body":"Открой уровень в редакторе и поставь курсор на тик, с которого должна появиться пуля.","media":null},{"title":"Добавь объект","body":"Создай объект на таймлайне. Выбери простую форму или спрайт и поставь объект в начальную точку.","media":null},{"title":"Задай движение","body":"Поставь ключ Position в точке старта. Перейди на более поздний тик, перемести объект и создай второй ключ. Запусти Preview Play чуть раньше появления пули.","media":null}]},{"id":"laser","title":"Как создать лазер","intro":"Раздели предупреждение и активную фазу луча.","section":"basics","steps":[{"title":"Подготовь луч","body":"Добавь вытянутую форму и поверни её в нужном направлении. Для визуального луча можешь взять LightBeam2D как основу.","media":null},{"title":"Разметь фазы","body":"Выбери на таймлайне момент предупреждения и момент включения. До включения сделай луч тонким или полупрозрачным, после включения обозначь опасную область явно.","media":null},{"title":"Проверь опасную зону","body":"Если луч должен наносить урон, настрой коллайдер отдельно от картинки. В Preview Play проверь, что у игрока есть время отреагировать и что попадание совпадает с видимым лучом.","media":null}]},{"id":"bouncing-ball","title":"Как создать прыгающий мячик","intro":"Сделай прыжок на ключах и подстрой высоту и ритм.","section":"basics","steps":[{"title":"Создай мячик","body":"Добавь круглый объект и запомни его нижнюю точку. Она будет положением при касании пола.","media":null},{"title":"Расставь ключи","body":"Для Position поставь три ключа: касание, верхняя точка прыжка, следующее касание. Для нескольких прыжков повтори этот рисунок на таймлайне.","media":null},{"title":"Подстрой кривую","body":"Сделай движение медленнее в верхней точке и быстрее перед касанием. Проверь в превью, что мяч не проваливается ниже пола.","media":null}]},{"id":"curves","title":"Ключевые кадры и кривые","intro":"Меняй скорость анимации, не сдвигая сами ключи.","section":"advanced","steps":[{"title":"Начни с двух ключей","body":"Выбери свойство, задай значения на двух тиках и прокрути промежуток между ними.","media":null},{"title":"Сравни интерполяции","body":"Посмотри, как отличаются Linear, Bézier и Hold на одном участке. Проверь переход и точные значения на границах.","media":null}]},{"id":"compositions","title":"Композиции","intro":"Собирай повторяющиеся группы объектов в один блок.","section":"advanced","steps":[{"title":"Выдели нужные клипы","body":"Собери объекты одного паттерна в композицию. Открой её из контекстного меню, чтобы редактировать внутренний таймлайн.","media":null},{"title":"Проверь экземпляр в уровне","body":"Вернись на основной таймлайн и проверь ход времени и порядок отрисовки вместе с окружающими объектами.","media":null}]},{"id":"variables","title":"Переменные и Expressions","intro":"Связывай свойства и управляй ими из одного места.","section":"advanced","steps":[{"title":"Заведи общую переменную","body":"Создай глобальную переменную и свяжи с ней параметр объекта через Expression.","media":null},{"title":"Проверь, когда значение читается","body":"Обычное выражение может обновляться вместе с таймлайном. Если нужно зафиксировать значение с начала клипа, используй init(…) и проверь результат при переходе сразу в середину.","media":null}]}];
 
 const LOCAL_DB_NAME = 'BAKH Manual Offline v1';
@@ -422,29 +309,18 @@ async function upload(file,step) {
 
 
 'use strict';
-const q = (s) => document.querySelector(s);
-const create = (tag, cls, txt) => {
-  const x = document.createElement(tag);
-  if (cls) x.className = cls;
-  if (txt !== undefined) x.textContent = txt;
-  return x;
-};
+const actions = q('#actions'), notice = q('#notice');
 function button(txt, action, cls = 'button') {
   const b = create('button', cls, txt);
   b.type = 'button';
   b.addEventListener('click', action);
   return b;
 }
-function link(text, href, cls) { const a = create('a', cls, text); a.href = href; return a; }
-const main = q('#main'), nav = q('#lessons'), actions = q('#actions'), notice = q('#notice');
-const sections = {basics:'Первые шаги', advanced:'Продвинутая работа'};
 const maxMedia = 60 * 1024 * 1024;
 let manual, canEdit = false, draft = null, busy = false, lastRoute = '';
-let statusTimer, selectedStep = 0, selectionLesson = '';
-const openGroups = new Map(Object.keys(sections).map((id)=>[id,true]));
-const home = () => '#/';
-const lessonUrl = (id) => '#/lesson/' + id;
-const getLesson = () => manual.lessons.find((item) => location.hash.split('/')[2] === item.id);
+let statusTimer;
+const getLesson = () => findLesson(manual.lessons);
+const mediaUrl = (key) => localMediaUrls.get(key);
 function status(text, asError = false, persistent = false) {
   clearTimeout(statusTimer);
   notice.textContent = text;
@@ -453,108 +329,12 @@ function status(text, asError = false, persistent = false) {
   if (text && !persistent) statusTimer = setTimeout(() => { notice.hidden = true; }, 4800);
 }
 async function api(url, opts) { return localApi(url, opts); }
-function renderNav() {
-  nav.replaceChildren();
-  const current = getLesson();
-  const index = link('Оглавление', home(), 'nav-link');
-  if (!current) index.setAttribute('aria-current', 'page');
-  nav.append(index);
-  for (const [id,label] of Object.entries(sections)) {
-    const part = create('details','nav-group');
-    part.open = current?.section === id || openGroups.get(id);
-    part.addEventListener('toggle',()=>openGroups.set(id,part.open));
-    part.append(create('summary','nav-label',label));
-    const ul = create('ul');
-    for (const lesson of manual.lessons.filter((x) => x.section === id)) {
-      const row = create('li');
-      const a = link(lesson.title,lessonUrl(lesson.id),'nav-link');
-      if (current?.id === lesson.id) a.setAttribute('aria-current','page');
-      row.append(a);
-      ul.append(row);
-    }
-    part.append(ul);
-    nav.append(part);
-  }
-  nav.hidden = false;
-}
-function heading(label, title, lead) {
-  const head = create('header','chapter-head');
-  head.append(create('p','eyebrow',label),create('h1',null,title));
-  if (lead) head.append(create('p','lead',lead));
-  return head;
-}
-function showHome() {
-  main.append(heading('Редактор уровней', 'Мануал BAKH', 'Начни с первого объекта и проверь его в превью. Затем переходи к ключам, композициям и выражениям.'));
-  for (const [id,label] of Object.entries(sections)) {
-    const group = create('section','catalog-section');
-    const title = create('h2',null,label);
-    group.append(title);
-    if (id === 'advanced') group.append(create('p','muted','Открывай по мере необходимости: эти приёмы можно применять в любом уровне.'));
-    const list = create(id === 'basics' ? 'ol' : 'ul','catalog');
-    for (const [index,lesson] of manual.lessons.filter((x)=>x.section===id).entries()) {
-      const li = create('li');
-      const a = link('',lessonUrl(lesson.id),'catalog-row');
-      const copy = create('div');
-      if (id === 'basics') {
-        const step = create('span','num',String(index+1).padStart(2,'0'));
-        step.setAttribute('aria-hidden','true');
-        a.append(step);
-      }
-      copy.append(create('h3',null,lesson.title),create('p','muted',lesson.intro));
-      const count = create('span','step-count',lesson.steps.length + ' ' + pluralSteps(lesson.steps.length));
-      a.append(copy,count);
-      li.append(a); list.append(li);
-    }
-    group.append(list); main.append(group);
-  }
-}
-function pluralSteps(n) {
-  return n%100>=11 && n%100<=14 ? 'шагов' : n%10===1 ? 'шаг' : [2,3,4].includes(n%10) ? 'шага' : 'шагов';
-}
-function mediaBlock(m, title) {
-  const isVideo = m.type.startsWith('video/');
-  const figure = create('figure','media');
-  const media = create(isVideo?'video':'img');
-  const src = localMediaUrls.get(m.key);
-  if (!src) return create('p','hint','Файл не найден в локальном хранилище.');
-  if (isVideo) {
-    media.controls = true; media.playsInline = true; media.preload = 'metadata';
-    media.setAttribute('aria-label',m.caption || title);
-  } else {
-    media.loading = 'lazy'; media.decoding = 'async'; media.alt = m.caption || title;
-  }
-  media.src = src;
-  figure.append(media);
-  if (m.caption) figure.append(create('figcaption',null,m.caption));
-  media.addEventListener('error',()=>figure.append(link('Открыть файл отдельно',src,'media-link')), { once:true });
-  return figure;
-}
-function showLesson(lesson) {
-  main.append(link('Все уроки',home(),'back'),heading(sections[lesson.section],lesson.title,lesson.intro));
-  const order = create('ol','steps');
-  lesson.steps.forEach((s,i)=>{
-    const row = create('li','step');
-    row.id = 'step-' + i;
-    row.tabIndex = -1;
-    const number = create('span','num',String(i+1).padStart(2,'0'));
-    number.setAttribute('aria-hidden','true');
-    const content = create('div','step-copy');
-    content.append(create('h2',null,s.title),create('p','step-text',s.body));
-    if (s.media) content.append(mediaBlock(s.media,s.title));
-    row.append(number,content); order.append(row);
-  });
-  main.append(order);
-  const local = manual.lessons.filter((x)=>x.section===lesson.section);
-  const next = local[local.findIndex((x)=>x.id===lesson.id)+1];
-  if (next) main.append(link('Следующий урок: ' + next.title,lessonUrl(next.id),'button next'));
-}
 function begin(lesson) {
   draft = lesson ? structuredClone(lesson) : {
     id: 'lesson-' + crypto.randomUUID(), section:'basics', title:'', intro:'',
     steps:[{title:'',body:'',media:null,caption:''}]
   };
   draft.steps.forEach((s)=>{ s.caption = s.media?.caption || ''; });
-  if (!lesson && getLesson()?.section === 'advanced') draft.section = 'advanced';
   render();
   q('#lesson-title')?.focus();
 }
@@ -571,8 +351,8 @@ function field(name, value, onInput, spec = {}) {
   label.append(create('span','field-label',name),control);
   return label;
 }
-function showEditor() {
-  main.append(heading('Режим автора',draft.title || 'Новый урок','Заполни текст шагов. В каждый шаг можно загрузить видео, GIF или скриншот.'));
+function showEditor(current) {
+  main.append(heading(current ? 'Редактирование урока' : 'Новый урок','К каждому шагу можно прикрепить видео или изображение.'));
   const form = create('form','author');
   const top = create('div','editor-top');
   top.append(field('Название урока',draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}));
@@ -602,7 +382,7 @@ function showEditor() {
     card.append(create('p','hint',s.media ? (s.media.name || 'Медиа готово') : 'MP4, WebM, GIF, PNG, JPG или WebP. До 60 МиБ на файл.'));
     if (s.media) {
       card.append(field('Подпись к файлу',s.caption,(v)=>{s.caption=v;},{max:280}));
-      card.append(mediaBlock({...s.media,caption:s.caption},s.title || 'Медиа шага'));
+      card.append(mediaBlock({...s.media,caption:s.caption},s.title || 'Медиа шага',mediaUrl(s.media.key)));
     }
     if (draft.steps.length > 1) {
       const order = create('div','inline-actions');
@@ -626,6 +406,7 @@ function showEditor() {
   save.type='submit'; footer.append(save,button('Отмена',()=>{
     if (!confirm('Отменить правки в этом уроке?')) return;
     draft=null; render();
+    actions.querySelector('button')?.focus();
   },'button subtle'));
   form.append(footer);
   form.addEventListener('submit',(e)=>{e.preventDefault();saveLesson();});
@@ -648,124 +429,18 @@ async function saveLesson() {
     manual=await api('/api/manual',{method:'PUT',headers:{'Content-Type':'application/json','X-Manual-Edit':'1'},body:JSON.stringify({revision:manual.revision,lessons})});
     draft=null; setBusy(false);
     if (location.hash!==lessonUrl(item.id)) location.hash=lessonUrl(item.id);
-    else render();
+    else { render(); main.focus({preventScroll:true}); }
     status('Урок сохранён.');
   } catch(e) {setBusy(false);status(e.message,true,true);}
 }
-function renderPanels(lesson) {
-  const panel=q('#inspector-body');
-  const tracks=q('#timeline-body');
-  const timeline=q('#timeline');
-  const meta=q('#step-status');
-  const label=q('#timeline-label');
-  const scene=q('#scene-label');
-  panel.replaceChildren();
-  tracks.replaceChildren();
-  q('.layout').classList.toggle('editing',!!draft);
-  scene.textContent=draft ? 'режим автора' : lesson ? sections[lesson.section] : 'BAKH / мануал';
-  timeline.hidden=!!draft;
-  if (draft) {
-    panel.append(create('h2','inspector-line','Режим автора'));
-    panel.append(create('p','inspector-note','Добавляй текст и медиа в панели урока. После загрузки нажми «Сохранить урок».'));
-    meta.textContent='редактирование';
-    return;
-  }
-  if (!lesson) {
-    selectionLesson='';
-    selectedStep=0;
-    label.textContent='порядок уроков';
-    meta.textContent=manual.lessons.length + ' · уроков в мануале';
-    panel.append(create('h2','inspector-line','Мануал редактора'));
-    for (const [id,name] of Object.entries(sections)) {
-      const row=create('div','inspector-data');
-      row.append(create('span',null,name),create('span','inspector-value',String(manual.lessons.filter(x=>x.section===id).length)));
-      panel.append(row);
-    }
-    const note=create('p','inspector-note','Выбери урок в содержании или на таймлайне. Внутри урока здесь будут его шаги.');
-    panel.append(note);
-    for(const [id,name] of Object.entries(sections)) {
-      const items=manual.lessons.filter(x=>x.section===id);
-      if (!items.length) continue;
-      const line=create('div','track');
-      const short=id==='basics'?'Старт':'Приёмы';
-      const rowName=create('div','track-name',short);
-      rowName.title=name;
-      const lane=create('div','lane');
-      for(const [index,item] of items.entries()) {
-        const a=link(item.title,lessonUrl(item.id),'clip');
-        a.prepend(create('span','clip-number',String(index+1).padStart(2,'0')));
-        lane.append(a);
-      }
-      line.append(rowName,lane);
-      tracks.append(line);
-    }
-    return;
-  }
-  if (selectionLesson!==lesson.id) selectedStep=0;
-  selectionLesson=lesson.id;
-  selectedStep=Math.min(selectedStep,lesson.steps.length-1);
-  panel.append(create('h2','inspector-line','Шаги урока'));
-  const detail=create('div','inspector-data');
-  detail.append(create('span',null,'Тип'),create('span','inspector-value','Урок'));
-  panel.append(detail);
-  label.textContent='порядок шагов';
-  const ruler=create('div','track ruler');
-  const lane=create('div','lane');
-  const line=create('div','track');
-  const clips=create('div','lane');
-  const inspectorButtons=[],ticks=[],clipButtons=[];
-  const setStep=(index)=>{
-    selectedStep=index;
-    [inspectorButtons,ticks,clipButtons].forEach((list)=>list.forEach((b,i)=>{
-      if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
-    }));
-    main.querySelectorAll('.step').forEach((row,i)=>row.classList.toggle('current',i===index));
-    meta.textContent='шаг ' + (index+1) + ' / ' + lesson.steps.length;
-  };
-  const openStep=(i)=>{
-    setStep(i);
-    const target=q('#step-'+i);
-    if (!target) return;
-    if (window.matchMedia('(min-width: 930px)').matches) {
-      main.scrollTop += target.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
-    } else {
-      target.scrollIntoView({block:'start'});
-    }
-    target.focus({preventScroll:true});
-  };
-  lesson.steps.forEach((step,i)=>{
-    const n=String(i+1).padStart(2,'0');
-    const btn=button(step.title,()=>openStep(i),'inspector-step');
-    btn.prepend(create('span','key-diamond'));
-    btn.setAttribute('aria-label','Перейти к шагу '+(i+1)+': '+step.title);
-    const tick=button(n,()=>openStep(i),'tick');
-    tick.setAttribute('aria-label','Отметка шага '+(i+1));
-    const clip=button(step.title,()=>openStep(i),'clip');
-    clip.title=step.title;
-    if (step.media) clip.append(create('span','media-mark',step.media.type.startsWith('video/')?'VIDEO':step.media.type==='image/gif'?'GIF':'IMG'));
-    inspectorButtons.push(btn);ticks.push(tick);clipButtons.push(clip);
-    panel.append(btn);lane.append(tick);clips.append(clip);
-  });
-  const caption=create('div','track-name','шаг');
-  const rowName=create('div','track-name','Урок');
-  ruler.append(caption,lane);line.append(rowName,clips);
-  tracks.append(ruler,line);
-  lane.addEventListener('scroll',()=>{if(clips.scrollLeft!==lane.scrollLeft) clips.scrollLeft=lane.scrollLeft;}, {passive:true});
-  clips.addEventListener('scroll',()=>{if(lane.scrollLeft!==clips.scrollLeft) lane.scrollLeft=clips.scrollLeft;}, {passive:true});
-  setStep(selectedStep);
-}
 function render() {
-  main.replaceChildren(); actions.replaceChildren();
-  renderNav();
+  actions.replaceChildren();
   const current=getLesson();
-  if (draft) {showEditor();renderPanels(current);return;}
-  if (canEdit) {
-    if (current) actions.append(button('Редактировать',()=>begin(current)));
-    actions.append(button('+ Новый урок',()=>begin(null),'button primary'));
-  }
-  if (current) showLesson(current); else showHome();
-  renderPanels(current);
-  main.scrollTop=0;
+  if (draft) {main.replaceChildren();showEditor(current);return;}
+  if (canEdit) actions.append(current
+    ? button('Редактировать',()=>begin(current))
+    : button('+ Новый урок',()=>begin(null),'button primary'));
+  renderReading(manual.lessons,current,mediaUrl);
 }
 function navigate() {
   if (!manual) return;
@@ -773,14 +448,8 @@ function navigate() {
     history.replaceState(null,'',lastRoute || home()); return;
   }
   draft=null; lastRoute=location.hash; render();
-  q('#toggle-menu').setAttribute('aria-expanded','false');
-  q('#side').classList.remove('opened');
-  main.focus({preventScroll:true}); window.scrollTo(0,0);
+  main.focus({preventScroll:true});
 }
-q('.skip').addEventListener('click', (e)=>{e.preventDefault();main.focus();main.scrollIntoView();});
-q('#toggle-menu').addEventListener('click',(event)=>{
-  const mode=q('#side').classList.toggle('opened'); event.currentTarget.setAttribute('aria-expanded',String(mode));
-});
 window.addEventListener('hashchange',navigate);
 window.addEventListener('beforeunload',(e)=>{if(draft){e.preventDefault();e.returnValue='';}});
 async function initialize() {
@@ -789,7 +458,7 @@ async function initialize() {
     manual={revision:data.revision,lessons:data.lessons}; canEdit=data.canEdit;
     lastRoute=location.hash; render();
   } catch(e) {
-    main.replaceChildren(heading('Редактор уровней','Мануал BAKH','Не удалось загрузить уроки.'));
+    main.replaceChildren(heading('Мануал BAKH','Не удалось загрузить уроки.'));
     main.append(button('Попробовать ещё раз',initialize));
   }
 }

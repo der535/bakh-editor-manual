@@ -2,12 +2,13 @@
 import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
 const fileTypes = {
   '/':['web/index.html','text/html; charset=utf-8'],
+  '/reader.js':['web/reader.js','text/javascript; charset=utf-8'],
   '/app.js':['web/app.js','text/javascript; charset=utf-8'],
   '/site.css':['web/site.css','text/css; charset=utf-8'],
-  '/mark.svg':['web/mark.svg','image/svg+xml']
+  '/mark.png':['web/mark.png','image/png','base64']
 };
 const files={};
-for(const [url,[path,mime]] of Object.entries(fileTypes)) files[url]=[mime,await readFile(path,'utf8')];
+for(const [url,[path,mime,encoding='utf8']] of Object.entries(fileTypes)) files[url]=[mime,await readFile(path,encoding)];
 const seed=JSON.parse(await readFile('web/seed.json','utf8'));
 await mkdir('dist/server',{recursive:true});
 await mkdir('dist/.openai',{recursive:true});

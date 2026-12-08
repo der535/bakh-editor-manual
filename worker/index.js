@@ -127,7 +127,8 @@ export default {
     try {
       if ((req.method==='GET' || req.method==='HEAD') && Object.hasOwn(FILES,path)) {
         const [type,body]=FILES[path];
-        return new Response(req.method==='HEAD' ? null : body,{headers:{
+        const content=type==='image/png' ? Uint8Array.from(atob(body),c=>c.charCodeAt(0)) : body;
+        return new Response(req.method==='HEAD' ? null : content,{headers:{
           ...security,'Content-Type':type,'Cache-Control':'no-cache','Content-Security-Policy':csp
         }});
       }

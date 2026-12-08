@@ -1,6 +1,8 @@
 
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {Script} from 'node:vm';
 import {memoryBucket} from '../scripts/memory-r2.mjs';
 import worker from '../dist/server/index.js';
 const origin='https://manual.test';
@@ -15,14 +17,36 @@ test('manual serves the shell, scripts and Russian starter lessons', async()=>{
   const env=setup();
   let r=await call(env,'/');
   assert.match(r.headers.get('content-security-policy'),/script-src 'self'/);
-  assert.match(await r.text(),/Мануал BAKH/);
+  const shell=await r.text();
+  assert.match(shell,/Мануал BAKH/);
+  assert.match(shell,/<link rel="icon" href="\/mark\.png"/);
+  assert.match(shell,/<img class="mark" src="\/mark\.png"/);
+  r=await call(env,'/mark.png');
+  assert.equal(r.headers.get('content-type'),'image/png');
+  assert.deepEqual(Buffer.from(await r.arrayBuffer()),await readFile(new URL('../web/mark.png',import.meta.url)));
   r=await call(env,'/app.js');
   assert.match(await r.text(),/Добавить шаг/);
+  r=await call(env,'/reader.js');
+  assert.match(await r.text(),/Следующий урок/);
   r=await call(env,'/api/manual');
   const data=await r.json();
   assert.equal(data.canEdit,false);
   assert.deepEqual(data.lessons.slice(0,3).map(x=>x.id),['bullet','laser','bouncing-ball']);
   assert.ok(data.lessons.some(x=>x.section==='advanced'));
+});
+test('GitHub Pages build is self-contained and excludes lesson authoring',async()=>{
+  const html=await readFile(new URL('../docs/index.html',import.meta.url),'utf8');
+  const offline=await readFile(new URL('../BAKH-Manual.html',import.meta.url),'utf8');
+  const seed=JSON.parse(await readFile(new URL('../web/seed.json',import.meta.url),'utf8'));
+  const script=html.match(/<script>\n([\s\S]*?)\n<\/script>/)?.[1];
+  assert.ok(script);
+  assert.doesNotThrow(()=>new Script(script));
+  assert.ok(script.includes('const LOCAL_SEED = '+JSON.stringify(seed).replaceAll('<','\\u003c')+';'));
+  assert.doesNotMatch(html,/<form\b|id="actions"|\/api\/manual|\/api\/media|indexedDB|Новый урок|Сохранить урок/);
+  assert.doesNotMatch(html,/<script[^>]+src=|(?:src|href)="\//);
+  assert.match(html,/form-action 'none'/);
+  assert.match(offline,/\+ Новый урок/);
+  assert.match(offline,/Редактировать/);
 });
 test('only the author can edit, with same-origin checks', async()=>{
   const env=setup();
