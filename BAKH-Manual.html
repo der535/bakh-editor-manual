@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
+  <meta name="color-scheme" content="dark">
+  <title>BAKH · Мануал редактора</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:;">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23141518%22%2F%3E%3Cpath%20d%3D%22M16%204%2028%2016%2016%2028%204%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23a9cbff%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.5%22%20fill%3D%22%23a9cbff%22%2F%3E%3C%2Fsvg%3E%0A">
+  <style>
+
+:root{color-scheme:dark;--bg:#141518;--side:#181a1f;--panel:#1b1e23;--line:#343942;--text:#f2f4f8;--muted:#a9b0bd;--accent:#a9cbff;--focus:#8fbaff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--pad:clamp(20px,4.4vw,70px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+a{color:inherit;text-underline-offset:.2em}
+button{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main:focus{outline:none}
+h1,h2,h3,p,figure{margin:0}
+.skip{position:absolute;top:.5rem;left:.5rem;z-index:5;transform:translateY(-180%);background:var(--bg);padding:.5rem 1rem}
+.skip:focus{transform:none}
+.top{border-bottom:1px solid var(--line);background:#15171b}
+.top-inner{min-height:68px;max-width:1450px;margin:auto;padding:10px var(--pad);display:flex;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;min-height:42px}
+.mark{width:24px;height:24px;color:var(--accent);flex:none}
+.logo{font:800 1.25rem/1 var(--mono);letter-spacing:.1em}
+.brand-label{font-size:.875rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+.actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 13px;border:1px solid var(--line);border-radius:5px;background:#232730;color:var(--text);text-decoration:none;font-size:.875rem;font-weight:650;cursor:pointer;text-align:center}
+.button:hover{background:#2c3442;border-color:#637b9b}
+.button.primary{background:#b6d2fb;border-color:#b6d2fb;color:#121d2e}
+.button.primary:hover{background:#d3e4ff}
+.button.subtle{background:transparent}
+.button.danger{color:#ffb7bb}
+.button:disabled{opacity:.52;cursor:wait}
+.menu-button{display:none}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);max-width:1450px;margin:auto;min-height:calc(100vh - 69px);padding-inline:var(--pad)}
+#side{border-right:1px solid var(--line);padding:30px 18px 34px 0}
+#lessons{position:sticky;top:24px;max-height:calc(100dvh - 42px);overflow:auto;padding:4px}
+#lessons ul{padding:0;margin:0;list-style:none}
+.nav-link{display:block;color:var(--muted);text-decoration:none;padding:8px 10px;border-left:2px solid transparent;font-size:.9rem;line-height:1.35;min-height:38px;overflow-wrap:anywhere}
+.nav-link:hover{background:#21252c;color:var(--text)}
+.nav-link[aria-current=page]{color:var(--accent);background:#202a38;border-left-color:#9ac1ff}
+.nav-group{margin-top:24px}
+.nav-label{color:var(--text);padding:0 10px 8px;font-size:.875rem;font-weight:700}
+main{width:100%;max-width:1000px;padding:clamp(32px,5.5vw,76px) 0 72px clamp(26px,5.3vw,86px);min-width:0}
+.chapter-head{padding-bottom:25px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.eyebrow{font:650 .875rem/1.3 var(--mono);color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(2rem,4.8vw,3.8rem);line-height:1.05;letter-spacing:-.043em;font-weight:760;overflow-wrap:anywhere}
+.lead{margin-top:16px;max-width:64ch;color:var(--muted)}
+h2{font-size:1.36rem;line-height:1.26;letter-spacing:-.017em;overflow-wrap:anywhere}
+h3{font-size:1.07rem;line-height:1.4;overflow-wrap:anywhere}
+.catalog-section+.catalog-section{margin-top:38px}
+.catalog-section>p{margin-top:7px}
+.catalog{list-style:none;padding:0;margin:13px 0 0;border-top:1px solid var(--line)}
+.catalog-row{display:flex;align-items:center;gap:14px;padding:15px 11px 15px 7px;border-bottom:1px solid var(--line);text-decoration:none}
+.catalog-row:hover{background:var(--panel)}
+.catalog-row:hover h3{color:var(--accent)}
+.catalog-row p{margin-top:3px;overflow-wrap:anywhere}
+.num{flex:0 0 2.45rem;font:600 .93rem/1.45 var(--mono);color:var(--accent);align-self:flex-start;padding-top:2px}
+.muted,.hint,.step-count,figcaption{color:var(--muted)}
+.step-count{white-space:nowrap;margin-left:auto;font:.875rem/1.4 var(--mono)}
+.catalog-row .muted,.hint{font-size:.875rem}
+.back{display:inline-block;margin-bottom:18px;color:var(--accent);font-size:.9rem}
+.steps{padding:0;margin:0;list-style:none}
+.step{display:grid;grid-template-columns:2.45rem minmax(0,1fr);gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
+.step:first-child{padding-top:1px}
+.step-text{margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}
+.media{margin-top:14px}
+.media img,.media video{display:block;max-width:100%;max-height:min(65vh,600px);border:1px solid var(--line);border-radius:5px;background:#0d0e10}
+.media video{width:100%;height:auto}
+figcaption{margin-top:6px;overflow-wrap:anywhere}
+.media-link{display:inline-block;color:var(--accent);margin-top:10px}
+.next{margin-top:24px}
+.author{display:grid;gap:16px}
+.editor-top{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(180px,.5fr)}
+.field{display:grid;gap:6px;min-width:0}
+.field-label{color:var(--text);font-size:.9rem;font-weight:660}
+.field input,.field textarea,.field select{background:#13151a;color:var(--text);border:1px solid #49515d;border-radius:4px;padding:9px 10px;width:100%;min-width:0}
+.field textarea{resize:vertical;min-height:80px}
+.field select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#b5c5df 50%),linear-gradient(135deg,#b5c5df 50%,transparent 50%);background-position:calc(100% - 17px) 53%,calc(100% - 12px) 53%;background-size:5px 5px;background-repeat:no-repeat}
+.step-editor{border:1px solid var(--line);background:var(--panel);border-radius:6px;margin:0;padding:14px;min-inline-size:0;display:grid;gap:11px}
+.step-editor legend{padding:0 6px;color:var(--accent);font:650 .9rem var(--mono)}
+.inline-actions,.edit-footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.edit-footer{border-top:1px solid var(--line);padding-top:16px}
+.file-button{position:relative}
+.file-button:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.file-button input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.file-button:has(input:disabled){opacity:.52;cursor:wait}
+.notice{position:fixed;bottom:18px;right:var(--pad);left:auto;z-index:3;max-width:min(440px,calc(100% - 40px));border:1px solid #637b9b;background:#202a38;border-radius:6px;padding:10px 14px;box-shadow:0 8px 28px #0005;font-size:.95rem}
+.notice.error{background:#3e252c;border-color:#9e616f}
+.no-script{padding:1rem}
+@media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:660px){
+  .layout{display:block}
+  #side{display:none;padding:12px 0;border-right:0;border-bottom:1px solid var(--line)}
+  #side.opened{display:block} #lessons{position:static;max-height:unset}
+  .menu-button{display:inline-flex}
+  .top-inner{gap:7px;min-height:58px;flex-wrap:wrap}
+  .top-inner .button{padding-inline:8px;min-height:40px}
+  .brand{gap:6px}.brand-label{display:none}.mark{width:19px;height:19px}.logo{font-size:1.08rem}
+  main{padding:34px 0 58px}
+  .chapter-head{padding-bottom:19px;margin-bottom:22px}
+  .catalog-row{gap:9px;padding-inline:0}.catalog-row .num{flex-basis:1.9rem}
+  .step-count{display:none}
+  .step{grid-template-columns:1.7rem minmax(0,1fr)}
+  .editor-top{grid-template-columns:1fr}
+  .notice{left:var(--pad);right:var(--pad);max-width:none;bottom:12px}
+}
+
+
+/* FROZEN FOUNDATION TOKENS · BAKH MonoTerminal */
+:root{
+ --color-primary:#414141;--color-accent:#0074ff;--color-bg:#101010;--color-surface:#151515;
+ --font-heading:Menlo,Consolas,"Liberation Mono",monospace;--font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+ --radius:2px;--spacing-base:4px;
+ --bar:#222;--line:#454545;--ink:#f0f0f0;--meta:#a0a0a0;--on:#fff;--hover:#2d2d2d;
+ --playhead:#ff6596;--danger:#ff7e86;--accent-ink:#91bfff;--focus:#f0f0f0;
+ --bg:var(--color-bg);--side:var(--color-surface);--panel:var(--color-surface);
+ --text:var(--ink);--muted:var(--meta);--accent:var(--accent-ink);--mono:var(--font-heading)
+}
+body{font-family:var(--font-body)}
+.top{background:var(--bar);box-shadow:inset 0 1px #ffffff08}
+.top-inner{min-height:56px;padding-block:6px;max-width:1452px}
+.mark{color:var(--ink);width:24px;height:24px;vertical-align:-.125em}
+.logo{letter-spacing:.13em}
+.brand-label{font:500 .875rem/1.5 var(--mono)}
+.button{background:var(--color-surface);border:1px solid var(--line);border-radius:var(--radius);min-height:44px;padding-inline:12px;transition:background .14s cubic-bezier(.25,1,.5,1),border-color .14s cubic-bezier(.25,1,.5,1),box-shadow .14s cubic-bezier(.25,1,.5,1)}
+.button:hover{background:var(--hover);border-color:var(--meta)}
+.button:active{background:var(--color-primary);border-color:var(--ink)}
+.button.primary{background:var(--color-primary);border-color:var(--meta);color:var(--on);box-shadow:inset 0 0 0 1px #ffffff12}
+.button.primary:hover{background:var(--hover);border-color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff24}
+.button.primary:active{background:var(--color-surface);border-color:var(--ink)}
+.button.danger{color:var(--danger)}
+.button:disabled{background:var(--color-surface);color:var(--meta);border-color:var(--line)}
+.layout{grid-template-columns:244px minmax(0,1fr);align-content:start;max-width:1452px;min-height:calc(100dvh - 57px);padding-top:16px;gap:8px}
+#side,.workbench{background:var(--color-surface);border:1px solid var(--line);box-shadow:inset 0 1px #ffffff0a;min-width:0}
+#side{align-self:start;padding:0;position:sticky;top:8px}
+#lessons{position:static;max-height:calc(100dvh - 64px);padding:4px 0 12px}
+.panel-bar{min-height:36px;background:linear-gradient(180deg,var(--bar),#1d1d1d);border-bottom:1px solid var(--line);box-shadow:inset 0 1px #ffffff08;padding:0 12px;display:flex;align-items:center;font:700 .875rem/1.5 var(--mono);letter-spacing:.02em}
+.workbench .panel-bar::after{content:'';margin-left:16px;flex:1;height:9px;opacity:.62;background:repeating-linear-gradient(90deg,transparent 0 15px,var(--line) 15px 16px)}
+.nav-link{padding:9px 12px;min-height:44px;color:var(--ink)}
+.nav-link:hover{background:var(--hover)}
+.nav-link[aria-current=page]{background:var(--color-primary);color:var(--on);border-color:var(--ink)}
+.nav-label{color:var(--meta);font:700 .875rem/1.5 var(--mono);padding:6px 12px}
+.nav-group{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+main{width:100%;max-width:980px;padding:32px clamp(16px,4vw,48px) 64px}
+.chapter-head{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:20px;position:relative}
+.chapter-head::after{content:'';position:absolute;bottom:-1px;left:0;width:38px;height:1px;background:var(--playhead)}
+.eyebrow{color:var(--meta);letter-spacing:.02em}
+h1,h2,.catalog h3{font-family:var(--font-heading)}
+h1{font-size:clamp(1.75rem,4vw,3rem);letter-spacing:-.05em;line-height:1.13}
+h2{font-size:1.23rem;letter-spacing:-.025em}
+.catalog-section+.catalog-section{margin-top:32px}
+.catalog-row{padding:12px 8px;min-height:56px;border-left:1px solid transparent;transition:background .14s cubic-bezier(.25,1,.5,1),border-color .14s cubic-bezier(.25,1,.5,1)}
+.catalog-row:hover{background:var(--hover);border-left-color:var(--ink)}
+.catalog-row:active{background:var(--color-primary)}
+.catalog-row:hover h3{color:var(--on)}
+.num{color:var(--accent-ink);font-weight:700}
+.step{position:relative;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:24px 0}
+.step:first-child{padding-top:12px}
+.step::before{content:'';position:absolute;left:34px;top:0;bottom:0;border-left:1px solid var(--line)}
+.step::after{content:'';position:absolute;left:31px;top:30px;width:7px;height:7px;transform:rotate(45deg);background:var(--color-surface);border:1px solid var(--accent-ink)}
+.step:first-child::after{top:18px}
+.step .num{grid-column:1}
+.step-copy{min-width:0}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}
+.step-editor,.field input,.field textarea,.field select,.media img,.media video,.notice{border-radius:var(--radius)}
+.step-editor{background:var(--color-bg);box-shadow:inset 0 1px #ffffff0a;padding:16px}
+.step-editor legend{color:var(--ink)}
+.field input,.field textarea,.field select{background:var(--color-surface);border:1px solid var(--line);border-bottom-color:var(--meta)}
+.field input:focus,.field textarea:focus,.field select:focus{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:0}
+.notice{background:var(--bar);border:1px solid var(--meta);box-shadow:0 4px 0 #0005,inset 0 1px #ffffff12}
+.notice.error{background:var(--bar);border-color:var(--danger);color:var(--danger)}
+@media(max-width:850px){.layout{grid-template-columns:192px minmax(0,1fr)}}
+@media(max-width:660px){
+ .top-inner{min-height:56px}
+ .top-inner .button{min-height:44px}
+ .layout{display:block;padding-top:8px;padding-inline:8px}
+ #side{position:static;margin-bottom:8px}
+ #lessons{max-height:unset}
+ main{padding-block:24px 40px}
+ .chapter-head{padding-bottom:16px;margin-bottom:16px}
+ .workbench .panel-bar::after{height:7px}
+ .step{gap:8px;grid-template-columns:28px minmax(0,1fr)}
+ .step::before{left:25px}.step::after{left:22px}
+}
+@media(prefers-reduced-motion:reduce){.button,.catalog-row{transition:none}}
+
+
+/* Dock layout based on the approved MonoTerminal editor reference. */
+:root{--signal:#ff7f86;--clip-bg:#202020;--canvas-grid:#1e1e1e;--frame-gap:8px;--ruler-step:36px}
+body{background:#101010}
+.top,.layout{max-width:none;border:0}
+.top{margin:8px 8px 0;border:1px solid var(--line);background:var(--bar)}
+.top-inner{min-height:36px;max-width:none;padding:0 12px;gap:12px}
+.brand{min-height:36px}
+.brand-label{letter-spacing:.025em}
+.actions .button{min-height:26px;padding:3px 8px;font:700 .8125rem/1.35 var(--mono)}
+.layout{position:relative;display:grid;grid-template-areas:"scene inspector content" "timeline timeline timeline" "status status status";grid-template-columns:minmax(0,2.4fr) minmax(176px,.85fr) minmax(210px,1.08fr);grid-template-rows:minmax(355px,calc(100dvh - 214px)) auto auto;gap:var(--frame-gap);align-content:start;margin:0;padding:8px}
+.dock{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--color-surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}
+.workbench{grid-area:scene;background-color:var(--color-bg);background-image:linear-gradient(to right,var(--canvas-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--canvas-grid) 1px,transparent 1px);background-size:28px 28px;background-position:12px 12px}
+#side{grid-area:content;position:static;align-self:stretch}
+#inspector{grid-area:inspector} #timeline{grid-area:timeline}
+.panel-bar{min-height:26px;padding:3px 8px;border-color:#393939;background:var(--bar);justify-content:space-between;gap:6px;line-height:1.28;font-size:.81rem;box-shadow:none}
+.panel-meta{font-size:.7rem;letter-spacing:.025em;color:var(--meta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workbench .panel-bar::after{display:none}
+.dock-body,#lessons{min-height:0;overflow:auto;max-height:none;padding:0;scrollbar-color:#555 #1b1b1b}
+main{width:100%;margin-inline:auto;max-width:880px;overflow:auto;scrollbar-color:#555 #1b1b1b;min-height:0;padding:24px clamp(16px,3vw,40px) 36px;background:linear-gradient(to right,#101010e0 0%,#101010f2 26%,#101010f2 74%,#101010e0 100%)}
+.chapter-head{margin-bottom:18px;padding-bottom:16px}
+.chapter-head::after{display:none}
+h1{font-size:clamp(1.45rem,2.55vw,2.55rem);line-height:1.15;letter-spacing:-.04em}
+.eyebrow{font-size:.75rem;margin-bottom:8px}
+.lead{margin-top:10px;line-height:1.5}
+h2{font-size:1.07rem}
+.back{font:.81rem/1.2 var(--mono);min-height:26px;margin:0 0 14px}
+.catalog-section+.catalog-section{margin-top:20px}
+.catalog-section>p{margin-top:4px;font-size:.9rem}
+.catalog{margin-top:8px}
+.catalog-row{padding:9px 5px;min-height:44px;background:#151515ba}
+.catalog-row h3{font-size:.91rem}
+.catalog-row p,.step-count{font-size:.78rem}
+.catalog-row .num{font-size:.85rem;color:var(--ink);flex-basis:1.9rem}
+.step{padding:16px 0;scroll-margin-top:12px}
+.step:first-child{padding-top:8px}
+.step::after{top:22px;border-color:var(--ink)}
+.step:first-child::after{top:14px}
+.step.current::after{background:var(--ink);border-color:var(--ink)}
+.step.current .num{color:var(--ink)}
+.step-text{font-size:1rem}
+.step:focus{outline:none}
+.step:focus-visible .step-copy{outline:1px solid var(--focus);outline-offset:3px}
+.nav-link{padding:7px 10px 7px 22px;min-height:31px;border-left:0;border-bottom:1px solid #252525;font:500 .84rem/1.4 var(--mono)}
+#lessons>.nav-link{padding-left:10px;margin-bottom:4px}
+.nav-link[aria-current=page]{box-shadow:inset 0 1px #ffffff23,inset 0 -1px #ffffff23;border-bottom-color:#636363}
+.nav-group{border-top:1px solid #353535;margin-top:3px;padding:0}
+.nav-label{list-style:none;padding:8px 10px;border-bottom:1px dashed var(--line);font-size:.82rem;color:var(--ink);cursor:pointer}
+.nav-label::marker,.nav-label::-webkit-details-marker{display:none}
+.nav-label::before{content:'▸';margin-right:8px;color:var(--ink)}
+.nav-group[open] .nav-label::before{content:'▾'}
+.nav-label:hover{background:var(--hover)}
+.inspector-line{border-bottom:1px dashed var(--line);font:700 .83rem/1.4 var(--mono);padding:8px 10px}
+.inspector-line::before{content:'▾';margin-right:8px}
+.inspector-data{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:0 8px;padding:7px 2px;border-bottom:1px dashed var(--line);font:.77rem/1.35 var(--mono)}
+.inspector-value{color:var(--on);text-align:right}
+.inspector-note{margin:12px 10px;color:var(--meta);font-size:.81rem;line-height:1.5}
+.inspector-step{width:100%;display:flex;align-items:center;gap:8px;padding:7px 8px;min-height:31px;background:transparent;border:0;border-bottom:1px dashed #353535;text-align:left;font:600 .79rem/1.35 var(--mono);cursor:pointer}
+.inspector-step:hover{background:var(--hover)}
+.inspector-step[aria-current=step]{background:var(--color-primary);box-shadow:inset 0 1px #ffffff25,inset 0 -1px #ffffff25}
+.key-diamond{display:inline-block;flex:none;width:7px;height:7px;margin:0 3px;transform:rotate(45deg);border:1px solid var(--ink)}
+[aria-current=step] .key-diamond{background:var(--ink)}
+#timeline-body{overflow:auto;scrollbar-color:#555 #1b1b1b}
+.track{display:grid;grid-template-columns:68px minmax(0,1fr);min-height:34px;border-bottom:1px solid #353535}
+.track:last-child{border-bottom:0}
+.track-name{display:flex;align-items:center;padding:0 6px;border-right:1px solid var(--line);font:700 .77rem/1.35 var(--mono);background:var(--bar)}
+.lane{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(108px,1fr);overflow-x:auto;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--ruler-step) - 1px),#242424 calc(var(--ruler-step) - 1px) var(--ruler-step));padding:4px 6px;gap:4px;scrollbar-color:#555 #1b1b1b}
+.clip{min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:5px;min-height:27px;padding:4px 6px;color:var(--ink);background:var(--clip-bg);border:1px solid var(--line);border-radius:1px;font:700 .76rem/1.3 var(--mono);text-decoration:none;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.clip:hover,.tick:hover{background:var(--hover);border-color:var(--meta)}
+.clip[aria-current=step]{background:var(--color-primary);border-color:var(--ink)}
+.clip-number,.media-mark{color:var(--meta);font:.68rem/1 var(--mono)}
+.media-mark{margin-left:auto}
+.ruler{min-height:26px}
+.ruler .lane{padding-block:0;align-items:stretch}
+.tick{position:relative;background:transparent;color:var(--meta);border:0;border-left:1px solid var(--line);font:.73rem/1.1 var(--mono);text-align:left;padding:4px 6px;cursor:pointer}
+.tick[aria-current=step]{color:var(--on);border-left:1px solid var(--signal)}
+.tick[aria-current=step]::before{content:'';position:absolute;top:0;left:-4px;width:0;height:0;border:4px solid transparent;border-top:6px solid var(--signal)}
+.status-strip{grid-area:status;display:flex;justify-content:space-between;gap:8px;background:var(--bar);border:1px solid var(--line);padding:2px 8px;color:var(--ink);font:650 .7rem/1.5 var(--mono)}
+.layout.editing{grid-template-areas:"scene inspector content" "status status status";grid-template-rows:minmax(355px,calc(100dvh - 110px)) auto}
+@media(min-width:930px){#lessons{max-height:none}}
+@media(max-width:929px){
+ .layout,.layout.editing{grid-template-areas:"scene content" "inspector content" "timeline timeline" "status status";grid-template-columns:minmax(0,1fr) minmax(175px,28%);grid-template-rows:auto}
+ .layout.editing{grid-template-areas:"scene content" "inspector content" "status status"}
+ main{max-width:720px;overflow:visible}
+ #side{align-self:start}
+}
+@media(max-width:650px){
+ .top-inner{gap:7px;min-height:44px;padding-inline:8px}
+ .actions .button,.menu-button{font-size:.8rem;min-height:44px}
+ .brand{min-height:44px}
+ .brand .mark{width:18px;height:18px}
+ .layout,.layout.editing{grid-template-areas:"content" "scene" "inspector" "timeline" "status";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding:6px}
+ .layout.editing{grid-template-areas:"content" "scene" "inspector" "status"}
+ #side{display:none;padding:0}
+ #side.opened{display:grid}
+ main{padding:18px 12px 26px}
+ .nav-link,.nav-label,.inspector-step,.clip,.tick{min-height:44px}
+ .clip{min-width:112px}
+ .track{grid-template-columns:52px minmax(0,1fr)}
+ .lane{scrollbar-width:thin}
+ .inspector-data{font-size:.82rem}
+}
+
+</style>
+  <!-- Не требует сервера или подключения к интернету. -->
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top" data-ai-id="bakh-toolbar">
+    <div class="top-inner">
+      <a class="brand" href="#/" aria-label="BAKH: оглавление">
+        <svg aria-hidden="true" class="mark" viewBox="0 0 32 32"><path d="M16 3 29 16 16 29 3 16Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
+        <span class="logo">BAKH</span><span class="brand-label">Мануал · локально</span>
+      </a>
+      <div id="actions" class="actions"></div>
+      <button class="button menu-button" type="button" id="toggle-menu" aria-expanded="false" aria-controls="side">Уроки</button>
+    </div>
+  </header>
+  <div class="layout">
+    <div class="workbench dock" data-ai-id="manual-workbench">
+      <div class="panel-bar"><span class="dock-caption">[ урок ]</span><span id="scene-label" class="panel-meta">BAKH / мануал</span></div>
+      <main id="main" tabindex="-1"><h1>Мануал BAKH</h1><p class="lead">Загружаю уроки…</p></main>
+    </div>
+    <aside id="inspector" class="dock" aria-label="Инспектор урока" data-ai-id="manual-inspector">
+      <div class="panel-bar"><span class="dock-caption">[ инспектор ]</span></div>
+      <div id="inspector-body" class="dock-body"></div>
+    </aside>
+    <aside id="side" class="dock" data-ai-id="manual-sidebar">
+      <div class="panel-bar"><span class="dock-caption">[ содержание ]</span></div>
+      <nav id="lessons" class="dock-body" aria-label="Уроки" hidden></nav>
+    </aside>
+    <section id="timeline" class="dock" aria-label="Таймлайн уроков" data-ai-id="manual-timeline" hidden>
+      <div class="panel-bar"><span class="dock-caption">[ таймлайн ]</span><span id="timeline-label" class="panel-meta">порядок уроков</span></div>
+      <div id="timeline-body"></div>
+    </section>
+    <div id="view-status" class="status-strip" data-ai-id="manual-status"><span>◆ BAKH editor manual / OFFLINE</span><span id="step-status"></span></div>
+  </div>
+  <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="no-script">Включи JavaScript для просмотра уроков и загрузки медиа.</p></noscript>
+<script>
+const LOCAL_SEED = [{"id":"bullet","title":"Как создать пулю","intro":"Первый объект, два ключа позиции и проверка траектории.","section":"basics","steps":[{"title":"Выбери момент появления","body":"Открой уровень в редакторе и поставь курсор на тик, с которого должна появиться пуля.","media":null},{"title":"Добавь объект","body":"Создай объект на таймлайне. Выбери простую форму или спрайт и поставь объект в начальную точку.","media":null},{"title":"Задай движение","body":"Поставь ключ Position в точке старта. Перейди на более поздний тик, перемести объект и создай второй ключ. Запусти Preview Play чуть раньше появления пули.","media":null}]},{"id":"laser","title":"Как создать лазер","intro":"Раздели предупреждение и активную фазу луча.","section":"basics","steps":[{"title":"Подготовь луч","body":"Добавь вытянутую форму и поверни её в нужном направлении. Для визуального луча можешь взять LightBeam2D как основу.","media":null},{"title":"Разметь фазы","body":"Выбери на таймлайне момент предупреждения и момент включения. До включения сделай луч тонким или полупрозрачным, после включения обозначь опасную область явно.","media":null},{"title":"Проверь опасную зону","body":"Если луч должен наносить урон, настрой коллайдер отдельно от картинки. В Preview Play проверь, что у игрока есть время отреагировать и что попадание совпадает с видимым лучом.","media":null}]},{"id":"bouncing-ball","title":"Как создать прыгающий мячик","intro":"Сделай прыжок на ключах и подстрой высоту и ритм.","section":"basics","steps":[{"title":"Создай мячик","body":"Добавь круглый объект и запомни его нижнюю точку. Она будет положением при касании пола.","media":null},{"title":"Расставь ключи","body":"Для Position поставь три ключа: касание, верхняя точка прыжка, следующее касание. Для нескольких прыжков повтори этот рисунок на таймлайне.","media":null},{"title":"Подстрой кривую","body":"Сделай движение медленнее в верхней точке и быстрее перед касанием. Проверь в превью, что мяч не проваливается ниже пола.","media":null}]},{"id":"curves","title":"Ключевые кадры и кривые","intro":"Меняй скорость анимации, не сдвигая сами ключи.","section":"advanced","steps":[{"title":"Начни с двух ключей","body":"Выбери свойство, задай значения на двух тиках и прокрути промежуток между ними.","media":null},{"title":"Сравни интерполяции","body":"Посмотри, как отличаются Linear, Bézier и Hold на одном участке. Проверь переход и точные значения на границах.","media":null}]},{"id":"compositions","title":"Композиции","intro":"Собирай повторяющиеся группы объектов в один блок.","section":"advanced","steps":[{"title":"Выдели нужные клипы","body":"Собери объекты одного паттерна в композицию. Открой её из контекстного меню, чтобы редактировать внутренний таймлайн.","media":null},{"title":"Проверь экземпляр в уровне","body":"Вернись на основной таймлайн и проверь ход времени и порядок отрисовки вместе с окружающими объектами.","media":null}]},{"id":"variables","title":"Переменные и Expressions","intro":"Связывай свойства и управляй ими из одного места.","section":"advanced","steps":[{"title":"Заведи общую переменную","body":"Создай глобальную переменную и свяжи с ней параметр объекта через Expression.","media":null},{"title":"Проверь, когда значение читается","body":"Обычное выражение может обновляться вместе с таймлайном. Если нужно зафиксировать значение с начала клипа, используй init(…) и проверь результат при переходе сразу в середину.","media":null}]}];
+
+const LOCAL_DB_NAME = 'BAKH Manual Offline v1';
+const localMediaUrls = new Map();
+let localDbPromise;
+function openLocalDb() {
+  if (!localDbPromise) localDbPromise = new Promise((resolve,reject)=>{
+    try {
+      const req = indexedDB.open(LOCAL_DB_NAME,1);
+      req.onupgradeneeded=()=>{
+        for (const name of ['manual','media']) {
+          if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name);
+        }
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(new Error('Браузер заблокировал локальное хранилище. Открой файл в обычном окне Chrome или Edge.'));
+    } catch { reject(new Error('Локальное хранилище недоступно в этом браузере.')); }
+  });
+  return localDbPromise;
+}
+async function localGet(store,key) {
+  const db=await openLocalDb();
+  return new Promise((resolve,reject)=>{
+    const req=db.transaction(store,'readonly').objectStore(store).get(key);
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(new Error('Не удалось прочитать локальные данные.'));
+  });
+}
+async function localPut(store,key,value) {
+  const db=await openLocalDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(store,'readwrite');
+    tx.objectStore(store).put(value,key);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=tx.onabort=()=>reject(new Error('Не удалось сохранить данные. Возможно, исчерпано место браузера.'));
+  });
+}
+async function localSave(input) {
+  const db=await openLocalDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('manual','readwrite');
+    const storage=tx.objectStore('manual');
+    const check=storage.get('current');
+    let next;
+    let message='Не удалось сохранить урок в браузере.';
+    check.onsuccess=()=>{
+      if(input.revision!==(check.result?.revision ?? 'initial')) {
+        message='Мануал изменён в другой вкладке. Скопируй правки и обнови страницу.'; tx.abort(); return;
+      }
+      next={revision:crypto.randomUUID(),lessons:input.lessons};
+      storage.put(next,'current');
+    };
+    tx.oncomplete=()=>resolve(next);
+    tx.onerror=tx.onabort=()=>reject(new Error(message));
+  });
+}
+async function localApi(url,opts) {
+  if(url!=='/api/manual') throw Error('Эта операция недоступна офлайн.');
+  if(opts?.method==='PUT') return localSave(JSON.parse(opts.body));
+  const data=await localGet('manual','current') ?? {revision:'initial',lessons:structuredClone(LOCAL_SEED)};
+  const keys=new Set(data.lessons.flatMap((l)=>l.steps.map((s)=>s.media?.key).filter(Boolean)));
+  await Promise.all([...keys].map(async (key)=>{
+    if (!localMediaUrls.has(key)) {
+      const blob=await localGet('media',key);
+      if (blob instanceof Blob) localMediaUrls.set(key,URL.createObjectURL(blob));
+    }
+  }));
+  return {...data,canEdit:true};
+}
+async function upload(file,step) {
+  if (busy) return;
+  if (file.size < 1 || file.size > maxMedia) {
+    status('Выбери непустой файл размером до 60 МиБ.',true);return;
+  }
+  const inferred={mp4:'video/mp4',webm:'video/webm',gif:'image/gif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
+  const ext=file.name.split('.').at(-1).toLowerCase();
+  const type=inferred[ext];
+  if (!type) {status('Этот формат не поддерживается.',true);return;}
+  setBusy(true);status('Сохраняю файл в браузере…',false,true);
+  try {
+    const key=crypto.randomUUID()+'.'+ext;
+    const blob=file.slice(0,file.size,type);
+    await localPut('media',key,blob);
+    localMediaUrls.set(key,URL.createObjectURL(blob));
+    step.media={key,type,name:file.name.slice(0,120),caption:step.caption};
+    setBusy(false);render();
+    status('Файл готов. Сохрани урок, чтобы прикрепить его к шагу.');
+  } catch(e) {setBusy(false);status(e.message,true);}
+}
+
+
+'use strict';
+const q = (s) => document.querySelector(s);
+const create = (tag, cls, txt) => {
+  const x = document.createElement(tag);
+  if (cls) x.className = cls;
+  if (txt !== undefined) x.textContent = txt;
+  return x;
+};
+function button(txt, action, cls = 'button') {
+  const b = create('button', cls, txt);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+function link(text, href, cls) { const a = create('a', cls, text); a.href = href; return a; }
+const main = q('#main'), nav = q('#lessons'), actions = q('#actions'), notice = q('#notice');
+const sections = {basics:'Первые шаги', advanced:'Продвинутая работа'};
+const maxMedia = 60 * 1024 * 1024;
+let manual, canEdit = false, draft = null, busy = false, lastRoute = '';
+let statusTimer, selectedStep = 0, selectionLesson = '';
+const openGroups = new Map(Object.keys(sections).map((id)=>[id,true]));
+const home = () => '#/';
+const lessonUrl = (id) => '#/lesson/' + id;
+const getLesson = () => manual.lessons.find((item) => location.hash.split('/')[2] === item.id);
+function status(text, asError = false, persistent = false) {
+  clearTimeout(statusTimer);
+  notice.textContent = text;
+  notice.classList.toggle('error', asError);
+  notice.hidden = !text;
+  if (text && !persistent) statusTimer = setTimeout(() => { notice.hidden = true; }, 4800);
+}
+async function api(url, opts) { return localApi(url, opts); }
+function renderNav() {
+  nav.replaceChildren();
+  const current = getLesson();
+  const index = link('Оглавление', home(), 'nav-link');
+  if (!current) index.setAttribute('aria-current', 'page');
+  nav.append(index);
+  for (const [id,label] of Object.entries(sections)) {
+    const part = create('details','nav-group');
+    part.open = current?.section === id || openGroups.get(id);
+    part.addEventListener('toggle',()=>openGroups.set(id,part.open));
+    part.append(create('summary','nav-label',label));
+    const ul = create('ul');
+    for (const lesson of manual.lessons.filter((x) => x.section === id)) {
+      const row = create('li');
+      const a = link(lesson.title,lessonUrl(lesson.id),'nav-link');
+      if (current?.id === lesson.id) a.setAttribute('aria-current','page');
+      row.append(a);
+      ul.append(row);
+    }
+    part.append(ul);
+    nav.append(part);
+  }
+  nav.hidden = false;
+}
+function heading(label, title, lead) {
+  const head = create('header','chapter-head');
+  head.append(create('p','eyebrow',label),create('h1',null,title));
+  if (lead) head.append(create('p','lead',lead));
+  return head;
+}
+function showHome() {
+  main.append(heading('Редактор уровней', 'Мануал BAKH', 'Начни с первого объекта и проверь его в превью. Затем переходи к ключам, композициям и выражениям.'));
+  for (const [id,label] of Object.entries(sections)) {
+    const group = create('section','catalog-section');
+    const title = create('h2',null,label);
+    group.append(title);
+    if (id === 'advanced') group.append(create('p','muted','Открывай по мере необходимости: эти приёмы можно применять в любом уровне.'));
+    const list = create(id === 'basics' ? 'ol' : 'ul','catalog');
+    for (const [index,lesson] of manual.lessons.filter((x)=>x.section===id).entries()) {
+      const li = create('li');
+      const a = link('',lessonUrl(lesson.id),'catalog-row');
+      const copy = create('div');
+      if (id === 'basics') {
+        const step = create('span','num',String(index+1).padStart(2,'0'));
+        step.setAttribute('aria-hidden','true');
+        a.append(step);
+      }
+      copy.append(create('h3',null,lesson.title),create('p','muted',lesson.intro));
+      const count = create('span','step-count',lesson.steps.length + ' ' + pluralSteps(lesson.steps.length));
+      a.append(copy,count);
+      li.append(a); list.append(li);
+    }
+    group.append(list); main.append(group);
+  }
+}
+function pluralSteps(n) {
+  return n%100>=11 && n%100<=14 ? 'шагов' : n%10===1 ? 'шаг' : [2,3,4].includes(n%10) ? 'шага' : 'шагов';
+}
+function mediaBlock(m, title) {
+  const isVideo = m.type.startsWith('video/');
+  const figure = create('figure','media');
+  const media = create(isVideo?'video':'img');
+  const src = localMediaUrls.get(m.key);
+  if (!src) return create('p','hint','Файл не найден в локальном хранилище.');
+  if (isVideo) {
+    media.controls = true; media.playsInline = true; media.preload = 'metadata';
+    media.setAttribute('aria-label',m.caption || title);
+  } else {
+    media.loading = 'lazy'; media.decoding = 'async'; media.alt = m.caption || title;
+  }
+  media.src = src;
+  figure.append(media);
+  if (m.caption) figure.append(create('figcaption',null,m.caption));
+  media.addEventListener('error',()=>figure.append(link('Открыть файл отдельно',src,'media-link')), { once:true });
+  return figure;
+}
+function showLesson(lesson) {
+  main.append(link('Все уроки',home(),'back'),heading(sections[lesson.section],lesson.title,lesson.intro));
+  const order = create('ol','steps');
+  lesson.steps.forEach((s,i)=>{
+    const row = create('li','step');
+    row.id = 'step-' + i;
+    row.tabIndex = -1;
+    const number = create('span','num',String(i+1).padStart(2,'0'));
+    number.setAttribute('aria-hidden','true');
+    const content = create('div','step-copy');
+    content.append(create('h2',null,s.title),create('p','step-text',s.body));
+    if (s.media) content.append(mediaBlock(s.media,s.title));
+    row.append(number,content); order.append(row);
+  });
+  main.append(order);
+  const local = manual.lessons.filter((x)=>x.section===lesson.section);
+  const next = local[local.findIndex((x)=>x.id===lesson.id)+1];
+  if (next) main.append(link('Следующий урок: ' + next.title,lessonUrl(next.id),'button next'));
+}
+function begin(lesson) {
+  draft = lesson ? structuredClone(lesson) : {
+    id: 'lesson-' + crypto.randomUUID(), section:'basics', title:'', intro:'',
+    steps:[{title:'',body:'',media:null,caption:''}]
+  };
+  draft.steps.forEach((s)=>{ s.caption = s.media?.caption || ''; });
+  if (!lesson && getLesson()?.section === 'advanced') draft.section = 'advanced';
+  render();
+  q('#lesson-title')?.focus();
+}
+function field(name, value, onInput, spec = {}) {
+  const label = create('label','field');
+  const control = create(spec.multi ? 'textarea' : 'input');
+  control.value = value || '';
+  if (spec.id) control.id = spec.id;
+  if (spec.max) control.maxLength = spec.max;
+  control.placeholder = spec.placeholder || '';
+  control.required = !!spec.required;
+  if (spec.multi) control.rows = 3;
+  control.addEventListener('input',()=>onInput(control.value));
+  label.append(create('span','field-label',name),control);
+  return label;
+}
+function showEditor() {
+  main.append(heading('Режим автора',draft.title || 'Новый урок','Заполни текст шагов. В каждый шаг можно загрузить видео, GIF или скриншот.'));
+  const form = create('form','author');
+  const top = create('div','editor-top');
+  top.append(field('Название урока',draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}));
+  const lbl = create('label','field');
+  const select = create('select');
+  for (const [id,title] of Object.entries(sections)) {
+    const op = create('option',null,title); op.value=id; select.append(op);
+  }
+  select.value=draft.section;
+  select.addEventListener('change',()=>{draft.section=select.value;});
+  lbl.append(create('span','field-label','Раздел'),select);
+  top.append(lbl); form.append(top);
+  form.append(field('Краткое описание',draft.intro,(v)=>{draft.intro=v;},{max:360,placeholder:'Что получится в конце урока?'}));
+  draft.steps.forEach((s,i)=>{
+    const card = create('fieldset','step-editor'); card.append(create('legend',null,'Шаг ' + (i+1)));
+    card.append(field('Заголовок',s.title,(v)=>{s.title=v;},{required:true,max:120}));
+    card.append(field('Что делать',s.body,(v)=>{s.body=v;},{multi:true,required:true,max:10000}));
+    const tools = create('div','inline-actions');
+    const picker = create('label','button file-button','Загрузить файл');
+    const input = create('input');
+    input.type='file'; input.accept='video/mp4,video/webm,image/gif,image/png,image/jpeg,image/webp,.mp4,.webm,.gif,.png,.jpg,.jpeg,.webp';
+    input.setAttribute('aria-label','Загрузить видео или изображение для шага ' + (i+1));
+    input.addEventListener('change',()=>{ if (input.files[0]) upload(input.files[0],s); });
+    picker.append(input); tools.append(picker);
+    if (s.media) tools.append(button('Убрать файл',()=>{s.media=null;render();},'button subtle'));
+    card.append(tools);
+    card.append(create('p','hint',s.media ? (s.media.name || 'Медиа готово') : 'MP4, WebM, GIF, PNG, JPG или WebP. До 60 МиБ на файл.'));
+    if (s.media) {
+      card.append(field('Подпись к файлу',s.caption,(v)=>{s.caption=v;},{max:280}));
+      card.append(mediaBlock({...s.media,caption:s.caption},s.title || 'Медиа шага'));
+    }
+    if (draft.steps.length > 1) {
+      const order = create('div','inline-actions');
+      const move = (offset) => {
+        [draft.steps[i],draft.steps[i+offset]]=[draft.steps[i+offset],draft.steps[i]];
+        render(); main.querySelectorAll('fieldset')[i+offset]?.querySelector('input')?.focus();
+      };
+      if (i > 0) order.append(button('Выше',()=>move(-1),'button subtle'));
+      if (i < draft.steps.length-1) order.append(button('Ниже',()=>move(1),'button subtle'));
+      order.append(button('Удалить шаг',()=>{draft.steps.splice(i,1);render();},'button subtle danger'));
+      card.append(order);
+    }
+    form.append(card);
+  });
+  if (draft.steps.length < 30) form.append(button('+ Добавить шаг',()=>{
+    draft.steps.push({title:'',body:'',media:null,caption:''}); render();
+    main.querySelector('fieldset:last-of-type input')?.focus();
+  }));
+  const footer = create('div','edit-footer');
+  const save = create('button','button primary','Сохранить урок');
+  save.type='submit'; footer.append(save,button('Отмена',()=>{
+    if (!confirm('Отменить правки в этом уроке?')) return;
+    draft=null; render();
+  },'button subtle'));
+  form.append(footer);
+  form.addEventListener('submit',(e)=>{e.preventDefault();saveLesson();});
+  main.append(form);
+}
+function setBusy(next) {
+  busy=next;
+  main.querySelectorAll('form button,form input,form select,form textarea').forEach((el)=>{el.disabled=next;});
+}
+async function saveLesson() {
+  if (busy) return;
+  const item={id:draft.id, title:draft.title, intro:draft.intro, section:draft.section,steps:draft.steps.map((s)=>({
+    title:s.title,body:s.body,media:s.media ? {...s.media,caption:s.caption} : null
+  }))};
+  const lessons=manual.lessons.slice();
+  const index=lessons.findIndex((x)=>x.id===item.id);
+  if (index >= 0) lessons[index]=item; else lessons.push(item);
+  setBusy(true); status('Сохраняю урок…',false,true);
+  try {
+    manual=await api('/api/manual',{method:'PUT',headers:{'Content-Type':'application/json','X-Manual-Edit':'1'},body:JSON.stringify({revision:manual.revision,lessons})});
+    draft=null; setBusy(false);
+    if (location.hash!==lessonUrl(item.id)) location.hash=lessonUrl(item.id);
+    else render();
+    status('Урок сохранён.');
+  } catch(e) {setBusy(false);status(e.message,true,true);}
+}
+function renderPanels(lesson) {
+  const panel=q('#inspector-body');
+  const tracks=q('#timeline-body');
+  const timeline=q('#timeline');
+  const meta=q('#step-status');
+  const label=q('#timeline-label');
+  const scene=q('#scene-label');
+  panel.replaceChildren();
+  tracks.replaceChildren();
+  q('.layout').classList.toggle('editing',!!draft);
+  scene.textContent=draft ? 'режим автора' : lesson ? sections[lesson.section] : 'BAKH / мануал';
+  timeline.hidden=!!draft;
+  if (draft) {
+    panel.append(create('h2','inspector-line','Режим автора'));
+    panel.append(create('p','inspector-note','Добавляй текст и медиа в панели урока. После загрузки нажми «Сохранить урок».'));
+    meta.textContent='редактирование';
+    return;
+  }
+  if (!lesson) {
+    selectionLesson='';
+    selectedStep=0;
+    label.textContent='порядок уроков';
+    meta.textContent=manual.lessons.length + ' · уроков в мануале';
+    panel.append(create('h2','inspector-line','Мануал редактора'));
+    for (const [id,name] of Object.entries(sections)) {
+      const row=create('div','inspector-data');
+      row.append(create('span',null,name),create('span','inspector-value',String(manual.lessons.filter(x=>x.section===id).length)));
+      panel.append(row);
+    }
+    const note=create('p','inspector-note','Выбери урок в содержании или на таймлайне. Внутри урока здесь будут его шаги.');
+    panel.append(note);
+    for(const [id,name] of Object.entries(sections)) {
+      const items=manual.lessons.filter(x=>x.section===id);
+      if (!items.length) continue;
+      const line=create('div','track');
+      const short=id==='basics'?'Старт':'Приёмы';
+      const rowName=create('div','track-name',short);
+      rowName.title=name;
+      const lane=create('div','lane');
+      for(const [index,item] of items.entries()) {
+        const a=link(item.title,lessonUrl(item.id),'clip');
+        a.prepend(create('span','clip-number',String(index+1).padStart(2,'0')));
+        lane.append(a);
+      }
+      line.append(rowName,lane);
+      tracks.append(line);
+    }
+    return;
+  }
+  if (selectionLesson!==lesson.id) selectedStep=0;
+  selectionLesson=lesson.id;
+  selectedStep=Math.min(selectedStep,lesson.steps.length-1);
+  panel.append(create('h2','inspector-line','Шаги урока'));
+  const detail=create('div','inspector-data');
+  detail.append(create('span',null,'Тип'),create('span','inspector-value','Урок'));
+  panel.append(detail);
+  label.textContent='порядок шагов';
+  const ruler=create('div','track ruler');
+  const lane=create('div','lane');
+  const line=create('div','track');
+  const clips=create('div','lane');
+  const inspectorButtons=[],ticks=[],clipButtons=[];
+  const setStep=(index)=>{
+    selectedStep=index;
+    [inspectorButtons,ticks,clipButtons].forEach((list)=>list.forEach((b,i)=>{
+      if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    }));
+    main.querySelectorAll('.step').forEach((row,i)=>row.classList.toggle('current',i===index));
+    meta.textContent='шаг ' + (index+1) + ' / ' + lesson.steps.length;
+  };
+  const openStep=(i)=>{
+    setStep(i);
+    const target=q('#step-'+i);
+    if (!target) return;
+    if (window.matchMedia('(min-width: 930px)').matches) {
+      main.scrollTop += target.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
+    } else {
+      target.scrollIntoView({block:'start'});
+    }
+    target.focus({preventScroll:true});
+  };
+  lesson.steps.forEach((step,i)=>{
+    const n=String(i+1).padStart(2,'0');
+    const btn=button(step.title,()=>openStep(i),'inspector-step');
+    btn.prepend(create('span','key-diamond'));
+    btn.setAttribute('aria-label','Перейти к шагу '+(i+1)+': '+step.title);
+    const tick=button(n,()=>openStep(i),'tick');
+    tick.setAttribute('aria-label','Отметка шага '+(i+1));
+    const clip=button(step.title,()=>openStep(i),'clip');
+    clip.title=step.title;
+    if (step.media) clip.append(create('span','media-mark',step.media.type.startsWith('video/')?'VIDEO':step.media.type==='image/gif'?'GIF':'IMG'));
+    inspectorButtons.push(btn);ticks.push(tick);clipButtons.push(clip);
+    panel.append(btn);lane.append(tick);clips.append(clip);
+  });
+  const caption=create('div','track-name','шаг');
+  const rowName=create('div','track-name','Урок');
+  ruler.append(caption,lane);line.append(rowName,clips);
+  tracks.append(ruler,line);
+  lane.addEventListener('scroll',()=>{if(clips.scrollLeft!==lane.scrollLeft) clips.scrollLeft=lane.scrollLeft;}, {passive:true});
+  clips.addEventListener('scroll',()=>{if(lane.scrollLeft!==clips.scrollLeft) lane.scrollLeft=clips.scrollLeft;}, {passive:true});
+  setStep(selectedStep);
+}
+function render() {
+  main.replaceChildren(); actions.replaceChildren();
+  renderNav();
+  const current=getLesson();
+  if (draft) {showEditor();renderPanels(current);return;}
+  if (canEdit) {
+    if (current) actions.append(button('Редактировать',()=>begin(current)));
+    actions.append(button('+ Новый урок',()=>begin(null),'button primary'));
+  }
+  if (current) showLesson(current); else showHome();
+  renderPanels(current);
+  main.scrollTop=0;
+}
+function navigate() {
+  if (!manual) return;
+  if (draft && (busy || !confirm('Покинуть урок без сохранения?'))) {
+    history.replaceState(null,'',lastRoute || home()); return;
+  }
+  draft=null; lastRoute=location.hash; render();
+  q('#toggle-menu').setAttribute('aria-expanded','false');
+  q('#side').classList.remove('opened');
+  main.focus({preventScroll:true}); window.scrollTo(0,0);
+}
+q('.skip').addEventListener('click', (e)=>{e.preventDefault();main.focus();main.scrollIntoView();});
+q('#toggle-menu').addEventListener('click',(event)=>{
+  const mode=q('#side').classList.toggle('opened'); event.currentTarget.setAttribute('aria-expanded',String(mode));
+});
+window.addEventListener('hashchange',navigate);
+window.addEventListener('beforeunload',(e)=>{if(draft){e.preventDefault();e.returnValue='';}});
+async function initialize() {
+  try {
+    const data=await api('/api/manual');
+    manual={revision:data.revision,lessons:data.lessons}; canEdit=data.canEdit;
+    lastRoute=location.hash; render();
+  } catch(e) {
+    main.replaceChildren(heading('Редактор уровней','Мануал BAKH','Не удалось загрузить уроки.'));
+    main.append(button('Попробовать ещё раз',initialize));
+  }
+}
+initialize();
+
+</script>
+</body>
+</html>
