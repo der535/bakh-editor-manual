@@ -6,7 +6,7 @@
   <meta name="description" content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
   <meta name="color-scheme" content="dark">
   <title>BAKH · Мануал редактора (офлайн)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; img-src 'self' file: blob: data:; media-src 'self' file: blob:; connect-src 'self';">
   <link rel="icon" href="data:image/png;base64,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" type="image/png">
   <style>
 /* BAKH MonoTerminal — use the editor's palette without copying its panels. */
@@ -41,9 +41,9 @@ h1 { font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.2; letter-spacing: -.
 h2 { font-size: 1.25rem; line-height: 1.35; letter-spacing: -.025em; }
 h3 { font-size: 1.0625rem; line-height: 1.4; }
 
-.skip { position: absolute; top: 8px; left: 8px; z-index: 2; transform: translateY(-150%); padding: 10px 16px; background: var(--bar); }
+.skip { position: absolute; top: 8px; left: 8px; z-index: 6; transform: translateY(-150%); padding: 10px 16px; background: var(--bar); }
 .skip:focus { transform: none; }
-.top { background: var(--bar); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 5; background: var(--bar); border-bottom: 1px solid var(--line); }
 .top-inner, main { max-width: 54rem; margin-inline: auto; padding-inline: var(--gutter); }
 .top-inner { min-height: 48px; padding-block: 2px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
@@ -51,6 +51,7 @@ h3 { font-size: 1.0625rem; line-height: 1.4; }
 .logo { font: 700 1.0625rem/1 var(--font-heading); letter-spacing: .06em; }
 .brand-label { border-inline-start: 1px solid var(--line); padding-inline-start: 8px; font: 600 .875rem/1.4 var(--font-heading); text-decoration: underline; text-decoration-color: var(--meta); }
 .brand:hover .brand-label { text-decoration-color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .actions:empty { display: none; }
 .button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; min-height: 44px; background: var(--color-surface); border: 1px solid var(--meta); border-radius: var(--radius); font: 700 .875rem/1.4 var(--font-heading); cursor: pointer; text-align: center; }
 .button.primary { background: var(--color-primary); }
@@ -65,12 +66,30 @@ main { padding-block: clamp(20px, 3vw, 32px) 48px; }
 .eyebrow { margin-bottom: 8px; color: var(--meta); font: 700 .875rem/1.4 var(--font-heading); }
 .lead { margin-top: 8px; max-width: 68ch; overflow-wrap: anywhere; }
 .lead, .muted, .hint, figcaption { color: var(--meta); }
-main nav { border: 1px solid var(--line); background: var(--color-surface); }
-.catalog-section + .catalog-section { border-top: 1px solid var(--line); }
-.catalog-section > h2 { padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--line); font-size: .9375rem; letter-spacing: 0; }
+.catalog-section { border: 1px solid var(--line); background: var(--color-surface); }
+.catalog-section + .catalog-section { margin-top: calc(6 * var(--spacing-base)); }
+.catalog-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.catalog-head h2 { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: .9375rem; letter-spacing: 0; }
+.section-icon { flex: none; object-fit: contain; }
+.catalog-head-actions { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.button.catalog-delete { flex: none; width: 44px; padding: 0; font-size: 1.125rem; }
+.catalog-empty { padding: 8px 12px; }
 .catalog { margin: 0; padding: 0; list-style: none; }
+.catalog li { display: flex; background: var(--color-surface); }
 .catalog li + li { border-top: 1px solid var(--line); }
-.catalog-row { display: block; min-height: 44px; padding: 8px 12px; text-decoration: none; }
+.catalog li .catalog-delete { border: 0; border-inline-start: 1px solid var(--line); border-radius: 0; }
+.catalog li .catalog-delete:focus-visible { outline-offset: -2px; }
+.catalog-grip { display: grid; place-items: center; flex: none; width: 44px; border-inline-end: 1px solid var(--line); color: var(--meta); cursor: grab; }
+.catalog-head .catalog-grip { min-height: 44px; }
+.catalog-grip:hover { background: var(--hover); color: var(--ink); }
+.catalog-grip:active { cursor: grabbing; }
+:is([data-drop="before"], [data-drop="after"]) { position: relative; }
+:is([data-drop="before"], [data-drop="after"])::after { content: ''; position: absolute; inset-inline: 0; z-index: 1; height: 2px; background: var(--ink); pointer-events: none; }
+[data-drop="before"]::after { top: 0; }
+[data-drop="after"]::after { bottom: 0; }
+.catalog-section[data-drop="block"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.catalog-section[data-drop="block"] > .catalog-head { background: var(--color-primary); }
+.catalog-row { display: block; flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; text-decoration: none; }
 .catalog-row h3 { text-decoration: underline; text-decoration-color: var(--meta); }
 .catalog-row p { margin-top: 4px; overflow-wrap: anywhere; }
 .catalog-row:hover { background: var(--hover); }
@@ -87,19 +106,39 @@ main nav { border: 1px solid var(--line); background: var(--color-surface); }
 .media { margin-top: 12px; }
 .media img, .media video { display: block; max-width: 100%; max-height: min(65dvh, 600px); border: 1px solid var(--line); border-radius: var(--radius); }
 .media video { width: 100%; height: auto; background: var(--color-bg); }
+.media-view { display: inline-block; max-width: 100%; padding: 0; border: 0; background: transparent; vertical-align: top; }
+.media-view:not([inert], :disabled) { cursor: zoom-in; }
+.media-view:focus-visible { outline-offset: -3px; }
+.media-spacer { display: inline-block; max-width: 100%; vertical-align: top; }
+html:has(.media-dialog) { scrollbar-gutter: stable; }
+body:has(.media-dialog[open]) { overflow: hidden; }
+.media-dialog {
+  --zoom-gutter: min(3vmin, 24px);
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: var(--zoom-gutter); border: 0; overflow: hidden; background: transparent; cursor: zoom-out;
+}
+.media-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+.media-dialog::backdrop { background: rgb(0 0 0 / .72); }
+.media-dialog > .media-view {
+  width: min(100%, calc((100dvh - 2 * var(--zoom-gutter)) * var(--media-ratio)));
+  transform-origin: top left; cursor: zoom-out;
+}
+.media-dialog > .media-view > img { width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .media-dialog::backdrop { transition: background-color 220ms ease-in-out; }
+  .media-dialog[data-closing]::backdrop { background-color: transparent; }
+  @starting-style { .media-dialog::backdrop { background-color: transparent; } }
+}
 figcaption { margin-top: 4px; overflow-wrap: anywhere; }
 .media-link { display: inline-flex; align-items: center; min-height: 44px; }
 
-.author, .editor-top, .field { display: grid; }
+.author, .field { display: grid; }
 .author { gap: 16px; justify-items: start; }
 .author > :not(.button) { width: 100%; }
-.editor-top { gap: 12px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .field { gap: 4px; min-width: 0; }
 .field-label { font-size: .9375rem; font-weight: 650; }
 .field input, .field textarea, .field select { min-height: 44px; width: 100%; min-width: 0; padding: 8px 12px; background: var(--color-surface); border: 1px solid var(--meta); border-radius: var(--radius); }
 .field textarea { resize: vertical; }
-.step-editor { display: grid; gap: 12px; min-inline-size: 0; margin: 0; padding: 12px; border: 1px solid var(--line); }
-.step-editor legend { padding-inline: 8px; font: 700 .9375rem var(--font-heading); }
 .inline-actions, .edit-footer { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--spacing-base)); }
 .edit-footer { border-top: 1px solid var(--line); padding-top: 16px; }
 .hint { font-size: .875rem; overflow-wrap: anywhere; }
@@ -110,8 +149,204 @@ figcaption { margin-top: 4px; overflow-wrap: anywhere; }
 .notice { position: fixed; bottom: 16px; right: var(--gutter); z-index: 1; max-width: min(440px, calc(100% - 2 * var(--gutter))); padding: 8px 12px; background: var(--bar); border: 1px solid var(--meta); border-radius: var(--radius); overflow-wrap: anywhere; }
 .notice.error { color: var(--danger); border-color: var(--danger); }
 .no-script { padding: 16px var(--gutter); }
-@media (max-width: 640px) {
-  .editor-top { grid-template-columns: 1fr; }
+@media (hover: none) and (pointer: coarse) {
+  .catalog-grip { display: none; }
+}
+
+.lesson-author {
+  --lesson-settings: #242329;
+  --lesson-step: #222b35;
+  --lesson-rail: #19232d;
+  --lesson-media: #1c2827;
+  --lesson-field: #171d24;
+  --lesson-stroke: #3d4651;
+  --lesson-control: #76818e;
+  --lesson-muted: #b0bac6;
+  --lesson-accent: #a7cde4;
+  --lesson-save: #f2bf74;
+  --lesson-sheen: linear-gradient(154deg, rgb(255 255 255 / .03), transparent 56%);
+  gap: 24px;
+}
+.lesson-settings, .step-editor {
+  min-width: 0;
+  border: 1px solid var(--lesson-stroke);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px rgb(255 255 255 / .05);
+}
+.lesson-settings { padding: clamp(16px, 3vw, 24px); background: var(--lesson-sheen), var(--lesson-settings); }
+.lesson-settings h2 { margin-bottom: 12px; }
+.lesson-settings-grid, .lesson-fields, .lesson-steps, .step-editor-list { display: grid; gap: 12px; min-width: 0; }
+.lesson-fields { align-content: start; }
+.lesson-author .hint { color: var(--lesson-muted); }
+.lesson-author .field :is(input, select, textarea) { background: var(--lesson-field); border-color: var(--lesson-control); line-height: 1.4; }
+.lesson-author .field :is(input, select, textarea):hover { border-color: var(--lesson-muted); }
+.lesson-author ::placeholder { color: var(--lesson-muted); }
+.lesson-author .field :user-invalid { border-color: var(--danger); }
+.lesson-author :focus-visible, .lesson-author .file-button:focus-within { outline: 2px solid var(--lesson-accent); }
+.lesson-steps > .button { justify-self: start; }
+.step-editor-list { gap: 16px; }
+.step-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'number' 'copy' 'media' 'order';
+  background: var(--lesson-sheen), var(--lesson-step);
+}
+.step-editor:focus-within { border-color: var(--lesson-control); }
+.step-heading {
+  grid-area: number;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--lesson-stroke);
+  background: var(--lesson-rail);
+  box-shadow: inset 2px 0 #57798e;
+  color: var(--lesson-accent);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.step-number { font-size: 1.5rem; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.step-copy, .step-attachment { display: grid; align-content: start; gap: 12px; min-width: 0; padding: 16px; }
+.step-copy { grid-area: copy; }
+@supports (field-sizing: content) {
+  .step-copy textarea[id^='step-title-'] { field-sizing: content; }
+}
+.step-attachment { grid-area: media; border-top: 1px solid var(--lesson-stroke); background: var(--lesson-sheen), var(--lesson-media); }
+.step-attachment h4 { margin: 0; color: #c1d4bc; font: 700 .9375rem/1.4 var(--font-heading); }
+.step-attachment .media { margin: 0; min-width: 0; }
+.step-order { grid-area: order; padding: 8px 16px; border-top: 1px solid var(--lesson-stroke); background: var(--lesson-rail); }
+.step-order .danger { margin-inline-start: auto; }
+.lesson-author .edit-footer { justify-content: flex-end; }
+.lesson-author .primary:not(:disabled) { background: var(--lesson-save); border-color: var(--lesson-save); color: #24190d; }
+.lesson-author .primary:hover:not(:disabled) { background: #ffce8a; box-shadow: 0 0 12px rgb(242 191 116 / .2); }
+.lesson-author .primary:active:not(:disabled) { background: #e5ad60; }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-author .button { transition: background-color 160ms cubic-bezier(.25, 1, .5, 1), border-color 160ms ease, box-shadow 160ms ease; }
+}
+@media (min-width: 640px) {
+  .lesson-settings-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 24px; }
+  .step-editor {
+    grid-template-columns: 64px minmax(0, 1fr) minmax(184px, .59fr);
+    grid-template-areas: 'number copy media' 'number order order';
+  }
+  .step-heading { display: grid; align-content: start; justify-items: center; gap: 4px; padding: 16px 8px; border-bottom: 0; border-inline-end: 1px solid var(--lesson-stroke); }
+  .step-attachment { border-top: 0; border-inline-start: 1px solid var(--lesson-stroke); }
+}
+
+
+.gif-trim {
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  color: var(--ink);
+  background: var(--color-surface);
+  border: 1px solid var(--meta);
+  border-radius: var(--radius);
+  overflow: auto;
+}
+.gif-trim::backdrop { background: rgb(0 0 0 / 72%); }
+.gif-trim h2 { margin: 0 0 12px; }
+.gif-preview {
+  display: block;
+  max-width: 100%;
+  max-height: min(44dvh, 380px);
+  width: auto;
+  height: auto;
+  margin: 0 auto 12px;
+  border: 1px solid var(--line);
+  background: var(--color-bg);
+}
+.gif-preview[hidden] { display: none; }
+.gif-times {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+  font: 700 .875rem var(--font-heading);
+}
+.gif-track { padding: 0 16px; }
+.gif-ruler {
+  --start: 0%;
+  --end: 100%;
+  --cursor: 0%;
+  position: relative;
+  height: 60px;
+  background: var(--color-bg);
+}
+.gif-strip {
+  display: grid;
+  grid-template-columns: repeat(var(--tiles, 1),minmax(0,1fr));
+  grid-template-rows: minmax(0,1fr);
+  overflow: hidden;
+  gap: 1px;
+  height: 100%;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+  cursor: pointer;
+}
+.gif-strip canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0; min-height: 0;
+  object-fit: cover;
+  background: var(--color-bg);
+}
+.gif-cut, .gif-kept, .gif-cursor {
+  position: absolute;
+  inset-block: 0;
+  pointer-events: none;
+}
+.gif-cut { background: rgb(0 0 0 / 72%); }
+.gif-cut-before { left: 0; right: calc(100% - var(--start)); }
+.gif-cut-after { left: var(--end); right: 0; }
+.gif-kept {
+  left: var(--start);
+  right: calc(100% - var(--end));
+  border-block: 1px solid var(--ink);
+}
+.gif-cursor {
+  left: var(--cursor);
+  width: 1px;
+  background: var(--ink);
+  opacity: .7;
+}
+.gif-grip {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  padding: 0;
+  background: var(--ink);
+  color: var(--color-bg);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  touch-action: none;
+  cursor: ew-resize;
+}
+.gif-grip-start { left: var(--start); transform: translateX(-100%); }
+.gif-grip-end { left: var(--end); }
+.gif-grip::before {
+  content: '';
+  width: 6px;
+  height: 18px;
+  border-inline: 1px solid currentColor;
+}
+.gif-grip:hover { background: #fff; }
+.gif-grip:disabled { cursor: wait; opacity: .7; }
+.gif-trim .hint { min-height: 1.3em; margin: 8px 0 12px; }
+.video-range { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.video-time-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px; }
+.video-editor progress { width: 100%; margin-bottom: 12px; accent-color: var(--ink); }
+.video-editor .inline-actions { justify-content: flex-end; }
+@media (max-width: 480px) {
+  .gif-trim { padding: 12px; }
+  .gif-ruler { height: 50px; }
+  .video-range { grid-template-columns: 1fr; gap: 8px; }
 }
 
 </style>
@@ -143,7 +378,6 @@ const create = (tag, cls, txt) => {
 };
 function link(text, href, cls) { const a = create('a', cls, text); a.href = href; return a; }
 const main = q('#main');
-const sections = {basics:'Первые шаги', advanced:'Продвинутая работа'};
 const home = () => '#/';
 const lessonUrl = (id) => '#/lesson/' + id;
 const findLesson = (lessons) => lessons.find((item) => location.hash.split('/')[2] === item.id);
@@ -154,27 +388,39 @@ function heading(title, lead, label) {
   if (lead) head.append(create('p','lead',lead));
   return head;
 }
-function showHome(lessons) {
-  main.append(heading('Мануал BAKH', 'Уроки по редактору уровней: от первого объекта до композиций и выражений.'));
-  if (!lessons.length) {
-    main.append(create('p','muted','Уроков пока нет.'));
-    return;
-  }
+function sectionIcon(src) {
+  const img = create('img','section-icon');
+  img.alt = '';
+  img.width = img.height = 18;
+  img.src = src;
+  img.draggable = false;
+  return img;
+}
+function showHome({sections,lessons}) {
+  main.append(heading('Мануал BAKH', 'Начни с первого уровня. Дальше можно добавить препятствия, композиции и скрипты.'));
   const catalog = create('nav');
   catalog.setAttribute('aria-label','Уроки');
-  for (const [id,label] of Object.entries(sections)) {
+  if (!sections.length) catalog.append(create('p','catalog-empty muted','Пока нет блоков.'));
+  for (const {id,title,icon} of sections) {
     const entries = lessons.filter((x)=>x.section===id);
-    if (!entries.length) continue;
     const group = create('section','catalog-section');
+    group.dataset.section = id;
+    const head = create('div','catalog-head');
+    const titleEl = create('h2');
+    if (icon) titleEl.append(sectionIcon(icon));
+    titleEl.append(create('span',null,title));
+    head.append(titleEl);
     const list = create('ul','catalog');
     for (const lesson of entries) {
       const li = create('li');
+      li.dataset.lesson = lesson.id;
       const a = link('',lessonUrl(lesson.id),'catalog-row');
       a.append(create('h3',null,lesson.title));
       if (lesson.intro) a.append(create('p','muted',lesson.intro));
       li.append(a); list.append(li);
     }
-    group.append(create('h2',null,label),list);
+    group.append(head,list);
+    if (!entries.length) group.append(create('p','catalog-empty muted','Пока нет уроков.'));
     catalog.append(group);
   }
   main.append(catalog);
@@ -190,14 +436,71 @@ function mediaBlock(m, title, src) {
   } else {
     media.loading = 'lazy'; media.decoding = 'async'; media.alt = m.caption || title;
   }
+  const caption = m.caption ? create('figcaption',null,m.caption) : null;
+  if (isVideo) figure.append(media);
+  else imageZoom(figure,media,m.caption || title);
+  if (caption) figure.append(caption);
+  media.addEventListener('error',()=>figure.insertBefore(link('Открыть файл отдельно',src,'media-link'),caption), { once:true });
   media.src = src;
-  figure.append(media);
-  if (m.caption) figure.append(create('figcaption',null,m.caption));
-  media.addEventListener('error',()=>figure.append(link('Открыть файл отдельно',src,'media-link')), { once:true });
   return figure;
 }
-function showLesson(lesson, lessons, mediaUrl) {
-  main.append(heading(lesson.title,lesson.intro,sections[lesson.section]));
+function imageZoom(figure, image, label) {
+  const view = create('button','media-view');
+  view.type = 'button';
+  image.draggable = false;
+  const dialog = create('dialog','media-dialog');
+  dialog.setAttribute('aria-label',label);
+  const spacer = create('span','media-spacer');
+  let animation;
+  const sync = () => {
+    view.setAttribute('aria-label',(dialog.open ? 'Уменьшить' : 'Увеличить') + ': ' + label);
+    // The authoring UI manages disabled separately while saving or uploading.
+    view.inert = !dialog.open && !image.naturalWidth;
+  };
+  const animate = (from, to, base) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !base.width || !base.height) return;
+    // Keep the loaded image (and GIF playback) while animating between its two layouts.
+    const frame = (rect) => ({transform:`translate(${rect.left-base.left}px, ${rect.top-base.top}px) scale(${rect.width/base.width}, ${rect.height/base.height})`});
+    return view.animate([frame(from),frame(to)],{duration:220,easing:'ease-in-out',fill:'both'});
+  };
+  const shrink = async () => {
+    if (!dialog.open || dialog.dataset.closing) return;
+    dialog.dataset.closing = 'true';
+    const from = view.getBoundingClientRect();
+    animation?.cancel();
+    animation = animate(from,spacer.getBoundingClientRect(),view.getBoundingClientRect());
+    if (animation) await animation.finished.catch(()=>{});
+    dialog.close();
+    animation?.cancel();
+    spacer.replaceWith(view);
+    delete dialog.dataset.closing;
+    sync();
+    view.focus({preventScroll:true});
+  };
+  view.addEventListener('click',()=>{
+    if (dialog.open) return shrink();
+    if (!image.naturalWidth) return;
+    const from = view.getBoundingClientRect();
+    spacer.style.width = from.width + 'px';
+    spacer.style.aspectRatio = `${from.width} / ${from.height}`;
+    view.replaceWith(spacer);
+    dialog.append(view);
+    view.style.setProperty('--media-ratio',image.naturalWidth/image.naturalHeight);
+    dialog.showModal();
+    sync();
+    const to = view.getBoundingClientRect();
+    animation = animate(from,to,to);
+  });
+  dialog.addEventListener('cancel',(e)=>{e.preventDefault();shrink();});
+  dialog.addEventListener('click',(e)=>{if (e.target===dialog) shrink();});
+  image.addEventListener('load',sync,{once:true});
+  image.addEventListener('error',sync,{once:true});
+  sync();
+  view.append(image);
+  figure.append(view,dialog);
+}
+function showLesson(lesson, {sections,lessons}, mediaUrl) {
+  main.append(heading(lesson.title,lesson.intro,sections.find((section)=>section.id===lesson.section)?.title));
   const order = create('ol','steps');
   for (const step of lesson.steps) {
     const row = create('li');
@@ -210,28 +513,1522 @@ function showLesson(lesson, lessons, mediaUrl) {
   const next = local[local.findIndex((x)=>x.id===lesson.id)+1];
   if (next) main.append(link('Следующий урок: ' + next.title,lessonUrl(next.id),'next'));
 }
-function renderReading(lessons, current, mediaUrl) {
+function renderReading(manual, current, mediaUrl) {
   main.replaceChildren();
-  if (current) showLesson(current,lessons,mediaUrl); else showHome(lessons);
+  if (current) showLesson(current,manual,mediaUrl); else showHome(manual);
   window.scrollTo(0,0);
 }
 q('.skip').addEventListener('click',(e)=>{e.preventDefault();main.focus();main.scrollIntoView();});
 
-const LOCAL_SEED = [{"id":"bullet","title":"Как создать пулю","intro":"Первый объект, два ключа позиции и проверка траектории.","section":"basics","steps":[{"title":"Выбери момент появления","body":"Открой уровень в редакторе и поставь курсор на тик, с которого должна появиться пуля.","media":null},{"title":"Добавь объект","body":"Создай объект на таймлайне. Выбери простую форму или спрайт и поставь объект в начальную точку.","media":null},{"title":"Задай движение","body":"Поставь ключ Position в точке старта. Перейди на более поздний тик, перемести объект и создай второй ключ. Запусти Preview Play чуть раньше появления пули.","media":null}]},{"id":"laser","title":"Как создать лазер","intro":"Раздели предупреждение и активную фазу луча.","section":"basics","steps":[{"title":"Подготовь луч","body":"Добавь вытянутую форму и поверни её в нужном направлении. Для визуального луча можешь взять LightBeam2D как основу.","media":null},{"title":"Разметь фазы","body":"Выбери на таймлайне момент предупреждения и момент включения. До включения сделай луч тонким или полупрозрачным, после включения обозначь опасную область явно.","media":null},{"title":"Проверь опасную зону","body":"Если луч должен наносить урон, настрой коллайдер отдельно от картинки. В Preview Play проверь, что у игрока есть время отреагировать и что попадание совпадает с видимым лучом.","media":null}]},{"id":"bouncing-ball","title":"Как создать прыгающий мячик","intro":"Сделай прыжок на ключах и подстрой высоту и ритм.","section":"basics","steps":[{"title":"Создай мячик","body":"Добавь круглый объект и запомни его нижнюю точку. Она будет положением при касании пола.","media":null},{"title":"Расставь ключи","body":"Для Position поставь три ключа: касание, верхняя точка прыжка, следующее касание. Для нескольких прыжков повтори этот рисунок на таймлайне.","media":null},{"title":"Подстрой кривую","body":"Сделай движение медленнее в верхней точке и быстрее перед касанием. Проверь в превью, что мяч не проваливается ниже пола.","media":null}]},{"id":"curves","title":"Ключевые кадры и кривые","intro":"Меняй скорость анимации, не сдвигая сами ключи.","section":"advanced","steps":[{"title":"Начни с двух ключей","body":"Выбери свойство, задай значения на двух тиках и прокрути промежуток между ними.","media":null},{"title":"Сравни интерполяции","body":"Посмотри, как отличаются Linear, Bézier и Hold на одном участке. Проверь переход и точные значения на границах.","media":null}]},{"id":"compositions","title":"Композиции","intro":"Собирай повторяющиеся группы объектов в один блок.","section":"advanced","steps":[{"title":"Выдели нужные клипы","body":"Собери объекты одного паттерна в композицию. Открой её из контекстного меню, чтобы редактировать внутренний таймлайн.","media":null},{"title":"Проверь экземпляр в уровне","body":"Вернись на основной таймлайн и проверь ход времени и порядок отрисовки вместе с окружающими объектами.","media":null}]},{"id":"variables","title":"Переменные и Expressions","intro":"Связывай свойства и управляй ими из одного места.","section":"advanced","steps":[{"title":"Заведи общую переменную","body":"Создай глобальную переменную и свяжи с ней параметр объекта через Expression.","media":null},{"title":"Проверь, когда значение читается","body":"Обычное выражение может обновляться вместе с таймлайном. Если нужно зафиксировать значение с начала клипа, используй init(…) и проверь результат при переходе сразу в середину.","media":null}]}];
+const LOCAL_SEED = {"sections":[{"id":"basics","title":"Для малышей","icon":null},{"id":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","title":"Всякие механики","icon":null},{"id":"rhythm","title":"Наличие капельки мозга","icon":null}],"lessons":[{"id":"create-level","title":"Создай свой первый уровень","intro":"","section":"basics","steps":[{"title":"Возьми трек","body":"Подойдёт WAV, MP3 или OGG от 30 секунд. Удобнее начать с ровного трека, например с Cadillac от MORGENSHTERN и Элджея (не реклама, а может, и нет?).","media":null},{"title":"Заполняем поля","body":"1. Выбираем файл с музыкой.\n2. Пишем название песни. Остальные поля заполняем по желанию.\n3. Создаём уровень.","media":{"key":"72b19ba5-bb9f-4631-822f-8a3799db7fd8.png","type":"image/png","name":"2592 (2026.12.09) (10.26.03) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Сохрани","body":"В открывшемся редакторе нажми Ctrl+S. Позже откроешь этот уровень кнопкой Edit на карточке.","media":null}]},{"id":"navigation","title":"Освой сцену, таймлайн и инспектор","intro":"","section":"basics","steps":[{"title":"Найди три панели","body":"1. Сцена показывает кадр.\n2. Внизу находится таймлайн с клипами.\n3. Справа находится Inspector с настройками выделенного объекта.","media":{"key":"d893cce7-7511-4e4b-9d5f-9d3ce2346dde.png","type":"image/png","name":"2593 (2026.12.09) (10.34.10) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Передвинь плейхед","body":"Щёлкни по линейке над дорожками. Вертикальная линия покажет текущее время.","media":{"key":"df18d7a1-e757-4a45-bd0c-4d8914812d0f.gif","type":"image/gif","name":"2594 (2026.12.09) (10.35.30) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Послушай таймлайн","body":"Space запускает и останавливает музыку и анимацию.","media":null},{"title":"Подвинь вид","body":"Наведи курсор на сцену или таймлайн. Зажми колёсико мыши и потяни. Можно также зажать Alt и тянуть левой кнопкой мыши. (Видео пока нет.)","media":null},{"title":"Приблизь кадр","body":"На сцене крути колесо. На таймлайне меняй масштаб времени через Alt+колесо.","media":{"key":"bfb22db9-3925-4103-832f-28ce1bf272f7.gif","type":"image/gif","name":"2599 (2026.12.09) (10.50.44) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Перейди на точный тик","body":"В поле времени рядом с Play введи 96 и нажми Enter.","media":{"key":"0338bfb9-bcc0-4c50-91b4-3ef1d859611f.gif","type":"image/gif","name":"2600 (2026.12.09) (10.52.11) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}}]},{"id":"first-run","title":"Первый объект и сохранения","intro":"","section":"basics","steps":[{"title":"Установка финиша","body":"1. Щёлкаем правой кнопкой мыши по полю текущего времени → Level timing → Set finish here.\n2. Маркер финиша появится на текущем тике. Его также можно передвинуть мышью.","media":{"key":"7a6c3162-45e2-46c1-bdf1-414ef03cc81d.mp4","type":"video/mp4","name":"2666 (2026.12.10) (06.26.17) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Установим оффсет","body":"У MP3 в начале иногда бывает короткая пауза. Чтобы пропустить её, зададим оффсет музыки.\n\n1. Ставим плейхед туда, где начинается музыка.\n2. Щёлкаем правой кнопкой мыши по полю текущего времени → Level timing → Set music offset.","media":{"key":"41f7f352-7a3a-4563-bb46-fab1f4c0aeaf.mp4","type":"video/mp4","name":"2669 (2026.12.10) (06.31.25) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Установка BPM","body":"BPM (количество ударов в минуту) определяется автоматически при создании уровня. Если темп определился неверно, его можно указать вручную.\n\n1. Открываем Edit → Level settings.\n2. Вводим нужное значение в поле BPM.","media":{"key":"a231deda-fb7c-4e6f-b072-f17a0835119c.mp4","type":"video/mp4","name":"2670 (2026.12.10) (06.38.20) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Создаём объект","body":"Щёлкаем правой кнопкой мыши в области таймлайна → Create object → Square.","media":{"key":"442778d8-2a2c-4ec2-9dc8-1054dbfb3cdc.mp4","type":"video/mp4","name":"2678 (2026.12.10) (07.13.47) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Анимация объекта","body":"Сделаем так, чтобы куб двигался вверх. Повтори действия из видео.","media":{"key":"fbfb2f72-b763-43f1-b767-a5f7801213bc.mp4","type":"video/mp4","name":"2679 (2026.12.10) (07.15.35) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Создаём взрыв из кубов","body":"Что сделали:\n1. Настроили движение куба вверх от центра.\n2. Создали композицию и разместили её центр в центре камеры, чтобы при вращении кубы вылетали из одной точки.\n3. Продублировали композицию и повернули каждую копию.","media":{"key":"b8619989-a863-4704-8bf8-df8f9dabf756.mp4","type":"video/mp4","name":"2677 (2026.12.10) (07.09.45) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Сохраняем уровень","body":"Нажимаем Esc → Save and leave.","media":null}]},{"id":"lesson-e135d3aa-75ff-4907-b6b4-73aafd294f17","title":"Создание лазера","intro":"","section":"rhythm","steps":[{"title":"Создаём квадрат","body":"ПКМ → Create object → Square.","media":{"key":"07db8cd9-47ca-4b97-a5c9-5fcb516befdb.jpg","type":"image/jpeg","name":"mpv-shot0001.jpg","caption":""}},{"title":"Выставляем настройки","body":"1. Продолжительность клипа: 384 тика.\n2. Позиция: X = 0, Y = 0.\n3. Scale: X = 1, Y = 9.\n4. Pivot: X = 0, Y = -0.5.\n\nМеняем Pivot, чтобы лазер масштабировался от нижнего края.","media":{"key":"53bbe739-664e-48c8-8833-1cfaecb9f2e9.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip.mp4","caption":""}},{"title":"Выставляем анимацию","body":"1. Создаём ключевые кадры на тике 288.\n2. На нулевом тике выставляем значения в ноль.\n3. На последнем активном тике ставим X = 0.\n\nПока лазер раскрывается медленно.","media":{"key":"7f5488cf-6be8-4656-9af2-e6387903917c.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (2).mp4","caption":""}},{"title":"Ускоряем анимацию","body":"Передвигаем ключевые кадры, чтобы лазер раскрывался быстрее. Скорость подбираем на свой вкус.","media":{"key":"de6803b8-ccfc-4ffe-9c5a-956140fa4fab.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (3).mp4","caption":""}},{"title":"Создаём предупреждение","body":"1. Копируем лазер.\n2. Удаляем ключевые кадры.\n3. Устанавливаем позицию.\n4. Выбираем полупрозрачный красный цвет.","media":{"key":"f7e88fd9-42c8-494b-9533-4546225c1a7f.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (4).mp4","caption":""}},{"title":"Анимируем цвет предупреждения","body":"Подбираем анимацию на свой вкус.","media":{"key":"a999e5fc-6699-45f5-872a-c83e6a2f93d2.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (5).mp4","caption":""}},{"title":"Создаём композицию","body":"Сначала добавим маркер вставки, чтобы при размещении композиции на выбранный тик приходился удар лазера, а не начало предупреждения.\n\n1. Щёлкаем правой кнопкой мыши по линейке таймлайна → Markers → Add insertion marker.\n2. Передвигаем маркер на тик удара лазера.\n3. Выделяем все объекты, которые войдут в композицию.\n4. Щёлкаем правой кнопкой мыши по выделенным клипам → Create composition.\n5. В качестве названия вводим LAZER.\n\nВ поле Center position задаём центр композиции. Чтобы он совпал с точкой, из которой появляется лазер, ставим X = 0, Y = -4.5. Белый плюс показывает положение центра.\n\nСтавим галочку Move markers from selected range, чтобы перенести маркер вставки с таймлайна внутрь композиции.\n\nВ конце нажимаем Create.","media":{"key":"b5769b90-058f-43a8-a56a-beaac01d185b.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (6).mp4","caption":""}},{"title":"Расставляем лазеры под бит","body":"Теперь по маркеру вставки легко расставить композиции в нужные моменты.","media":{"key":"2545003e-76f6-4243-9f26-8254279fd4ac.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (7).mp4","caption":""}},{"title":"Дополнительно","body":"Редактируем готовую композицию: анимируем цвет лазера и добавляем коллайдер, чтобы игрок мог столкнуться с лучом.","media":{"key":"79e3ef3a-d951-4d94-a4b7-5337b3c533e5.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (8).mp4","caption":""}}]},{"id":"lesson-22af160b-f9dc-42aa-a5b3-7c831735c561","title":"Работа с ключевыми кадрами","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Ставим первый ключ","body":"1. Выдели квадрат на таймлайне.\n2. Поставь плейхед в начало клипа.\n3. В Inspector открой Transform → Position и нажми кнопку справа от X. На этой строке появится ромб: он сохраняет текущее положение квадрата по X.","media":{"name":"01-first-key.jpg","key":"lesson-keyframes-2687-01-first-key.jpg","type":"image/jpeg","caption":""}},{"title":"Двигаем квадрат","body":"Поставь плейхед чуть дальше и потяни квадрат за красную стрелку. Можно просто ввести другое число в поле X.","media":{"name":"02-second-key.gif","key":"lesson-keyframes-2687-02-second-key.gif","type":"image/gif","caption":""}},{"title":"Смотрим, что получилось","body":"Верни плейхед к первому ключу и нажми Space. Квадрат поедет из одной точки в другую.\n\nПоставь третий ключ с другим X, если хочешь развернуть квадрат по дороге.","media":{"name":"03-playback.gif","key":"lesson-keyframes-2687-03-playback.gif","type":"image/gif","caption":""}},{"title":"Передвигаем ключи","body":"Потяни ромб влево или вправо. Значение ключа не изменится, а квадрат доберётся до этой позиции раньше или позже.\n\nЕсли ключи ушли за пределы экрана, нажми F.","media":{"name":"04-select-and-fit.jpg","key":"lesson-keyframes-2687-04-select-and-fit.jpg","type":"image/jpeg","caption":""}},{"title":"Открываем кривые","body":"Нажми значок кривой слева от Duration. В обычном режиме ключевые кадры стояли на одной высоте. На графике видно значение каждого ключа: слева направо идёт время, снизу вверх растёт значение.","media":{"name":"05-open-curves.gif","key":"lesson-keyframes-2687-05-open-curves.gif","type":"image/gif","caption":""}},{"title":"Выбираем, как двигаться между ключами","body":"Выдели среднюю точку на графике и нажми F7. Появится ручка Безье.\n\nРежимы интерполяции:\nF6 — линейная: между ключами идёт прямая.\nF7 — кривая Безье: значение меняется по плавной кривой.\nF8 — удержание: значение сохраняется до следующего ключевого кадра, а затем меняется сразу.","media":{"name":"06-bezier.jpg","key":"lesson-keyframes-2687-06-bezier.jpg","type":"image/jpeg","caption":""}},{"title":"Крутим ручку","body":"Потяни голубой кончик ручки (ус). Сам ключ останется на месте, а линия между ключами изменится. Чем круче линия, тем быстрее меняется X.","media":{"name":"07-tangent-handles.gif","key":"lesson-keyframes-2687-07-tangent-handles.gif","type":"image/gif","caption":""}},{"title":"Добавляем движение вверх или вниз","body":"Поставь ключи рядом с Y так же, как ставил их рядом с X.","media":{"name":"08-two-axes.jpg","key":"lesson-keyframes-2687-08-two-axes.jpg","type":"image/jpeg","caption":""}},{"title":"Выделение полей","body":"Выдели нужные поля, чтобы видеть только их кривые. Щелчок с зажатым Shift добавляет поле к выделению. Чтобы снять выделение, щёлкни по пустому месту в Inspector.","media":{"key":"4a6c32ce-5109-4298-b267-1993dd8da675.gif","type":"image/gif","name":"2689 (2026.12.10) (11.15.23) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Редактируем несколько ручек Безье","body":"Выдели несколько ключевых кадров и зажми Shift, чтобы двигать сразу несколько ручек.","media":{"key":"4fcb6dba-f6ee-4fe7-8921-b550f97d90b3.gif","type":"image/gif","name":"2693 (2026.12.10) (11.37.04) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}}]},{"id":"lesson-b7a0c056-7c68-4b8e-a11a-0c22edffac9f","title":"Работа с композициями","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Что такое композиции?","body":"Композиция — это заготовка с объектами. Если изменить заготовку, обновятся и все её экземпляры.","media":null},{"title":"Пример создания","body":"Вот куб, который движется из центра влево.\n\n1. Щёлкаем правой кнопкой мыши по клипу.\n2. Выбираем Composition → Create composition.\n3. В первом поле вводим имя композиции.\n4. В поле Center position задаём её центр. Я делаю пулю, поэтому ставлю нули по обеим осям: квадрат будет вылетать ровно из центра.\n5. Move markers from selected range переносит маркеры из выбранного диапазона таймлайна внутрь композиции. Сейчас маркеров нет, поэтому галочка ничего не меняет. К этому ещё вернёмся.","media":{"key":"211111fc-3f04-4dc2-bbd7-77e9fc63cdcd.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Манипуляции с композицией","body":"Теперь композицию можно дублировать и расставлять по сцене. Её можно поворачивать, масштабировать и анимировать как обычный объект.","media":{"key":"ffb0d459-b8e0-4226-8a70-78cfb585af48.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Редактирование композиции","body":"Второй куб, который я скопировал, исчезает, не успев вылететь за границы камеры. Увеличим длительность его клипа на таймлайне.\n\nДважды щёлкни по композиции, чтобы открыть её на редактирование.","media":{"key":"86630325-3a62-4b94-8b6b-f613c0691d23.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Редактирование в контексте и без него","body":"По двойному клику композиция открывается в режиме редактирования в контексте. Кроме объектов этой композиции, на фоне будут видны остальные объекты уровня.\n\nЩёлкни правой кнопкой мыши по композиции, чтобы выбрать редактирование в контексте или без него.","media":{"key":"39a4c763-afcc-49d1-872f-dad3d798f514.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Список всех композиций","body":"Открой вкладку Composition в правой панели рядом с Inspector. Там находятся все созданные композиции.\n\nЩёлкни правой кнопкой мыши по композиции в списке, чтобы редактировать, переименовать или удалить её.","media":{"key":"6ef85ad9-b8c8-4c8b-89c7-de715af688d9.png","type":"image/png","name":"2740 (2026.12.11) (10.57.02) (BAKH_·_Мануал_редактора_(офлайн)_-_Google_Chrome).png","caption":""}},{"title":"Работа с маркером вставки","body":"Вернёмся к маркерам. Маркер вставки позволяет привязать композицию к нужному моменту внутри неё, а не к началу клипа.\n\nВ примере с лазером нужно, чтобы при вставке выбранный тик совпадал с ударом о стенку.\n\nПовтори действия из видео. В окне создания композиции поставь её центр у нижнего края лазера: Y = -4.5. Так будет удобнее расставлять копии на сцене: центр совпадёт с точкой появления луча. Высота камеры — 9 единиц, половина — 4,5. Знак минус означает, что точка находится ниже центра камеры, где Y = 0.\n\nНе забудь поставить галочку Move markers from selected range, чтобы маркер вставки перенёсся внутрь композиции.","media":{"key":"676f83dc-e394-4f6f-9c0b-bfd19e8a5282.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}}]},{"id":"lesson-dad8e6a8-3c2f-4e13-afa9-5822c3e1f2f6","title":"Работа с коллайдерами","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Добавляем прямоугольный коллайдер","body":"1. Выбираем нужный объект.\n2. Прокручиваем Inspector до конца.\n3. Нажимаем Add component.\n4. Выбираем Physics.\n5. Выбираем Box collider.","media":{"key":"dd52f1f8-540f-447c-9efa-577bc5e84027.mp4","type":"video/mp4","name":"2699 (2026.12.10) (14.29.57) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Что значат поля","body":"1. Size X и Y — размер коллайдера.\n2. Offset X и Y — смещение коллайдера относительно центра.\n3. Trigger — в режиме триггера объект не сталкивается с игроком физически.\n4. Dangerous — включает урон при контакте.\n5. One Way Platform — платформа удерживает игрока, когда он падает сверху, и пропускает его, когда он прыгает снизу.\n6. Carry Player — движущийся коллайдер перемещает стоящего на нём игрока.\n7. Transfer Boost — передаёт импульс игроку, когда тот перестаёт соприкасаться с коллайдером.","media":{"key":"c41047e9-20b1-48c1-8918-685364efa8a3.png","type":"image/png","name":"2700 (2026.12.10) (14.30.35) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Круглый коллайдер","body":"Настройки почти такие же, как у прямоугольного коллайдера. Поле Radius задаёт радиус.","media":{"key":"144c1541-b487-4f93-b373-58dd11a0200e.png","type":"image/png","name":"2701 (2026.12.10) (14.36.57) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Полигональный коллайдер","body":"Кнопка Edit collider позволяет менять форму коллайдера. Левой кнопкой мыши перетаскиваем точки или добавляем новую точку щелчком по линии. Правой кнопкой удаляем точку. У полигона должно остаться не меньше трёх точек.\n\nEdge Collider оставляет столкновения только по контуру. Внутри него игрока не выталкивает.","media":{"key":"c19a551f-206e-4642-a9b3-624666832766.mp4","type":"video/mp4","name":"2702 (2026.12.10) (14.38.18) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}}]},{"id":"lesson-4b1da44c-a51f-452f-9412-9cb24ab8570c","title":"Работа с картинками","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Создаём объект со спрайтом","body":"1. Создаём пустой объект.\n2. Добавляем компонент Sprite renderer.\n3. Нажимаем Set native size.\n\nТеперь квадрат отображается спрайтом, а не процедурной фигурой. У процедурной фигуры контур остаётся чётким при масштабировании, а у спрайта при увеличении могут стать заметны пиксели.","media":{"key":"9ebfe81f-e110-4c2f-bdfc-c746507a754c.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Добавляем своё изображение","body":"Нажимаем на поле спрайта, чтобы открыть галерею. В ней можно выбрать готовый спрайт или добавить своё изображение кнопкой Add sprite.","media":{"key":"bf6135a8-b28b-4bf9-a8c6-9441508b9812.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Переименовываем спрайт","body":"Выделяем нужный спрайт и нажимаем F2.","media":{"key":"88b944fa-7a20-4afd-a7af-1a7d128c8ca6.gif","type":"image/gif","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Устанавливаем настройки картинки","body":"Pixels per unit — количество пикселей на одну единицу сцены. По превью слева видно, сколько места займёт спрайт после нажатия Set native size.\n\nFilter mode — режим фильтрации. Point оставляет пиксели чёткими, а Bilinear сглаживает переходы между ними. Trilinear здесь выглядит так же, как Bilinear.","media":{"key":"1924b544-fd00-49f8-9ccc-fceb6d935dd9.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Установка цвета","body":"Нажимаем на поле цвета и выбираем оттенок.\n\nBlend mode задаёт способ наложения. Попробуй несколько режимов и сравни результат.","media":{"key":"69c254b9-1cec-4879-99d0-b2a3daaaa1f0.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}}]},{"id":"lesson-77a6fe80-5e68-49a6-aac0-de29c3921ce7","title":"Экспрешены","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Что такое экспрешен?","body":"Это математическое выражение, которое помогает автоматизировать действия с помощью формулы.","media":null},{"title":"Открываем поле экспрешена","body":"Нажимаем Alt + ЛКМ по кнопке ключевого кадра.","media":{"key":"5832f0a7-0962-49b8-ad7c-a18a5ffbec2d.gif","type":"image/gif","name":"2703 (2026.12.10) (14.49.14) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Записываем первый экспрешен","body":"В появившемся поле пишем localTime.\n\nТеперь значение поля берётся из локального времени, которое отсчитывается с начала клипа.","media":{"key":"26037c27-0f9a-42be-80f0-79039e4a662a.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Ускоряем движение","body":"Если панель закрылась после снятия выделения с объекта, снова нажмите fx.\n\nЧтобы объект двигался быстрее, умножим локальное время на 10: localTime*10.","media":{"key":"d8338812-4e96-41dd-ba71-362973f925e3.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Делаем анимацию покачивания","body":"Заменяем формулу на sin(localTime).\n\nТеперь объект будет качаться из стороны в сторону. Чтобы качание стало быстрее, умножь аргумент синуса на 10: sin(localTime*10). Чтобы увеличить амплитуду, умножь результат на 10: sin(localTime)*10.","media":{"key":"9e79d503-8265-4926-a074-c562ffa23f8e.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Добавляем в формулу значение поля","body":"Изначально объект качался вокруг нуля. Чтобы он качался вокруг исходной позиции, прибавим value: value + sin(localTime).","media":{"key":"011f3109-3dfd-404b-bae7-e92622f42249.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Подсказка","body":"Чтобы посмотреть доступные функции, нажми на знак вопроса в левом верхнем углу. Откроется подсказка с краткими описаниями.","media":{"key":"b3558cf2-f52b-4345-901d-459fd8c5e14f.png","type":"image/png","name":"2705 (2026.12.10) (14.52.26) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Экспрешены в ключевых кадрах","body":"Экспрешены можно использовать и в ключевых кадрах. Щёлкни правой кнопкой мыши по выбранному ключу и нажми Edit Value. В этом окне можно изменить значение ключа, а на второй вкладке — вписать экспрешен.","media":{"key":"857ae367-b6b2-4014-a908-582f045b7e09.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}}]},{"id":"lesson-d87089e8-174c-4071-b5aa-07dc8652f3fd","title":"Переменные","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Зачем мне это?","body":"Вкладка Variables позволяет задать общие настройки уровня. Например, можно настроить один цвет для нескольких объектов, а потом менять его в одном месте, не перекрашивая каждый объект отдельно.","media":null},{"title":"Начнём со встроенных переменных","body":"1. Переходим во вкладку Variables.\n2. Нажимаем Add → Preset fields → Player Type.\n\nМы добавили поле, с помощью которого можно менять тип управления игроком по ходу уровня.","media":{"key":"ac6e5221-0b65-46aa-91b2-af8cad93e309.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Анимация поля","body":"Переменные можно анимировать так же, как обычные поля в Inspector.","media":{"key":"b3c8064b-ddc6-4445-a2cf-470c1305dab6.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Смотрим результат","body":"Запусти Preview Play, чтобы посмотреть результат.","media":{"key":"3aeb67b7-d61c-4af7-ba95-d263b8861407.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Создаём поле виньетки","body":"Среди заготовок есть не только настройки игрока, но и эффекты уровня. Их тоже можно анимировать.","media":{"key":"beb21700-20f5-48e2-a320-fd87cea20210.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Экспрешен для эффекта","body":"Как и в Inspector, в поле можно добавить экспрешен. Пример из видео: sin(localTime*10).","media":{"key":"6827b332-3f17-4b8b-a6e4-12885d90605f.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Экспрешены в ключевых кадрах","body":"Экспрешен можно вписать и в ключевой кадр, как в Inspector.","media":{"key":"8f79fb7d-b917-47c2-847e-46578e3b9624.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Теперь самое главное","body":"Создаём своё поле, чтобы потом использовать его значение в других полях.","media":{"key":"553f977a-0c2b-446f-919d-78e115f87f82.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Подключаем глобальную переменную к позиции","body":"В примере я создал куб и вписал в экспрешен global.Variable3.\n\nПрефикс global даёт доступ к глобальным переменным.\n\nVariable3 — имя переменной. Его можно поменять во вкладке Variables.","media":{"key":"505eaa1d-da5e-4ad1-8ca5-d689294773bd.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Закрепляем поле на таймлайне","body":"Для удобства отдельное поле можно закрепить прямо на таймлайне.","media":{"key":"6253f46f-ac5d-4b06-a257-91119c58d80b.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}}]}]};
+const LOCAL_LESSON_COPYEDIT = [{"id":"create-level","steps":[{"before":{"title":"Возьми трек","body":"Подойдёт WAV, MP3 или OGG от 30 секунд. Удобнее начать с ровного трека например  MORGENSHTERN & Элджей - Cadillac (не реклама, а может и нет?)"},"after":{"body":"Подойдёт WAV, MP3 или OGG от 30 секунд. Удобнее начать с ровного трека, например с Cadillac от MORGENSHTERN и Элджея (не реклама, а может, и нет?)."}},{"before":{"title":"Заполняем поля","body":"1. Выбираем файл музыки\n2. Пишем название песни\n(Остальные поля по желанию)\n3. Создаём уровень"},"after":{"body":"1. Выбираем файл с музыкой.\n2. Пишем название песни. Остальные поля заполняем по желанию.\n3. Создаём уровень."}}]},{"id":"navigation","steps":[{"before":{"title":"Найди три панели","body":"1. Сцена показывает кадр. \n2. Внизу таймлайн с клипами\n3. Cправа Inspector с настройками выделенного объекта."},"after":{"body":"1. Сцена показывает кадр.\n2. Внизу находится таймлайн с клипами.\n3. Справа находится Inspector с настройками выделенного объекта."}},{"before":{"title":"Подвинь вид","body":"Наведи мышь на сцену или таймлайн. Зажми колёсико и потяни. Можно также тянуть с Alt и левой кнопкой. (НЕТУ ФАЙЛА)"},"after":{"body":"Наведи курсор на сцену или таймлайн. Зажми колёсико мыши и потяни. Можно также зажать Alt и тянуть левой кнопкой мыши. (Видео пока нет.)"}}]},{"id":"first-run","steps":[{"before":{"title":"Установка финиша","body":"1. Кликаем правой кнопкой мышы по полю текущего времени -> Level timing -> Set finish here\n2. После этого подставится маркер финиша прямо на месте текущего времени (их можно двигать и мышкой)\n"},"after":{"body":"1. Щёлкаем правой кнопкой мыши по полю текущего времени → Level timing → Set finish here.\n2. Маркер финиша появится на текущем тике. Его также можно передвинуть мышью."}},{"before":{"title":"Установим оффсет","body":"Так как я загрузил mp3 у этого формата есть особенность из за которой в начале может небольшой участок тишины, что бы его пропустить мы поставим оффсет музыки.\n\n1. Устанавливаем текущее время на место где начинается музыка\n2. Правой кнопкой мыши по полю текущего времени -> Level timing -> Set music offset"},"after":{"body":"У MP3 в начале иногда бывает короткая пауза. Чтобы пропустить её, зададим оффсет музыки.\n\n1. Ставим плейхед туда, где начинается музыка.\n2. Щёлкаем правой кнопкой мыши по полю текущего времени → Level timing → Set music offset."}},{"before":{"title":"Установка BPM","body":"BPM (Количество удар в минуту) автоматически считается при создании уровня, но если вдруг он не правильный то его можно настроить самостоятельно\n\n1. Edit -> Level settings\n2. Видим поле BPM туда и вписываем его"},"after":{"body":"BPM (количество ударов в минуту) определяется автоматически при создании уровня. Если темп определился неверно, его можно указать вручную.\n\n1. Открываем Edit → Level settings.\n2. Вводим нужное значение в поле BPM."}},{"before":{"title":"Всё теперь можно создать объект","body":"Правый клик в области таймлайна -> create object -> square\n"},"after":{"title":"Создаём объект","body":"Щёлкаем правой кнопкой мыши в области таймлайна → Create object → Square."}},{"before":{"title":"Анимация объекта","body":"Сделаем что бы куб двигался вверх, следим действиями за видео:\n\n\n"},"after":{"body":"Сделаем так, чтобы куб двигался вверх. Повтори действия из видео."}},{"before":{"title":"Создадим взрыв из кубов теперь","body":"Что сделали:\n1. Создали анимацию движение вверх от центра\n2. Создали композицию и её центр установили в центре камеры что бы при вращении композиции все объекты вылетали из центра\n3. Продублировали композицию и каждую копию прокрутили"},"after":{"title":"Создаём взрыв из кубов","body":"Что сделали:\n1. Настроили движение куба вверх от центра.\n2. Создали композицию и разместили её центр в центре камеры, чтобы при вращении кубы вылетали из одной точки.\n3. Продублировали композицию и повернули каждую копию."}},{"before":{"title":"Всё пойдёт","body":"Нажимаем ESC -> Save and leave"},"after":{"title":"Сохраняем уровень","body":"Нажимаем Esc → Save and leave."}}]},{"id":"lesson-e135d3aa-75ff-4907-b6b4-73aafd294f17","steps":[{"before":{"title":"Создаём квадрат","body":"ПКМ -> Create object -> Square"},"after":{"body":"ПКМ → Create object → Square."}},{"before":{"title":"Выставляем настройки","body":"1. Продолжительность клипа 384 тика\n2. Позиция по нулям\n3. Скейл X = 1, Y = 9\n4. Pivot X = 0, Y = -0.5\n\nПивот меняем что бы центр скейла лазера был из нижнего края"},"after":{"body":"1. Продолжительность клипа: 384 тика.\n2. Позиция: X = 0, Y = 0.\n3. Scale: X = 1, Y = 9.\n4. Pivot: X = 0, Y = -0.5.\n\nМеняем Pivot, чтобы лазер масштабировался от нижнего края."}},{"before":{"title":"Выставляем анимацию","body":"1. Создаём ключевые кадры на тике 288\n2. На нулевом тике ставим всё по нулям\n3. На последнем активном тике ставим X = 0.\n\nПолучается медленная анимация лазера"},"after":{"body":"1. Создаём ключевые кадры на тике 288.\n2. На нулевом тике выставляем значения в ноль.\n3. На последнем активном тике ставим X = 0.\n\nПока лазер раскрывается медленно."}},{"before":{"title":"Ускоряем анимацию","body":"Теперь двигаем ключевые кадры так что бы анимаци была быстрой на своё усмотрение"},"after":{"body":"Передвигаем ключевые кадры, чтобы лазер раскрывался быстрее. Скорость подбираем на свой вкус."}},{"before":{"title":"Создаём предупреждение","body":"1. Копируем лазер\n2. Удаляем ключевые кадры\n3. Устанавливаем позицию\n4. Красим в прозрачный красный цвет"},"after":{"body":"1. Копируем лазер.\n2. Удаляем ключевые кадры.\n3. Устанавливаем позицию.\n4. Выбираем полупрозрачный красный цвет."}},{"before":{"title":"Добавим анимацию цвета предупреждение","body":"Делаем на своё усмотрение"},"after":{"title":"Анимируем цвет предупреждения","body":"Подбираем анимацию на свой вкус."}},{"before":{"title":"Создаём композицию","body":"Для начала создадим маркер вставки что бы при вставки композиции начало было не с начала объектов а с начала удара лазера\n\n1. ПКМ по линейке таймлайна -> Markers -> Add insertion marker\n2. Перемещаем маркер в место удара лазера\n3. Дальше выделяем все объекты которые попадут в композицию\n4. Правой кнопкой мышы по выделенным клипам -> Create composition\n5. В поле название пишем \"LAZER\".\nДальше идёт поле Center composition тут важно, это поле определяет цент композиции, для нас что бы было удобнее нужно что бы цент был из точки где лазер появляется, поэтому ставим позицию так: X = 0, Y = -4.5. Смотрим где находится белый плюс он показывает где находится цент.\n\nЕщё важное поле, \"Move markers from selectet range\", тут обязатльно ставим галочку, это поло означаем будет ли переносится маркеры из таймлайна внутрь композиции, в данном случае мы специально поставить маркер вставки и его нам надо перенести.\n\nВ конце жмём \"Create\""},"after":{"body":"Сначала добавим маркер вставки, чтобы при размещении композиции на выбранный тик приходился удар лазера, а не начало предупреждения.\n\n1. Щёлкаем правой кнопкой мыши по линейке таймлайна → Markers → Add insertion marker.\n2. Передвигаем маркер на тик удара лазера.\n3. Выделяем все объекты, которые войдут в композицию.\n4. Щёлкаем правой кнопкой мыши по выделенным клипам → Create composition.\n5. В качестве названия вводим LAZER.\n\nВ поле Center position задаём центр композиции. Чтобы он совпал с точкой, из которой появляется лазер, ставим X = 0, Y = -4.5. Белый плюс показывает положение центра.\n\nСтавим галочку Move markers from selected range, чтобы перенести маркер вставки с таймлайна внутрь композиции.\n\nВ конце нажимаем Create."}},{"before":{"title":"Расставляем лазеры под бит","body":"Теперь ориентируясь на маркер вставки мы сможем легко расставить композиции по времени"},"after":{"body":"Теперь по маркеру вставки легко расставить композиции в нужные моменты."}},{"before":{"title":"Дополнительно","body":"Редактируем готовую композицию, добовляем анимацию цвета лазеру и добовляем колайдер для столкновения игрока с препятствием"},"after":{"body":"Редактируем готовую композицию: анимируем цвет лазера и добавляем коллайдер, чтобы игрок мог столкнуться с лучом."}}]},{"id":"lesson-22af160b-f9dc-42aa-a5b3-7c831735c561","steps":[{"before":{"title":"Ставим первый ключ","body":"1. Выдели квадрат на таймлайне\n2. Поставь плейхэд в начало клипа\n3. В Inspector открой Transform -> Position. Нажми кнопку справа от X. На этой же строке появится ромб. Он запомнил, где сейчас квадрат"},"after":{"body":"1. Выдели квадрат на таймлайне.\n2. Поставь плейхед в начало клипа.\n3. В Inspector открой Transform → Position и нажми кнопку справа от X. На этой строке появится ромб: он сохраняет текущее положение квадрата по X."}},{"before":{"title":"Двигаем квадрат","body":"Поставь плейхэд чуть дальше и потяни квадрат за красную стрелку. Можно просто ввести другое число в X"},"after":{"body":"Поставь плейхед чуть дальше и потяни квадрат за красную стрелку. Можно просто ввести другое число в поле X."}},{"before":{"title":"Смотрим, что получилось","body":"Верни плейхэд к первому ключу и нажми Space. Квадрат поедет из одной точки в другую. \n\nПоставь третий ключ с другим X, если хочешь развернуть его по дороге."},"after":{"body":"Верни плейхед к первому ключу и нажми Space. Квадрат поедет из одной точки в другую.\n\nПоставь третий ключ с другим X, если хочешь развернуть квадрат по дороге."}},{"before":{"title":"Передвигаем ключи","body":"Потяни ромб влево или вправо. Число в ключе останется прежним, а квадрат доберётся до этой позиции раньше или позже. \n\nЕсли они разъехались за экран, нажми F."},"after":{"body":"Потяни ромб влево или вправо. Значение ключа не изменится, а квадрат доберётся до этой позиции раньше или позже.\n\nЕсли ключи ушли за пределы экрана, нажми F."}},{"before":{"title":"Открываем кривые","body":"Нажми значок кривой слева от Duration. В строках ключевые кадры стояли на одной высоте. Здесь видно, какое число записано в каждом: слева направо идёт время, снизу вверх растёт значение."},"after":{"body":"Нажми значок кривой слева от Duration. В обычном режиме ключевые кадры стояли на одной высоте. На графике видно значение каждого ключа: слева направо идёт время, снизу вверх растёт значение."}},{"before":{"title":"Выбираем, как двигаться между ключами","body":"Выдели среднюю точку на графике и нажми F7.  Появится ручка Безье. \n\nВсе состояния ключа\nF6 = линейны, прямая линия\nF7 = кривая безье, значение меняется по плавному график\nF8 = удержание, этот ключ задаёт резки порог и держит число до следующего ключевого кадра"},"after":{"body":"Выдели среднюю точку на графике и нажми F7. Появится ручка Безье.\n\nРежимы интерполяции:\nF6 — линейная: между ключами идёт прямая.\nF7 — кривая Безье: значение меняется по плавной кривой.\nF8 — удержание: значение сохраняется до следующего ключевого кадра, а затем меняется сразу."}},{"before":{"title":"Крутим ручку","body":"Потяни голубой кончик ручки (ус). Сам ключ останется на месте, а линия между ключами изменится. Чем круче линия, тем быстрее меняется X"},"after":{"body":"Потяни голубой кончик ручки (ус). Сам ключ останется на месте, а линия между ключами изменится. Чем круче линия, тем быстрее меняется X."}},{"before":{"title":"Добавляем движение вверх или вниз","body":"Поставь ключи рядом с Y так же, как ставил их у X."},"after":{"body":"Поставь ключи рядом с Y так же, как ставил их рядом с X."}},{"before":{"title":"Выделение полей","body":"Выделение поля позволяет скрыть ненужные кривые, нажатие с shift добавляет поля в выделение. Что бы снять в выделение тыкните в пустое место в инспекторе"},"after":{"body":"Выдели нужные поля, чтобы видеть только их кривые. Щелчок с зажатым Shift добавляет поле к выделению. Чтобы снять выделение, щёлкни по пустому месту в Inspector."}},{"before":{"title":"Мульти редактирование усов кривых","body":"Выделите несколько ключевых кадров и нажмите shift что бы двигать одновременно несколько усов"},"after":{"title":"Редактируем несколько ручек Безье","body":"Выдели несколько ключевых кадров и зажми Shift, чтобы двигать сразу несколько ручек."}}],"title":{"before":"Работа ключевых кадров","after":"Работа с ключевыми кадрами"}},{"id":"lesson-b7a0c056-7c68-4b8e-a11a-0c22edffac9f","steps":[{"before":{"title":"Что такое композиции?","body":"Композиция это заготовленный контейнер с объектами который легко изменять и все его экземпляры также изменятся"},"after":{"body":"Композиция — это заготовка с объектами. Если изменить заготовку, обновятся и все её экземпляры."}},{"before":{"title":"Пример создания","body":"Вот у меня есть куб который просто движется от центра влево\n\n1. Нажимаем на клип ПКМ\n\n2. Composition -> Create composition\n\n3. Первое поле имя композиции\n\n4. Второе center position, тут определяется центральная позиция композиции, так как я делаю типа пули то надо что бы квадрат вылетал чётка из центра и поэтому я ставлю позицию 0 везде.\n\n5. Move markesr from selectet range: это означает перенос всех маркеров которые входят в радиуст композиции внутрь композиции а с таймлайна они исчезнут, так как сейчас этих маркеров нету тут неважно что ставить, к этому мы ещё вернёмся"},"after":{"body":"Вот куб, который движется из центра влево.\n\n1. Щёлкаем правой кнопкой мыши по клипу.\n2. Выбираем Composition → Create composition.\n3. В первом поле вводим имя композиции.\n4. В поле Center position задаём её центр. Я делаю пулю, поэтому ставлю нули по обеим осям: квадрат будет вылетать ровно из центра.\n5. Move markers from selected range переносит маркеры из выбранного диапазона таймлайна внутрь композиции. Сейчас маркеров нет, поэтому галочка ничего не меняет. К этому ещё вернёмся."}},{"before":{"title":"Манипуляции с композицией","body":"Теперь после создания композиции мы можем спокойно его дублировать и расставлять по сцене, также можем поворачивать, скейлить, анимировать вобщем как с обычным объектом"},"after":{"body":"Теперь композицию можно дублировать и расставлять по сцене. Её можно поворачивать, масштабировать и анимировать как обычный объект."}},{"before":{"title":"Редактирование композиции","body":"Сейчас второй куб который я скопировал изсчезает до того как улетит за границы камеры, поэтому нам нужно его отредактировать что бы увеличить длительность жизни на таймлайне.\n\nДелаем двойной клик по композиции и мы открываем его в режиме радктирования"},"after":{"body":"Второй куб, который я скопировал, исчезает, не успев вылететь за границы камеры. Увеличим длительность его клипа на таймлайне.\n\nДважды щёлкни по композиции, чтобы открыть её на редактирование."}},{"before":{"title":"Редактирование в контексте и без","body":"Если открывать двойным кликом редактирование композиций то по умолчание открывается редактирование в контексте, это значит что вы будете выдеть на фоне все остальные объекты по мимо объектов редактируюемой композиции\n\nНажмите на композицию правой кнопкой мыши и посмотрите там варианты редактирование в контексте и без"},"after":{"title":"Редактирование в контексте и без него","body":"По двойному клику композиция открывается в режиме редактирования в контексте. Кроме объектов этой композиции, на фоне будут видны остальные объекты уровня.\n\nЩёлкни правой кнопкой мыши по композиции, чтобы выбрать редактирование в контексте или без него."}},{"before":{"title":"Список всех композиций","body":"Откройте вкладку Composition, в правом окне где находится инспектор, тут вы увидете все созданные вами композиции.\n\nНажав ПКМ по элементу из списка вы может также начать редактирова или переменовать композцию или вовсе удалить от сюда"},"after":{"body":"Открой вкладку Composition в правой панели рядом с Inspector. Там находятся все созданные композиции.\n\nЩёлкни правой кнопкой мыши по композиции в списке, чтобы редактировать, переименовать или удалить её."}},{"before":{"title":"Работа с маркером вставки","body":"Теперь возвращаемся к маркерам. Для композиции особенно полезен маркер вставки, он позволяет композицию не с начала его действия а с начала откуда стоит маркер. \n\nВ данном примере я создал лазер и тут надо сделать что бы при вставке начиналось с удара лазера о стенку.\n\nДля того что бы это всё работало смотри как идёт дествия на видео, отдельно заострю внимание на окне создания композции, получается цент ставим вниз лазере тоесть по Y = -4.5. Почему? во первых на надо что бы центр композиции был ровно из места появления лазера, что бы было удобнее потом его копии расставлять на сцене а во вторых почему такая позция? потому что высота камеры в сцене 9 юнитов и половина будет 4.5 а минус стоит потому что точка отсчёта в сцене идёт от центра камеры и в центре позиция 0. \n\nИ ещё один важный момент, так как мы поставили марке и нам надо его перенести внутрь композиции мы должны поставить галочку move markers from selecte range"},"after":{"body":"Вернёмся к маркерам. Маркер вставки позволяет привязать композицию к нужному моменту внутри неё, а не к началу клипа.\n\nВ примере с лазером нужно, чтобы при вставке выбранный тик совпадал с ударом о стенку.\n\nПовтори действия из видео. В окне создания композиции поставь её центр у нижнего края лазера: Y = -4.5. Так будет удобнее расставлять копии на сцене: центр совпадёт с точкой появления луча. Высота камеры — 9 единиц, половина — 4,5. Знак минус означает, что точка находится ниже центра камеры, где Y = 0.\n\nНе забудь поставить галочку Move markers from selected range, чтобы маркер вставки перенёсся внутрь композиции."}}]},{"id":"lesson-dad8e6a8-3c2f-4e13-afa9-5822c3e1f2f6","steps":[{"before":{"title":"Добавляем квадратный колайдер","body":"1. Выбираем нужный объект\n2. В инспекторе листаем в самый низ\n3. Нажимаем кнопку Add component\n4. Выбираем physycs\n5. Выбираем Box collider"},"after":{"title":"Добавляем прямоугольный коллайдер","body":"1. Выбираем нужный объект.\n2. Прокручиваем Inspector до конца.\n3. Нажимаем Add component.\n4. Выбираем Physics.\n5. Выбираем Box collider."}},{"before":{"title":"Поясняю за поля","body":"1. Size X, Y = Это размер коллайдера\n2. Offset X, Y = Смещение колайдера относительно центра\n3. Trigger = Переключает колайдер в режим тригера, в этом режиме объект перестаёт сталкиваться физически с игроком\n4. Dangerous = Переключатель которые определяет будет ли этот колайдер наносить игроку урон\n5. One Way Platform = Переключает колайдер в режим платформы которая фическая только если падать сверху а если снизу прыгать то он пропускает игрока мимо себя\n6. Carry Player = Если игрок будет стоять на коладере то колайдер будет тянуть игрока за собой\n7. Transfer boost = Передаёт накопленный импуль игроку при потере контакта с колайдером"},"after":{"title":"Что значат поля","body":"1. Size X и Y — размер коллайдера.\n2. Offset X и Y — смещение коллайдера относительно центра.\n3. Trigger — в режиме триггера объект не сталкивается с игроком физически.\n4. Dangerous — включает урон при контакте.\n5. One Way Platform — платформа удерживает игрока, когда он падает сверху, и пропускает его, когда он прыгает снизу.\n6. Carry Player — движущийся коллайдер перемещает стоящего на нём игрока.\n7. Transfer Boost — передаёт импульс игроку, когда тот перестаёт соприкасаться с коллайдером."}},{"before":{"title":"Круглый колайдер","body":"Практически такие же настройки как и у квадратного колайдера но тут появляется поле Radius который определяет радиус колайдера"},"after":{"title":"Круглый коллайдер","body":"Настройки почти такие же, как у прямоугольного коллайдера. Поле Radius задаёт радиус."}},{"before":{"title":"Полигон колайдер","body":"Кнопка edit collider позволяет редактировать форму колайдера, левой кнопкой мышы двигаем точки и создаём новые если кликнуть по линии. Правая кнопка мышы удаляет выделенную точку, меньше 3 точек быть не может.\n\nПоле edge collider делает физическими только рамку колайдера а внутри неё игрока не будет выталкивать"},"after":{"title":"Полигональный коллайдер","body":"Кнопка Edit collider позволяет менять форму коллайдера. Левой кнопкой мыши перетаскиваем точки или добавляем новую точку щелчком по линии. Правой кнопкой удаляем точку. У полигона должно остаться не меньше трёх точек.\n\nEdge Collider оставляет столкновения только по контуру. Внутри него игрока не выталкивает."}}],"title":{"before":"Работа с колайдерами","after":"Работа с коллайдерами"}},{"id":"lesson-4b1da44c-a51f-452f-9412-9cb24ab8570c","steps":[{"before":{"title":"Создаём объект со спрайтом","body":"1. Создём пустой объект\n2. Добовляем компонент Sprite rendere\n3. Нажимаем Set native size\n\nТеперь мы создали куб через спрайт а не процедурный шейп, отличее в том что процедурный шейп он веркторный и не теряет качество при скейлинге в отличее от спрайтов"},"after":{"body":"1. Создаём пустой объект.\n2. Добавляем компонент Sprite renderer.\n3. Нажимаем Set native size.\n\nТеперь квадрат отображается спрайтом, а не процедурной фигурой. У процедурной фигуры контур остаётся чётким при масштабировании, а у спрайта при увеличении могут стать заметны пиксели."}},{"before":{"title":"Добовляем своё изображение","body":"Нажимаем на поле со спрайтом, открывается менюшка где можно другие спрайты выбрать, дальше нажимаем кнопку add sprite и выбираем что надо"},"after":{"title":"Добавляем своё изображение","body":"Нажимаем на поле спрайта, чтобы открыть галерею. В ней можно выбрать готовый спрайт или добавить своё изображение кнопкой Add sprite."}},{"before":{"title":"Переименовываем спрайт","body":"Выделяем нужный спрайт и нажимаем F2"},"after":{"body":"Выделяем нужный спрайт и нажимаем F2."}},{"before":{"title":"Устанавливаем настройки картинки","body":"Pizel per unit - количество пикселей на один юнити, проще размер нормализованного спрайта в сцене, в превью показано вид со сцены слева сколько места будет занимать спрайт при нажатии кнопки set native size на компоненте\n\nFilter mode - режим фильтрации, point не размывает мелкие текстуры, bilineaer - размывает пиксили, трилинейный тоже самое что и билинейный"},"after":{"body":"Pixels per unit — количество пикселей на одну единицу сцены. По превью слева видно, сколько места займёт спрайт после нажатия Set native size.\n\nFilter mode — режим фильтрации. Point оставляет пиксели чёткими, а Bilinear сглаживает переходы между ними. Trilinear здесь выглядит так же, как Bilinear."}},{"before":{"title":"Установка цвета","body":"Нажимаем на поле с цветом и меняем цвет.\n\nBlend mode - определяет наложения цвета на спрайт, поэкспериментируй с разными наложениями"},"after":{"body":"Нажимаем на поле цвета и выбираем оттенок.\n\nBlend mode задаёт способ наложения. Попробуй несколько режимов и сравни результат."}}]},{"id":"lesson-77a6fe80-5e68-49a6-aac0-de29c3921ce7","steps":[{"before":{"title":"Что такое экспрешенн?","body":"Это математичекое выражение позволяющая автоматизировать рутинные действия при помощи простой формулы"},"after":{"title":"Что такое экспрешен?","body":"Это математическое выражение, которое помогает автоматизировать действия с помощью формулы."}},{"before":{"title":"Раскрываем после с экспрешенном","body":"По месту где создаётся ключевой кадр жмём alt + ЛКМ"},"after":{"title":"Открываем поле экспрешена","body":"Нажимаем Alt + ЛКМ по кнопке ключевого кадра."}},{"before":{"title":"Записываем первый экспрешен","body":"В появившемся поле пишем: localTime\nЭто означает что теперь в поле будет браться локальное время с начала действия объекта."},"after":{"body":"В появившемся поле пишем localTime.\n\nТеперь значение поля берётся из локального времени, которое отсчитывается с начала клипа."}},{"before":{"title":"Ускоряем движение","body":"Если форма у вас закрылась после снятия выделения с объекта просто нажмите fx ещё раз.\n\nДальше что бы объекты двигался быстрее умножим локальное время на 10 типа так: localTime*10"},"after":{"body":"Если панель закрылась после снятия выделения с объекта, снова нажмите fx.\n\nЧтобы объект двигался быстрее, умножим локальное время на 10: localTime*10."}},{"before":{"title":"Сделаем анимацию покачивания","body":"Теперь заменяем формулу на: sin(localTime)\n\nТеперь объект будет качаться из стороны в сторону.\nЧто бы ускорить качание можно умножить внутренее значение на 10: sin(localTime*10),  а что бы увеличить амплитуду можно всё умножить на 10: sin(localTime)*10"},"after":{"title":"Делаем анимацию покачивания","body":"Заменяем формулу на sin(localTime).\n\nТеперь объект будет качаться из стороны в сторону. Чтобы качание стало быстрее, умножь аргумент синуса на 10: sin(localTime*10). Чтобы увеличить амплитуду, умножь результат на 10: sin(localTime)*10."}},{"before":{"title":"Добавляем в формулу знаение из поля","body":"Изначально наш синус делал покачивания от нуля, что бы брать свою начальную позицию мы можем прибавить value: value + sin(localTime)"},"after":{"title":"Добавляем в формулу значение поля","body":"Изначально объект качался вокруг нуля. Чтобы он качался вокруг исходной позиции, прибавим value: value + sin(localTime)."}},{"before":{"title":"Подсказка","body":"Что бы посмотреть какие вообще есть функции можно нажать на вопросик с лева сверху, тогда у вас появятся краткое описание всего что тут есть"},"after":{"body":"Чтобы посмотреть доступные функции, нажми на знак вопроса в левом верхнем углу. Откроется подсказка с краткими описаниями."}},{"before":{"title":"Экспрешенны в ключевых кадрах","body":"Экспрешенны также можно использовать внутри ключевых кадров, правой кнопко мышы по выделенному ключевому кадру и нажимаем edit value, открывается окно где можно изменить значение ключевого кадра и вторая вкладка вприсать экспрешен"},"after":{"title":"Экспрешены в ключевых кадрах","body":"Экспрешены можно использовать и в ключевых кадрах. Щёлкни правой кнопкой мыши по выбранному ключу и нажми Edit Value. В этом окне можно изменить значение ключа, а на второй вкладке — вписать экспрешен."}}],"title":{"before":"Экспрешенны","after":"Экспрешены"}},{"id":"lesson-d87089e8-174c-4071-b5aa-07dc8652f3fd","steps":[{"before":{"title":"Зачем мне это?","body":"Variables прозволяет задать общие настройки для уровня. Например, настроить один цвет для нескольких объектов, а потом менять его в одном месте, не перекрашивая каждый объект отдельно. "},"after":{"body":"Вкладка Variables позволяет задать общие настройки уровня. Например, можно настроить один цвет для нескольких объектов, а потом менять его в одном месте, не перекрашивая каждый объект отдельно."}},{"before":{"title":"Начнём со встроенных переменных","body":"1. Переходим во вкладку variables\n2. Нажимаем кнопку Add -> Preset fields -> Player type\n\nМы создали поле игрока, изменяя его вы сможем на ходу менять тип управления игроком"},"after":{"body":"1. Переходим во вкладку Variables.\n2. Нажимаем Add → Preset fields → Player Type.\n\nМы добавили поле, с помощью которого можно менять тип управления игроком по ходу уровня."}},{"before":{"title":"Анимация поля","body":"Как и обычные поля в инспекторе, переменные тоже можно анимировать"},"after":{"body":"Переменные можно анимировать так же, как обычные поля в Inspector."}},{"before":{"title":"Смотрим результат","body":"Можно сразу запустить превью для просмотра результута"},"after":{"body":"Запусти Preview Play, чтобы посмотреть результат."}},{"before":{"title":"Создаём поле виньетки","body":"В этих пресетах помимо игрока также можно анимировать и эффекты на уровне"},"after":{"body":"Среди заготовок есть не только настройки игрока, но и эффекты уровня. Их тоже можно анимировать."}},{"before":{"title":"Экспрешен на эффект","body":"Также как и в инспекторе на поле можно добавить экспрешен, пример из видео: sin(localTime*10)"},"after":{"title":"Экспрешен для эффекта","body":"Как и в Inspector, в поле можно добавить экспрешен. Пример из видео: sin(localTime*10)."}},{"before":{"title":"Экспрешенны в ключевых кадрах","body":"Ну и конечно же как и в инспекторе можно применять экспрешенны к ключевым кадрам"},"after":{"title":"Экспрешены в ключевых кадрах","body":"Экспрешен можно вписать и в ключевой кадр, как в Inspector."}},{"before":{"title":"Теперь самое главное","body":"Создаём своё поле, что бы в последствии использовать его значение в других полях"},"after":{"body":"Создаём своё поле, чтобы потом использовать его значение в других полях."}},{"before":{"title":"Подключаем глобальное переменную в поле позиции","body":"На примере я создал куб и в экспрешенн прописал следующую строку: global.Variable3\n\nglobal = это контеинер всех глобальных переменных\n\nVariable3 = имя нашей переменной, его можно поменять во вкладке переменных"},"after":{"title":"Подключаем глобальную переменную к позиции","body":"В примере я создал куб и вписал в экспрешен global.Variable3.\n\nПрефикс global даёт доступ к глобальным переменным.\n\nVariable3 — имя переменной. Его можно поменять во вкладке Variables."}},{"before":{"title":"Выводим поле в таймлайн","body":"Для удобства можно закрепить отдельное поле в самом таймлайне"},"after":{"title":"Закрепляем поле на таймлайне","body":"Для удобства отдельное поле можно закрепить прямо на таймлайне."}}]}];
+/* gifenc 1.0.3 (mattdesl/gifenc)
+The MIT License (MIT)
+Copyright (c) 2017 Matt DesLauriers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+const gifenc = (()=>{ const exports = {};
+var __defProp = Object.defineProperty;
+var __markAsModule = (target) => __defProp(target, "__esModule", {value: true});
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, {get: all[name], enumerable: true});
+};
+
+// src/index.js
+__markAsModule(exports);
+__export(exports, {
+  GIFEncoder: () => GIFEncoder,
+  applyPalette: () => applyPalette,
+  default: () => src_default,
+  nearestColor: () => nearestColor,
+  nearestColorIndex: () => nearestColorIndex,
+  nearestColorIndexWithDistance: () => nearestColorIndexWithDistance,
+  prequantize: () => prequantize,
+  quantize: () => quantize,
+  snapColorsToPalette: () => snapColorsToPalette
+});
+
+// src/constants.js
+var constants_default = {
+  signature: "GIF",
+  version: "89a",
+  trailer: 59,
+  extensionIntroducer: 33,
+  applicationExtensionLabel: 255,
+  graphicControlExtensionLabel: 249,
+  imageSeparator: 44,
+  signatureSize: 3,
+  versionSize: 3,
+  globalColorTableFlagMask: 128,
+  colorResolutionMask: 112,
+  sortFlagMask: 8,
+  globalColorTableSizeMask: 7,
+  applicationIdentifierSize: 8,
+  applicationAuthCodeSize: 3,
+  disposalMethodMask: 28,
+  userInputFlagMask: 2,
+  transparentColorFlagMask: 1,
+  localColorTableFlagMask: 128,
+  interlaceFlagMask: 64,
+  idSortFlagMask: 32,
+  localColorTableSizeMask: 7
+};
+
+// src/stream.js
+function createStream(initialCapacity = 256) {
+  let cursor = 0;
+  let contents = new Uint8Array(initialCapacity);
+  return {
+    get buffer() {
+      return contents.buffer;
+    },
+    reset() {
+      cursor = 0;
+    },
+    bytesView() {
+      return contents.subarray(0, cursor);
+    },
+    bytes() {
+      return contents.slice(0, cursor);
+    },
+    writeByte(byte) {
+      expand(cursor + 1);
+      contents[cursor] = byte;
+      cursor++;
+    },
+    writeBytes(data, offset = 0, byteLength = data.length) {
+      expand(cursor + byteLength);
+      for (let i = 0; i < byteLength; i++) {
+        contents[cursor++] = data[i + offset];
+      }
+    },
+    writeBytesView(data, offset = 0, byteLength = data.byteLength) {
+      expand(cursor + byteLength);
+      contents.set(data.subarray(offset, offset + byteLength), cursor);
+      cursor += byteLength;
+    }
+  };
+  function expand(newCapacity) {
+    var prevCapacity = contents.length;
+    if (prevCapacity >= newCapacity)
+      return;
+    var CAPACITY_DOUBLING_MAX = 1024 * 1024;
+    newCapacity = Math.max(newCapacity, prevCapacity * (prevCapacity < CAPACITY_DOUBLING_MAX ? 2 : 1.125) >>> 0);
+    if (prevCapacity != 0)
+      newCapacity = Math.max(newCapacity, 256);
+    const oldContents = contents;
+    contents = new Uint8Array(newCapacity);
+    if (cursor > 0)
+      contents.set(oldContents.subarray(0, cursor), 0);
+  }
+}
+
+// src/lzwEncode.js
+var BITS = 12;
+var DEFAULT_HSIZE = 5003;
+var MASKS = [
+  0,
+  1,
+  3,
+  7,
+  15,
+  31,
+  63,
+  127,
+  255,
+  511,
+  1023,
+  2047,
+  4095,
+  8191,
+  16383,
+  32767,
+  65535
+];
+function lzwEncode(width, height, pixels, colorDepth, outStream = createStream(512), accum = new Uint8Array(256), htab = new Int32Array(DEFAULT_HSIZE), codetab = new Int32Array(DEFAULT_HSIZE)) {
+  const hsize = htab.length;
+  const initCodeSize = Math.max(2, colorDepth);
+  accum.fill(0);
+  codetab.fill(0);
+  htab.fill(-1);
+  let cur_accum = 0;
+  let cur_bits = 0;
+  const init_bits = initCodeSize + 1;
+  const g_init_bits = init_bits;
+  let clear_flg = false;
+  let n_bits = g_init_bits;
+  let maxcode = (1 << n_bits) - 1;
+  const ClearCode = 1 << init_bits - 1;
+  const EOFCode = ClearCode + 1;
+  let free_ent = ClearCode + 2;
+  let a_count = 0;
+  let ent = pixels[0];
+  let hshift = 0;
+  for (let fcode = hsize; fcode < 65536; fcode *= 2) {
+    ++hshift;
+  }
+  hshift = 8 - hshift;
+  outStream.writeByte(initCodeSize);
+  output(ClearCode);
+  const length = pixels.length;
+  for (let idx = 1; idx < length; idx++) {
+    next_block: {
+      const c = pixels[idx];
+      const fcode = (c << BITS) + ent;
+      let i = c << hshift ^ ent;
+      if (htab[i] === fcode) {
+        ent = codetab[i];
+        break next_block;
+      }
+      const disp = i === 0 ? 1 : hsize - i;
+      while (htab[i] >= 0) {
+        i -= disp;
+        if (i < 0)
+          i += hsize;
+        if (htab[i] === fcode) {
+          ent = codetab[i];
+          break next_block;
+        }
+      }
+      output(ent);
+      ent = c;
+      if (free_ent < 1 << BITS) {
+        codetab[i] = free_ent++;
+        htab[i] = fcode;
+      } else {
+        htab.fill(-1);
+        free_ent = ClearCode + 2;
+        clear_flg = true;
+        output(ClearCode);
+      }
+    }
+  }
+  output(ent);
+  output(EOFCode);
+  outStream.writeByte(0);
+  return outStream.bytesView();
+  function output(code) {
+    cur_accum &= MASKS[cur_bits];
+    if (cur_bits > 0)
+      cur_accum |= code << cur_bits;
+    else
+      cur_accum = code;
+    cur_bits += n_bits;
+    while (cur_bits >= 8) {
+      accum[a_count++] = cur_accum & 255;
+      if (a_count >= 254) {
+        outStream.writeByte(a_count);
+        outStream.writeBytesView(accum, 0, a_count);
+        a_count = 0;
+      }
+      cur_accum >>= 8;
+      cur_bits -= 8;
+    }
+    if (free_ent > maxcode || clear_flg) {
+      if (clear_flg) {
+        n_bits = g_init_bits;
+        maxcode = (1 << n_bits) - 1;
+        clear_flg = false;
+      } else {
+        ++n_bits;
+        maxcode = n_bits === BITS ? 1 << n_bits : (1 << n_bits) - 1;
+      }
+    }
+    if (code == EOFCode) {
+      while (cur_bits > 0) {
+        accum[a_count++] = cur_accum & 255;
+        if (a_count >= 254) {
+          outStream.writeByte(a_count);
+          outStream.writeBytesView(accum, 0, a_count);
+          a_count = 0;
+        }
+        cur_accum >>= 8;
+        cur_bits -= 8;
+      }
+      if (a_count > 0) {
+        outStream.writeByte(a_count);
+        outStream.writeBytesView(accum, 0, a_count);
+        a_count = 0;
+      }
+    }
+  }
+}
+var lzwEncode_default = lzwEncode;
+
+// src/rgb-packing.js
+function rgb888_to_rgb565(r, g, b) {
+  return r << 8 & 63488 | g << 2 & 992 | b >> 3;
+}
+function rgba8888_to_rgba4444(r, g, b, a) {
+  return r >> 4 | g & 240 | (b & 240) << 4 | (a & 240) << 8;
+}
+function rgb888_to_rgb444(r, g, b) {
+  return r >> 4 << 8 | g & 240 | b >> 4;
+}
+
+// src/pnnquant2.js
+function clamp(value, min, max) {
+  return value < min ? min : value > max ? max : value;
+}
+function sqr(value) {
+  return value * value;
+}
+function find_nn(bins, idx, hasAlpha) {
+  var nn = 0;
+  var err = 1e100;
+  const bin1 = bins[idx];
+  const n1 = bin1.cnt;
+  const wa = bin1.ac;
+  const wr = bin1.rc;
+  const wg = bin1.gc;
+  const wb = bin1.bc;
+  for (var i = bin1.fw; i != 0; i = bins[i].fw) {
+    const bin = bins[i];
+    const n2 = bin.cnt;
+    const nerr2 = n1 * n2 / (n1 + n2);
+    if (nerr2 >= err)
+      continue;
+    var nerr = 0;
+    if (hasAlpha) {
+      nerr += nerr2 * sqr(bin.ac - wa);
+      if (nerr >= err)
+        continue;
+    }
+    nerr += nerr2 * sqr(bin.rc - wr);
+    if (nerr >= err)
+      continue;
+    nerr += nerr2 * sqr(bin.gc - wg);
+    if (nerr >= err)
+      continue;
+    nerr += nerr2 * sqr(bin.bc - wb);
+    if (nerr >= err)
+      continue;
+    err = nerr;
+    nn = i;
+  }
+  bin1.err = err;
+  bin1.nn = nn;
+}
+function create_bin() {
+  return {
+    ac: 0,
+    rc: 0,
+    gc: 0,
+    bc: 0,
+    cnt: 0,
+    nn: 0,
+    fw: 0,
+    bk: 0,
+    tm: 0,
+    mtm: 0,
+    err: 0
+  };
+}
+function create_bin_list(data, format) {
+  const bincount = format === "rgb444" ? 4096 : 65536;
+  const bins = new Array(bincount);
+  const size = data.length;
+  if (format === "rgba4444") {
+    for (let i = 0; i < size; ++i) {
+      const color = data[i];
+      const a = color >> 24 & 255;
+      const b = color >> 16 & 255;
+      const g = color >> 8 & 255;
+      const r = color & 255;
+      const index = rgba8888_to_rgba4444(r, g, b, a);
+      let bin = index in bins ? bins[index] : bins[index] = create_bin();
+      bin.rc += r;
+      bin.gc += g;
+      bin.bc += b;
+      bin.ac += a;
+      bin.cnt++;
+    }
+  } else if (format === "rgb444") {
+    for (let i = 0; i < size; ++i) {
+      const color = data[i];
+      const b = color >> 16 & 255;
+      const g = color >> 8 & 255;
+      const r = color & 255;
+      const index = rgb888_to_rgb444(r, g, b);
+      let bin = index in bins ? bins[index] : bins[index] = create_bin();
+      bin.rc += r;
+      bin.gc += g;
+      bin.bc += b;
+      bin.cnt++;
+    }
+  } else {
+    for (let i = 0; i < size; ++i) {
+      const color = data[i];
+      const b = color >> 16 & 255;
+      const g = color >> 8 & 255;
+      const r = color & 255;
+      const index = rgb888_to_rgb565(r, g, b);
+      let bin = index in bins ? bins[index] : bins[index] = create_bin();
+      bin.rc += r;
+      bin.gc += g;
+      bin.bc += b;
+      bin.cnt++;
+    }
+  }
+  return bins;
+}
+function quantize(rgba, maxColors, opts = {}) {
+  const {
+    format = "rgb565",
+    clearAlpha = true,
+    clearAlphaColor = 0,
+    clearAlphaThreshold = 0,
+    oneBitAlpha = false
+  } = opts;
+  if (!rgba || !rgba.buffer) {
+    throw new Error("quantize() expected RGBA Uint8Array data");
+  }
+  if (!(rgba instanceof Uint8Array) && !(rgba instanceof Uint8ClampedArray)) {
+    throw new Error("quantize() expected RGBA Uint8Array data");
+  }
+  const data = new Uint32Array(rgba.buffer);
+  let useSqrt = opts.useSqrt !== false;
+  const hasAlpha = format === "rgba4444";
+  const bins = create_bin_list(data, format);
+  const bincount = bins.length;
+  const bincountMinusOne = bincount - 1;
+  const heap = new Uint32Array(bincount + 1);
+  var maxbins = 0;
+  for (var i = 0; i < bincount; ++i) {
+    const bin = bins[i];
+    if (bin != null) {
+      var d = 1 / bin.cnt;
+      if (hasAlpha)
+        bin.ac *= d;
+      bin.rc *= d;
+      bin.gc *= d;
+      bin.bc *= d;
+      bins[maxbins++] = bin;
+    }
+  }
+  if (sqr(maxColors) / maxbins < 0.022) {
+    useSqrt = false;
+  }
+  var i = 0;
+  for (; i < maxbins - 1; ++i) {
+    bins[i].fw = i + 1;
+    bins[i + 1].bk = i;
+    if (useSqrt)
+      bins[i].cnt = Math.sqrt(bins[i].cnt);
+  }
+  if (useSqrt)
+    bins[i].cnt = Math.sqrt(bins[i].cnt);
+  var h, l, l2;
+  for (i = 0; i < maxbins; ++i) {
+    find_nn(bins, i, false);
+    var err = bins[i].err;
+    for (l = ++heap[0]; l > 1; l = l2) {
+      l2 = l >> 1;
+      if (bins[h = heap[l2]].err <= err)
+        break;
+      heap[l] = h;
+    }
+    heap[l] = i;
+  }
+  var extbins = maxbins - maxColors;
+  for (i = 0; i < extbins; ) {
+    var tb;
+    for (; ; ) {
+      var b1 = heap[1];
+      tb = bins[b1];
+      if (tb.tm >= tb.mtm && bins[tb.nn].mtm <= tb.tm)
+        break;
+      if (tb.mtm == bincountMinusOne)
+        b1 = heap[1] = heap[heap[0]--];
+      else {
+        find_nn(bins, b1, false);
+        tb.tm = i;
+      }
+      var err = bins[b1].err;
+      for (l = 1; (l2 = l + l) <= heap[0]; l = l2) {
+        if (l2 < heap[0] && bins[heap[l2]].err > bins[heap[l2 + 1]].err)
+          l2++;
+        if (err <= bins[h = heap[l2]].err)
+          break;
+        heap[l] = h;
+      }
+      heap[l] = b1;
+    }
+    var nb = bins[tb.nn];
+    var n1 = tb.cnt;
+    var n2 = nb.cnt;
+    var d = 1 / (n1 + n2);
+    if (hasAlpha)
+      tb.ac = d * (n1 * tb.ac + n2 * nb.ac);
+    tb.rc = d * (n1 * tb.rc + n2 * nb.rc);
+    tb.gc = d * (n1 * tb.gc + n2 * nb.gc);
+    tb.bc = d * (n1 * tb.bc + n2 * nb.bc);
+    tb.cnt += nb.cnt;
+    tb.mtm = ++i;
+    bins[nb.bk].fw = nb.fw;
+    bins[nb.fw].bk = nb.bk;
+    nb.mtm = bincountMinusOne;
+  }
+  let palette = [];
+  var k = 0;
+  for (i = 0; ; ++k) {
+    let r = clamp(Math.round(bins[i].rc), 0, 255);
+    let g = clamp(Math.round(bins[i].gc), 0, 255);
+    let b = clamp(Math.round(bins[i].bc), 0, 255);
+    let a = 255;
+    if (hasAlpha) {
+      a = clamp(Math.round(bins[i].ac), 0, 255);
+      if (oneBitAlpha) {
+        const threshold = typeof oneBitAlpha === "number" ? oneBitAlpha : 127;
+        a = a <= threshold ? 0 : 255;
+      }
+      if (clearAlpha && a <= clearAlphaThreshold) {
+        r = g = b = clearAlphaColor;
+        a = 0;
+      }
+    }
+    const color = hasAlpha ? [r, g, b, a] : [r, g, b];
+    const exists = existsInPalette(palette, color);
+    if (!exists)
+      palette.push(color);
+    if ((i = bins[i].fw) == 0)
+      break;
+  }
+  return palette;
+}
+function existsInPalette(palette, color) {
+  for (let i = 0; i < palette.length; i++) {
+    const p = palette[i];
+    let matchesRGB = p[0] === color[0] && p[1] === color[1] && p[2] === color[2];
+    let matchesAlpha = p.length >= 4 && color.length >= 4 ? p[3] === color[3] : true;
+    if (matchesRGB && matchesAlpha)
+      return true;
+  }
+  return false;
+}
+
+// src/color.js
+function euclideanDistanceSquared(a, b) {
+  var sum = 0;
+  var n;
+  for (n = 0; n < a.length; n++) {
+    const dx = a[n] - b[n];
+    sum += dx * dx;
+  }
+  return sum;
+}
+
+// src/palettize.js
+function roundStep(byte, step) {
+  return step > 1 ? Math.round(byte / step) * step : byte;
+}
+function prequantize(rgba, {roundRGB = 5, roundAlpha = 10, oneBitAlpha = null} = {}) {
+  const data = new Uint32Array(rgba.buffer);
+  for (let i = 0; i < data.length; i++) {
+    const color = data[i];
+    let a = color >> 24 & 255;
+    let b = color >> 16 & 255;
+    let g = color >> 8 & 255;
+    let r = color & 255;
+    a = roundStep(a, roundAlpha);
+    if (oneBitAlpha) {
+      const threshold = typeof oneBitAlpha === "number" ? oneBitAlpha : 127;
+      a = a <= threshold ? 0 : 255;
+    }
+    r = roundStep(r, roundRGB);
+    g = roundStep(g, roundRGB);
+    b = roundStep(b, roundRGB);
+    data[i] = a << 24 | b << 16 | g << 8 | r << 0;
+  }
+}
+function applyPalette(rgba, palette, format = "rgb565") {
+  if (!rgba || !rgba.buffer) {
+    throw new Error("quantize() expected RGBA Uint8Array data");
+  }
+  if (!(rgba instanceof Uint8Array) && !(rgba instanceof Uint8ClampedArray)) {
+    throw new Error("quantize() expected RGBA Uint8Array data");
+  }
+  if (palette.length > 256) {
+    throw new Error("applyPalette() only works with 256 colors or less");
+  }
+  const data = new Uint32Array(rgba.buffer);
+  const length = data.length;
+  const bincount = format === "rgb444" ? 4096 : 65536;
+  const index = new Uint8Array(length);
+  const cache = new Array(bincount);
+  const hasAlpha = format === "rgba4444";
+  if (format === "rgba4444") {
+    for (let i = 0; i < length; i++) {
+      const color = data[i];
+      const a = color >> 24 & 255;
+      const b = color >> 16 & 255;
+      const g = color >> 8 & 255;
+      const r = color & 255;
+      const key = rgba8888_to_rgba4444(r, g, b, a);
+      const idx = key in cache ? cache[key] : cache[key] = nearestColorIndexRGBA(r, g, b, a, palette);
+      index[i] = idx;
+    }
+  } else {
+    const rgb888_to_key = format === "rgb444" ? rgb888_to_rgb444 : rgb888_to_rgb565;
+    for (let i = 0; i < length; i++) {
+      const color = data[i];
+      const b = color >> 16 & 255;
+      const g = color >> 8 & 255;
+      const r = color & 255;
+      const key = rgb888_to_key(r, g, b);
+      const idx = key in cache ? cache[key] : cache[key] = nearestColorIndexRGB(r, g, b, palette);
+      index[i] = idx;
+    }
+  }
+  return index;
+}
+function nearestColorIndexRGBA(r, g, b, a, palette) {
+  let k = 0;
+  let mindist = 1e100;
+  for (let i = 0; i < palette.length; i++) {
+    const px2 = palette[i];
+    const a2 = px2[3];
+    let curdist = sqr2(a2 - a);
+    if (curdist > mindist)
+      continue;
+    const r2 = px2[0];
+    curdist += sqr2(r2 - r);
+    if (curdist > mindist)
+      continue;
+    const g2 = px2[1];
+    curdist += sqr2(g2 - g);
+    if (curdist > mindist)
+      continue;
+    const b2 = px2[2];
+    curdist += sqr2(b2 - b);
+    if (curdist > mindist)
+      continue;
+    mindist = curdist;
+    k = i;
+  }
+  return k;
+}
+function nearestColorIndexRGB(r, g, b, palette) {
+  let k = 0;
+  let mindist = 1e100;
+  for (let i = 0; i < palette.length; i++) {
+    const px2 = palette[i];
+    const r2 = px2[0];
+    let curdist = sqr2(r2 - r);
+    if (curdist > mindist)
+      continue;
+    const g2 = px2[1];
+    curdist += sqr2(g2 - g);
+    if (curdist > mindist)
+      continue;
+    const b2 = px2[2];
+    curdist += sqr2(b2 - b);
+    if (curdist > mindist)
+      continue;
+    mindist = curdist;
+    k = i;
+  }
+  return k;
+}
+function snapColorsToPalette(palette, knownColors, threshold = 5) {
+  if (!palette.length || !knownColors.length)
+    return;
+  const paletteRGB = palette.map((p) => p.slice(0, 3));
+  const thresholdSq = threshold * threshold;
+  const dim = palette[0].length;
+  for (let i = 0; i < knownColors.length; i++) {
+    let color = knownColors[i];
+    if (color.length < dim) {
+      color = [color[0], color[1], color[2], 255];
+    } else if (color.length > dim) {
+      color = color.slice(0, 3);
+    } else {
+      color = color.slice();
+    }
+    const r = nearestColorIndexWithDistance(paletteRGB, color.slice(0, 3), euclideanDistanceSquared);
+    const idx = r[0];
+    const distanceSq = r[1];
+    if (distanceSq > 0 && distanceSq <= thresholdSq) {
+      palette[idx] = color;
+    }
+  }
+}
+function sqr2(a) {
+  return a * a;
+}
+function nearestColorIndex(colors, pixel, distanceFn = euclideanDistanceSquared) {
+  let minDist = Infinity;
+  let minDistIndex = -1;
+  for (let j = 0; j < colors.length; j++) {
+    const paletteColor = colors[j];
+    const dist = distanceFn(pixel, paletteColor);
+    if (dist < minDist) {
+      minDist = dist;
+      minDistIndex = j;
+    }
+  }
+  return minDistIndex;
+}
+function nearestColorIndexWithDistance(colors, pixel, distanceFn = euclideanDistanceSquared) {
+  let minDist = Infinity;
+  let minDistIndex = -1;
+  for (let j = 0; j < colors.length; j++) {
+    const paletteColor = colors[j];
+    const dist = distanceFn(pixel, paletteColor);
+    if (dist < minDist) {
+      minDist = dist;
+      minDistIndex = j;
+    }
+  }
+  return [minDistIndex, minDist];
+}
+function nearestColor(colors, pixel, distanceFn = euclideanDistanceSquared) {
+  return colors[nearestColorIndex(colors, pixel, distanceFn)];
+}
+
+// src/index.js
+function GIFEncoder(opt = {}) {
+  const {initialCapacity = 4096, auto = true} = opt;
+  const stream = createStream(initialCapacity);
+  const HSIZE = 5003;
+  const accum = new Uint8Array(256);
+  const htab = new Int32Array(HSIZE);
+  const codetab = new Int32Array(HSIZE);
+  let hasInit = false;
+  return {
+    reset() {
+      stream.reset();
+      hasInit = false;
+    },
+    finish() {
+      stream.writeByte(constants_default.trailer);
+    },
+    bytes() {
+      return stream.bytes();
+    },
+    bytesView() {
+      return stream.bytesView();
+    },
+    get buffer() {
+      return stream.buffer;
+    },
+    get stream() {
+      return stream;
+    },
+    writeHeader,
+    writeFrame(index, width, height, opts = {}) {
+      const {
+        transparent = false,
+        transparentIndex = 0,
+        delay = 0,
+        palette = null,
+        repeat = 0,
+        colorDepth = 8,
+        dispose = -1
+      } = opts;
+      let first = false;
+      if (auto) {
+        if (!hasInit) {
+          first = true;
+          writeHeader();
+          hasInit = true;
+        }
+      } else {
+        first = Boolean(opts.first);
+      }
+      width = Math.max(0, Math.floor(width));
+      height = Math.max(0, Math.floor(height));
+      if (first) {
+        if (!palette) {
+          throw new Error("First frame must include a { palette } option");
+        }
+        encodeLogicalScreenDescriptor(stream, width, height, palette, colorDepth);
+        encodeColorTable(stream, palette);
+        if (repeat >= 0) {
+          encodeNetscapeExt(stream, repeat);
+        }
+      }
+      const delayTime = Math.round(delay / 10);
+      encodeGraphicControlExt(stream, dispose, delayTime, transparent, transparentIndex);
+      const useLocalColorTable = Boolean(palette) && !first;
+      encodeImageDescriptor(stream, width, height, useLocalColorTable ? palette : null);
+      if (useLocalColorTable)
+        encodeColorTable(stream, palette);
+      encodePixels(stream, index, width, height, colorDepth, accum, htab, codetab);
+    }
+  };
+  function writeHeader() {
+    writeUTFBytes(stream, "GIF89a");
+  }
+}
+function encodeGraphicControlExt(stream, dispose, delay, transparent, transparentIndex) {
+  stream.writeByte(33);
+  stream.writeByte(249);
+  stream.writeByte(4);
+  if (transparentIndex < 0) {
+    transparentIndex = 0;
+    transparent = false;
+  }
+  var transp, disp;
+  if (!transparent) {
+    transp = 0;
+    disp = 0;
+  } else {
+    transp = 1;
+    disp = 2;
+  }
+  if (dispose >= 0) {
+    disp = dispose & 7;
+  }
+  disp <<= 2;
+  const userInput = 0;
+  stream.writeByte(0 | disp | userInput | transp);
+  writeUInt16(stream, delay);
+  stream.writeByte(transparentIndex || 0);
+  stream.writeByte(0);
+}
+function encodeLogicalScreenDescriptor(stream, width, height, palette, colorDepth = 8) {
+  const globalColorTableFlag = 1;
+  const sortFlag = 0;
+  const globalColorTableSize = colorTableSize(palette.length) - 1;
+  const fields = globalColorTableFlag << 7 | colorDepth - 1 << 4 | sortFlag << 3 | globalColorTableSize;
+  const backgroundColorIndex = 0;
+  const pixelAspectRatio = 0;
+  writeUInt16(stream, width);
+  writeUInt16(stream, height);
+  stream.writeBytes([fields, backgroundColorIndex, pixelAspectRatio]);
+}
+function encodeNetscapeExt(stream, repeat) {
+  stream.writeByte(33);
+  stream.writeByte(255);
+  stream.writeByte(11);
+  writeUTFBytes(stream, "NETSCAPE2.0");
+  stream.writeByte(3);
+  stream.writeByte(1);
+  writeUInt16(stream, repeat);
+  stream.writeByte(0);
+}
+function encodeColorTable(stream, palette) {
+  const colorTableLength = 1 << colorTableSize(palette.length);
+  for (let i = 0; i < colorTableLength; i++) {
+    let color = [0, 0, 0];
+    if (i < palette.length) {
+      color = palette[i];
+    }
+    stream.writeByte(color[0]);
+    stream.writeByte(color[1]);
+    stream.writeByte(color[2]);
+  }
+}
+function encodeImageDescriptor(stream, width, height, localPalette) {
+  stream.writeByte(44);
+  writeUInt16(stream, 0);
+  writeUInt16(stream, 0);
+  writeUInt16(stream, width);
+  writeUInt16(stream, height);
+  if (localPalette) {
+    const interlace = 0;
+    const sorted = 0;
+    const palSize = colorTableSize(localPalette.length) - 1;
+    stream.writeByte(128 | interlace | sorted | 0 | palSize);
+  } else {
+    stream.writeByte(0);
+  }
+}
+function encodePixels(stream, index, width, height, colorDepth = 8, accum, htab, codetab) {
+  lzwEncode_default(width, height, index, colorDepth, stream, accum, htab, codetab);
+}
+function writeUInt16(stream, short) {
+  stream.writeByte(short & 255);
+  stream.writeByte(short >> 8 & 255);
+}
+function writeUTFBytes(stream, text) {
+  for (var i = 0; i < text.length; i++) {
+    stream.writeByte(text.charCodeAt(i));
+  }
+}
+function colorTableSize(length) {
+  return Math.max(Math.ceil(Math.log2(length)), 1);
+}
+var src_default = GIFEncoder;
+
+
+return exports; })();
+
+const GIFTrimCore = (() => {
+  function readGif(bytes) {
+    const invalid = () => { throw Error('Не удалось прочитать кадры GIF. Проверь файл.'); };
+    let p = 0;
+    const need = (count) => { if (p + count > bytes.length) invalid(); };
+    const u16 = (at) => bytes[at] | bytes[at+1] << 8;
+    const has = (at, value) => [...value].every((c,i) => bytes[at+i] === c.charCodeAt(0));
+    const blocks = () => {
+      for (;;) {
+        need(1);
+        const size = bytes[p++];
+        if (!size) return;
+        need(size); p += size;
+      }
+    };
+    need(13);
+    if (!has(0,'GIF87a') && !has(0,'GIF89a')) invalid();
+    const width = u16(6), height = u16(8);
+    if (!width || !height) invalid();
+    p = 13;
+    if (bytes[10] & 128) { const size = 3 << ((bytes[10] & 7) + 1); need(size); p += size; }
+    const header = bytes.subarray(0,p);
+    const frames = [];
+    let control, repeat = -1, loop, plainText = false, ended = false;
+    while (p < bytes.length) {
+      const start = p;
+      const tag = bytes[p++];
+      if (tag === 59) { ended = true; break; }
+      if (tag === 33) {
+        need(1);
+        const label = bytes[p++];
+        if (label === 249) {
+          need(6);
+          if (bytes[p] !== 4 || bytes[p+5] !== 0) invalid();
+          control = {start, end:p+6, delay:u16(p+2)*10, disposal:(bytes[p+1] >> 2) & 7, transparent:!!(bytes[p+1] & 1)};
+          p += 6;
+        } else {
+          const loopStart = label === 255 && bytes[p] === 11 && (has(p+1,'NETSCAPE2.0') || has(p+1,'ANIMEXTS1.0'));
+          if (loopStart && bytes[p+12] === 3 && bytes[p+13] === 1 && p+16 <= bytes.length) repeat = u16(p+14);
+          blocks();
+          if (loopStart) loop = bytes.subarray(start,p);
+          if (label === 1) { plainText = true; control = null; }
+        }
+        continue;
+      }
+      if (tag !== 44) invalid();
+      need(9);
+      const full = u16(p) === 0 && u16(p+2) === 0 && u16(p+4) === width && u16(p+6) === height;
+      const flags = bytes[p+8]; p += 9;
+      if (flags & 128) { const size = 3 << ((flags & 7) + 1); need(size); p += size; }
+      need(1); p++; blocks();
+      const delay = control?.delay ?? 0;
+      frames.push({
+        delay, previewDelay:delay < 20 ? 100 : delay,
+        transparent:!!control?.transparent, independent:full && !control?.transparent && control?.disposal !== 3,
+        gce:control ? bytes.subarray(control.start,control.end) : null, image:bytes.subarray(start,p)
+      });
+      control = null;
+      if (frames.length > 2400) throw Error('В GIF больше 2400 кадров. Для быстрой обрезки сначала раздели его на части.');
+    }
+    if (!ended || !frames.length) invalid();
+    return {width,height,frames,header,loop,repeat,plainText};
+  }
+  function range(gif, first, last) {
+    if (!Number.isInteger(first) || !Number.isInteger(last) || first < 0 || last < first || last >= gif.frames.length) {
+      throw Error('Проверь начало и конец фрагмента.');
+    }
+    return gif.frames.slice(first,last+1);
+  }
+  function losslessGif(gif, first, last) {
+    const frames = range(gif,first,last);
+    if (gif.plainText || (first > 0 && !frames[0].independent)) return null;
+    return new Blob([
+      gif.header, ...(gif.loop ? [gif.loop] : []),
+      ...frames.flatMap((f) => f.gce ? [f.gce,f.image] : [f.image]),
+      Uint8Array.of(59)
+    ],{type:'image/gif'});
+  }
+  function indexedPixels(pixels, transparent, encoder) {
+    const prefix = transparent ? [[0,0,0]] : [];
+    const palette = prefix.slice();
+    const colors = new Map();
+    const index = new Uint8Array(pixels.length / 4);
+    for (let i=0,j=0; i<pixels.length; i+=4,j++) {
+      if (transparent && pixels[i+3] < 128) continue;
+      const key = (pixels[i] << 16) | (pixels[i+1] << 8) | pixels[i+2];
+      let code = colors.get(key);
+      if (code === undefined) {
+        if (palette.length === 256) {
+          const reduced = encoder.quantize(pixels,256-prefix.length);
+          const mapped = encoder.applyPalette(pixels,reduced);
+          if (transparent) for (let at=0; at<mapped.length; at++) mapped[at] = pixels[at*4+3] < 128 ? 0 : mapped[at]+1;
+          return {index:mapped,palette:prefix.concat(reduced)};
+        }
+        code = palette.length;
+        colors.set(key,code);
+        palette.push([pixels[i],pixels[i+1],pixels[i+2]]);
+      }
+      index[j] = code;
+    }
+    return {index,palette};
+  }
+  return {readGif,losslessGif,indexedPixels};
+})();
+
+
+let gifDialog = null;
+function closeGifTrim() { gifDialog?.close(); }
+
+async function openGifTrim(step, trigger) {
+  if (busy || gifDialog?.open || step.media?.type !== 'image/gif') return;
+  if (!globalThis.ImageDecoder || !globalThis.HTMLDialogElement?.prototype.showModal) {
+    status('Для обрезки GIF открой этот файл в актуальном Chrome или Edge.',true); return;
+  }
+  const source = step.media;
+  const dialog = create('dialog','gif-trim');
+  gifDialog = dialog;
+  const title = create('h2',null,'Обрезка GIF');
+  title.id = 'gif-trim-title';
+  dialog.setAttribute('aria-labelledby',title.id);
+  const info = create('p','hint','Читаю GIF…');
+  info.setAttribute('role','status');
+  const frame = create('canvas','gif-preview');
+  frame.setAttribute('aria-label','Предпросмотр выбранного кадра');
+  frame.hidden = true;
+  const controls = create('div','gif-controls'), actionsRow = create('div','inline-actions');
+  const close = button('Отмена',()=>dialog.close(),'button subtle');
+  close.autofocus = true;
+  actionsRow.append(close);
+  dialog.append(title,frame,controls,info,actionsRow);
+  document.body.append(dialog);
+  dialog.showModal();
+  let decoder, timer, stripObserver, playRevision = 0, drawRevision = 0, saving = false, play;
+  function stop() {
+    ++playRevision; clearTimeout(timer);
+    if (play) play.textContent = 'Предпросмотр';
+  }
+  dialog.addEventListener('cancel',(event)=>{ if (saving) event.preventDefault(); });
+  dialog.addEventListener('close',()=>{
+    stop(); ++drawRevision; stripObserver?.disconnect(); decoder?.close(); dialog.remove();
+    if (gifDialog===dialog) gifDialog = null;
+    if (trigger?.isConnected) trigger.focus({preventScroll:true});
+  },{once:true});
+  try {
+    const blob = await localMediaBlob(source.key);
+    if (!(blob instanceof Blob)) throw Error('Не нашёл исходный файл. Для GIF из репозитория запусти npm run author.');
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    if (!dialog.open) return;
+    const gif = GIFTrimCore.readGif(bytes);
+    if (gif.frames.length < 2) throw Error('В этой GIF только один кадр. Обрезать нечего.');
+    if (gif.width * gif.height > 8300000) throw Error('Кадр слишком большой для предпросмотра.');
+    decoder = new ImageDecoder({data:bytes,type:'image/gif',preferAnimation:true});
+    await decoder.tracks.ready;
+    if (!dialog.open) return;
+    if (decoder.tracks.selectedTrack.frameCount !== gif.frames.length) throw Error('Браузер прочитал не все кадры. Попробуй другой GIF.');
+    const offsets = [0];
+    for (const f of gif.frames) offsets.push(offsets.at(-1)+f.previewDelay);
+    const time = new Intl.NumberFormat('ru',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const fmt = (ms) => time.format(ms/1000)+' с';
+
+    let first = 0, last = gif.frames.length-1;
+    const total = gif.frames.length;
+    const times = create('div','gif-times'), from = create('span'), to = create('span');
+    times.append(from,to);
+    const track = create('div','gif-track'), ruler = create('div','gif-ruler');
+    const strip = create('div','gif-strip');
+    strip.setAttribute('aria-hidden','true');
+    const keep = create('div','gif-kept'), cutBefore = create('div','gif-cut gif-cut-before');
+    const cutAfter = create('div','gif-cut gif-cut-after'), cursor = create('div','gif-cursor');
+    const start = grip('start','Начало'), end = grip('end','Конец');
+    ruler.append(strip,cutBefore,cutAfter,keep,cursor,start,end);
+    track.append(ruler);
+    controls.append(times,track);
+    const context = frame.getContext('2d');
+    const scale = Math.min(1,720/gif.width,380/gif.height);
+    frame.width = Math.max(1,Math.round(gif.width*scale));
+    frame.height = Math.max(1,Math.round(gif.height*scale));
+    frame.hidden = false;
+
+    function grip(kind,label) {
+      const handle = create('button','gif-grip gif-grip-'+kind);
+      handle.type='button';
+      handle.setAttribute('role','slider');
+      handle.setAttribute('aria-label',label);
+      handle.setAttribute('aria-orientation','horizontal');
+      handle.title = label;
+      const value = () => kind==='start' ? first : last+1;
+
+      let drag;
+      const release = () => { drag?.abort(); drag=null; };
+      dialog.addEventListener('close',release,{once:true});
+      handle.addEventListener('pointerdown',(event)=>{
+        if (handle.disabled || !event.isPrimary || event.button!==0) return;
+        const box=ruler.getBoundingClientRect();
+        if (!box.width) return;
+        release();
+        const pointer=event.pointerId, offset=event.clientX-box.left-value()/total*box.width;
+        drag=new AbortController();
+        const opts={signal:drag.signal,capture:true};
+        window.addEventListener('pointermove',(move)=>{
+          if (move.pointerId!==pointer || handle.disabled) return;
+          const {left,width}=ruler.getBoundingClientRect();
+          if (width) change(kind,Math.round((move.clientX-offset-left)*total/width));
+        },opts);
+        for (const type of ['pointerup','pointercancel']) window.addEventListener(type,(up)=>{
+          if (up.pointerId===pointer) release();
+        },opts);
+        window.addEventListener('blur',release,{signal:drag.signal});
+        handle.focus({preventScroll:true});
+        event.preventDefault();
+      });
+      handle.addEventListener('keydown',(event)=>{
+        const movement = {ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10}[event.key];
+        if (movement!==undefined || event.key==='Home' || event.key==='End') {
+          event.preventDefault();
+          change(kind,event.key==='Home' ? 0 : event.key==='End' ? total : value()+movement);
+        }
+      });
+      return handle;
+    }
+    let tileCount = 0, tileRevision = 0;
+    async function fillStrip() {
+      if (saving || !dialog.open) return;
+      const count = Math.max(2,Math.min(total,14,Math.floor(ruler.clientWidth/52)));
+      if (count===tileCount) return;
+      tileCount=count;
+      const revision=++tileRevision;
+      strip.style.setProperty('--tiles',count);
+      const tiles=Array.from({length:count},()=>create('canvas'));
+      strip.replaceChildren(...tiles);
+      for (const [i,tile] of tiles.entries()) {
+        if (!dialog.open || saving || revision!==tileRevision) return;
+        const index=Math.round(i*(total-1)/(count-1));
+        let image;
+        try {
+          ({image}=await decoder.decode({frameIndex:index}));
+          if (!dialog.open || revision!==tileRevision) return;
+          tile.width=160; tile.height=90;
+          const fit=Math.max(tile.width/gif.width,tile.height/gif.height);
+          const width=gif.width*fit,height=gif.height*fit;
+          tile.getContext('2d').drawImage(image,(tile.width-width)/2,(tile.height-height)/2,width,height);
+          tile.dataset.frame=index;
+        } catch {
+          // A missing thumbnail must not prevent setting the trim range.
+        } finally {image?.close();}
+      }
+    }
+    stripObserver = new ResizeObserver(fillStrip);
+    stripObserver.observe(ruler);
+    ruler.addEventListener('click',(event)=>{
+      if (saving || event.target.closest('button')) return;
+      const {left,width}=ruler.getBoundingClientRect();
+      if (!width) return;
+      stop();
+      paint(Math.max(first,Math.min(last,Math.floor((event.clientX-left)*total/width))));
+    });
+    async function paint(index) {
+      const version = ++drawRevision;
+      let image;
+      try {
+        ({image} = await decoder.decode({frameIndex:index}));
+        if (!dialog.open || version!==drawRevision) return false;
+        context.clearRect(0,0,frame.width,frame.height);
+        context.drawImage(image,0,0,frame.width,frame.height);
+        frame.dataset.frame = index;
+        ruler.style.setProperty('--cursor',100*(index+.5)/total+'%');
+        return true;
+      } catch {
+        if (dialog.open && version===drawRevision) info.textContent = 'Не удалось показать этот кадр.';
+        return false;
+      } finally { image?.close(); }
+    }
+
+    function update() {
+      ruler.style.setProperty('--start',100*first/total+'%');
+      ruler.style.setProperty('--end',100*(last+1)/total+'%');
+      const startTime=fmt(offsets[first]), endTime=fmt(offsets[last+1]);
+      from.textContent='Начало '+startTime; to.textContent='Конец '+endTime;
+      start.setAttribute('aria-valuemin',0);
+      start.setAttribute('aria-valuemax',last);
+      start.setAttribute('aria-valuenow',first);
+      start.setAttribute('aria-valuetext',startTime+', кадр '+(first+1));
+      end.setAttribute('aria-valuemin',first+1);
+      end.setAttribute('aria-valuemax',total);
+      end.setAttribute('aria-valuenow',last+1);
+      end.setAttribute('aria-valuetext',endTime+', кадр '+(last+1));
+      info.textContent = 'Останется '+fmt(offsets[last+1]-offsets[first])+' · Кадры '+(first+1)+'–'+(last+1)+' из '+total;
+      apply.disabled = first===0 && last===total-1;
+    }
+    function change(kind, value) {
+      stop();
+      const previous = kind==='start' ? first : last;
+      if (kind==='start') first=Math.min(last,Math.max(0,value));
+      else last=Math.max(first,Math.min(total-1,value-1));
+      const edge=kind==='start' ? first : last;
+      if (edge!==previous || frame.dataset.frame!==String(edge)) {
+        update();
+        paint(edge);
+      }
+    }
+    play = button('Предпросмотр',()=>{
+      if (play.textContent==='Пауза') { stop(); return; }
+      stop();
+      const version = playRevision;
+      play.textContent = 'Пауза';
+      async function next(index) {
+        if (version!==playRevision || !dialog.open) return;
+        if (!await paint(index) || version!==playRevision) return;
+        timer = setTimeout(()=>next(index<last ? index+1 : first),gif.frames[index].previewDelay);
+      }
+      next(first);
+    });
+    const apply = button('Применить обрезку',async ()=>{
+      if (saving || (first===0 && last===gif.frames.length-1)) return;
+      stop(); ++drawRevision;
+      saving=true; setBusy(true);
+      for (const el of [start,end,play,close,apply]) el.disabled=true;
+      info.textContent='Сохраняю фрагмент…';
+      try {
+        let output = GIFTrimCore.losslessGif(gif,first,last);
+        if (!output) {
+          const canvas = create('canvas');
+          canvas.width=gif.width; canvas.height=gif.height;
+          const ctx = canvas.getContext('2d',{willReadFrequently:true});
+          const target = gifenc.GIFEncoder();
+          const transparent = gif.frames.some((f)=>f.transparent);
+          for (let i=first;i<=last;i++) {
+            info.textContent='Собираю кадр '+(i-first+1)+' из '+(last-first+1)+'…';
+            await new Promise((resolve)=>setTimeout(resolve,0));
+            const {image}=await decoder.decode({frameIndex:i});
+            try {
+              ctx.clearRect(0,0,canvas.width,canvas.height);
+              ctx.drawImage(image,0,0);
+              const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+              const {index,palette}=GIFTrimCore.indexedPixels(pixels,transparent,gifenc);
+              target.writeFrame(index,canvas.width,canvas.height,{
+                palette,delay:gif.frames[i].delay,repeat:gif.repeat,transparent,transparentIndex:0,dispose:2
+              });
+              if (target.bytesView().length > maxMedia) throw Error('Фрагмент больше '+maxMediaMiB+' МиБ. Выбери более короткий отрезок.');
+            } finally { image.close(); }
+          }
+          target.finish();
+          output = new Blob([target.bytesView()],{type:'image/gif'});
+        }
+        if (output.size > maxMedia) throw Error('Фрагмент больше '+maxMediaMiB+' МиБ. Выбери более короткий отрезок.');
+        const key = crypto.randomUUID()+'.gif';
+        await localPut('media',key,output);
+        localMediaUrls.set(key,URL.createObjectURL(output));
+        step.media = {...source,key,caption:step.caption};
+        const stepIndex = draft.steps.indexOf(step);
+        dialog.close(); setBusy(false); render();
+        main.querySelectorAll('.step-editor')[stepIndex]?.querySelector('.gif-trim-trigger')?.focus({preventScroll:true});
+        status('Обрезка применена. Сохрани урок, чтобы оставить этот фрагмент.');
+      } catch(error) {
+        saving=false; setBusy(false);
+        for (const el of [start,end,play,close,apply]) el.disabled=false;
+        info.textContent=error.message || 'Не удалось сохранить GIF.';
+      }
+    },'button primary');
+    actionsRow.prepend(play,apply);
+    update(); paint(first); fillStrip();
+  } catch(error) {
+    if (dialog.open) info.textContent=error.message || 'Не удалось открыть GIF.';
+  }
+}
+
+let videoDialog = null;
+function closeVideoEditor() { videoDialog?.close(); }
+
+function formatVideoTime(time) {
+  const [whole,fraction]=time.toFixed(3).split('.');
+  const seconds=Number(whole), decimals=fraction.replace(/0+$/,'');
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+(decimals ? ','+decimals : '');
+}
+function parseVideoTime(value) {
+  const parts=/^(?:(\d+):)?(\d+(?:[.,]\d+)?)$/.exec(value.trim());
+  if (!parts) return NaN;
+  const [,minutes,secondsText]=parts, seconds=Number(secondsText.replace(',','.'));
+  return minutes===undefined || seconds<60 ? Number(minutes??0)*60+seconds : NaN;
+}
+function videoSelection(duration,start,end) {
+  if (![duration,start,end].every(Number.isFinite) || start<0 || end<=start || end>duration) return null;
+  return {start,end,length:end-start};
+}
+function videoGifFrames(length) {
+  const ticks=Math.max(2,Math.round(length*100));
+  const count=Math.min(2400,Math.max(1,Math.floor((ticks+8)/10)));
+  return Array.from({length:count},(_,i)=>{
+    const start=Math.round(i*ticks/count);
+    return {time:start/100,delay:10*(Math.round((i+1)*ticks/count)-start)};
+  });
+}
+function videoRecorderFormat(type) {
+  if (!globalThis.MediaRecorder) return null;
+  const candidates=type==='video/mp4' ? [
+    'video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'
+  ] : ['video/webm;codecs=vp8,opus','video/webm'];
+  return candidates.find(t=>MediaRecorder.isTypeSupported(t)) ?? null;
+}
+function waitVideoEvent(video,event,signal) {
+  const guard=AbortSignal.any([signal,AbortSignal.timeout(15000)]);
+  return new Promise((resolve,reject)=>{
+    const finish=(error)=>{
+      video.removeEventListener(event,ready);
+      video.removeEventListener('error',fail);
+      guard.removeEventListener('abort',cancel);
+      if (error) reject(error); else resolve();
+    };
+    const ready=()=>finish();
+    const fail=()=>finish(Error('Браузер не смог прочитать видео. Проверь файл и его кодек.'));
+    const cancel=()=>finish(guard.reason.name==='TimeoutError' ? Error('Видео не ответило за 15 секунд. Попробуй другой файл.') : guard.reason);
+    if (guard.aborted) {cancel();return;}
+    if (video.error) {fail();return;}
+    video.addEventListener(event,ready);
+    video.addEventListener('error',fail);
+    guard.addEventListener('abort',cancel,{once:true});
+  });
+}
+async function seekEditorVideo(video,time,signal) {
+  signal.throwIfAborted();
+  if (video.currentTime===time && !video.seeking) return;
+  const seeked=waitVideoEvent(video,'seeked',signal);
+  video.currentTime=time;
+  await seeked;
+}
+async function playEditorVideo(video,range,signal,report=()=>{}) {
+  await video.play();
+  let lastTime=video.currentTime, lastMove=performance.now();
+  while (!video.ended && video.currentTime<range.end) {
+    signal.throwIfAborted();
+    if (video.error || performance.now()-lastMove>15000) throw Error('Воспроизведение прервалось. Попробуй ещё раз.');
+    if (video.paused) return;
+    report((video.currentTime-range.start)/range.length);
+    await new Promise(resolve=>setTimeout(resolve,25));
+    if (video.currentTime!==lastTime) {lastTime=video.currentTime;lastMove=performance.now();}
+  }
+}
+async function encodeVideoClip(video,range,format,signal,report) {
+  await seekEditorVideo(video,range.start,signal);
+  const budget=maxMedia*8*.8/range.length;
+  if (budget<180000) throw Error('Фрагмент слишком длинный для лимита '+maxMediaMiB+' МиБ. Выбери более короткий.');
+  const muted=video.muted;
+  const stream=video.captureStream();
+  let recorder;
+  try {
+    const bitsPerSecond=Math.floor(Math.min(budget,10000000,Math.max(1500000,video.videoWidth*video.videoHeight*4)));
+    recorder=new MediaRecorder(stream,{mimeType:format,bitsPerSecond});
+    let data, failure;
+    const stopped=new Promise(resolve=>{recorder.onstop=resolve;});
+    recorder.ondataavailable=(event)=>{data=event.data;};
+    recorder.onerror=(event)=>{failure=event.error || Error('Не удалось записать фрагмент.');};
+    video.muted=true;
+    // Without a timeslice Chromium finalizes the duration and seek index.
+    recorder.start();
+    await playEditorVideo(video,range,signal,(value)=>{if(failure) throw failure;report(value);});
+    if (recorder.state!=='inactive') recorder.stop();
+    await stopped;
+    signal.throwIfAborted();
+    if (failure) throw failure;
+    if (!data?.size) throw Error('Видео не записалось. Выбери более длинный фрагмент.');
+    return data.slice(0,data.size,format.split(';')[0]);
+  } finally {
+    if (recorder && recorder.state!=='inactive') recorder.stop();
+    video.pause(); video.muted=muted;
+    stream.getTracks().forEach(track=>track.stop());
+  }
+}
+async function encodeVideoGif(video,range,signal,report) {
+  const scale=Math.min(1,480/Math.max(video.videoWidth,video.videoHeight));
+  const frame=create('canvas');
+  frame.width=Math.max(1,Math.round(scale*video.videoWidth));
+  frame.height=Math.max(1,Math.round(scale*video.videoHeight));
+  const ctx=frame.getContext('2d',{alpha:false,willReadFrequently:true});
+  const encoder=gifenc.GIFEncoder(), frames=videoGifFrames(range.length);
+  for (const [index,frameTime] of frames.entries()) {
+    await seekEditorVideo(video,range.start+frameTime.time,signal);
+    signal.throwIfAborted();
+    ctx.drawImage(video,0,0,frame.width,frame.height);
+    const pixels=ctx.getImageData(0,0,frame.width,frame.height).data;
+    const indexed=GIFTrimCore.indexedPixels(pixels,false,gifenc);
+    encoder.writeFrame(indexed.index,frame.width,frame.height,{palette:indexed.palette,delay:frameTime.delay,repeat:0});
+    if (encoder.bytesView().length>maxMedia) throw Error('GIF больше '+maxMediaMiB+' МиБ. Выбери более короткий фрагмент.');
+    report((index+1)/frames.length);
+  }
+  encoder.finish();
+  return new Blob([encoder.bytesView()],{type:'image/gif'});
+}
+
+async function openVideoEditor(step,trigger) {
+  if (busy || videoDialog?.open || !step.media?.type.startsWith('video/')) return;
+  if (!globalThis.HTMLDialogElement?.prototype.showModal || !globalThis.AbortSignal?.any) {
+    status('Для редактирования видео нужен актуальный браузер.',true);return;
+  }
+  const source=step.media, url=mediaUrl(source.key);
+  if (!url) {status('Не нашёл исходное видео. Прикрепи файл заново.',true);return;}
+  const dialog=create('dialog','gif-trim video-editor');
+  const title=create('h2',null,'Редактирование видео');
+  title.id='video-editor-title'; dialog.setAttribute('aria-labelledby',title.id);
+  const video=create('video','gif-preview');
+  video.controls=true; video.playsInline=true; video.preload='auto';
+  video.setAttribute('aria-label','Предпросмотр видео');
+  const fields=create('div','video-range');
+  function timeField(key,name) {
+    const field=create('div','field'), label=create('label','field-label',name);
+    const controls=create('div','video-time-controls'), input=create('input');
+    input.id='video-editor-'+key; label.htmlFor=input.id;
+    input.placeholder='М:СС'; input.spellcheck=false;
+    input.setAttribute('aria-describedby','video-editor-status');
+    let shown='', exact=NaN;
+    // Keep the original timestamp until the author edits the displayed value.
+    const readTime=()=>input.value===shown ? exact : parseVideoTime(input.value);
+    function setTime(time) {
+      exact=time; shown=input.value=formatVideoTime(time);
+    }
+    const fromPlayhead=button('С плейхэда',()=>{
+      if (playback) stopPreview();
+      setTime(video.currentTime); update();
+    },'button video-playhead');
+    fromPlayhead.setAttribute('aria-label','С плейхэда: '+name.toLowerCase());
+    function commitTime(seek) {
+      if (input.value===shown || !selection()) return;
+      setTime(readTime());
+      if (seek) video.currentTime=exact;
+    }
+    input.addEventListener('input',()=>{stopPreview();update();});
+    // A click on a playhead button must not seek to the field losing focus.
+    input.addEventListener('blur',(event)=>commitTime(!event.relatedTarget?.matches('.video-playhead')));
+    input.addEventListener('keydown',(event)=>{if (event.key==='Enter') commitTime(true);});
+    controls.append(input,fromPlayhead); field.append(label,controls); fields.append(field);
+    return {input,fromPlayhead,readTime,setTime};
+  }
+  const start=timeField('start','Начало'), end=timeField('end','Конец');
+  const info=create('p','hint','Загружаю видео…');
+  info.id='video-editor-status'; info.setAttribute('role','status');
+  const progress=create('progress');
+  progress.hidden=true;progress.max=1;progress.setAttribute('aria-label','Готовность фрагмента');
+  const buttons=create('div','inline-actions');
+  const preview=button('Смотреть фрагмент',showPreview), trim=button('Обрезать видео',()=>apply(false),'button primary');
+  const gif=button('Сделать GIF',()=>apply(true)), close=button('Отмена',()=>dialog.close(),'button subtle');
+  const lifetime=new AbortController(), signal=lifetime.signal;
+  let playback, duration=NaN, format, working=false, committing=false;
+  const ext=()=>format?.startsWith('video/mp4') ? 'mp4' : 'webm';
+  const selection=()=>videoSelection(duration,start.readTime(),end.readTime());
+  function stopPreview() {
+    playback?.abort(); playback=null; video.pause(); preview.textContent='Смотреть фрагмент';
+  }
+  function update() {
+    const range=selection();
+    for (const {input,fromPlayhead} of [start,end]) input.disabled=fromPlayhead.disabled=working || !Number.isFinite(duration);
+    preview.disabled=gif.disabled=working || !range;
+    trim.disabled=working || !format || !range || range.length<.1;
+    trim.textContent=format ? 'Обрезать видео · '+ext().toUpperCase() : 'Обрезать видео';
+    if (!Number.isFinite(duration)) return;
+    info.textContent=!range ? 'Укажи начало и конец в формате М:СС, от 0:00 до '+formatVideoTime(duration)+'.' :
+      'Фрагмент: '+formatVideoTime(range.length)+'. '+(!format ? 'Запись видео недоступна в этом браузере. Можно сделать GIF.' :
+        range.length<.1 ? 'Для видео выбери не менее 0,1 с.' : 'GIF будет без звука.');
+  }
+  async function showPreview() {
+    if (playback) {stopPreview();return;}
+    const range=selection(); if (!range || working) return;
+    const playing=new AbortController();
+    playback=playing; preview.textContent='Пауза';
+    try {
+      await seekEditorVideo(video,range.start,playing.signal);
+      await playEditorVideo(video,range,playing.signal);
+    } catch(error) {if (!playing.signal.aborted) info.textContent=error.message;}
+    finally {if (playback===playing) stopPreview();}
+  }
+  async function apply(asGif) {
+    const range=selection();
+    if (working || !range || (!asGif && trim.disabled)) return;
+    stopPreview(); setBusy(true); working=true; video.controls=false; update();
+    progress.value=0; progress.hidden=false;
+    info.textContent=asGif ? 'Собираю GIF…' : 'Записываю фрагмент. Это займёт примерно '+formatVideoTime(range.length)+'…';
+    let message;
+    try {
+      const report=(value)=>{progress.value=value;};
+      const result=asGif ? await encodeVideoGif(video,range,signal,report) : await encodeVideoClip(video,range,format,signal,report);
+      signal.throwIfAborted();
+      if (result.size>maxMedia) throw Error('Результат больше '+maxMediaMiB+' МиБ. Выбери более короткий фрагмент.');
+      const extension=asGif ? 'gif' : ext();
+      const name=(source.name || 'Видео').replace(/\.(mp4|webm)$/i,'').slice(0,100)+'-фрагмент.'+extension;
+      committing=true; close.disabled=true; info.textContent='Сохраняю файл в браузере…';
+      await storeOfflineStepMedia(step,result,name,extension);
+      const index=draft.steps.indexOf(step);
+      dialog.close(); setBusy(false); render();
+      main.querySelectorAll('.step-editor')[index]?.querySelector(asGif ? '.gif-trim-trigger' : '.video-editor-trigger')?.focus({preventScroll:true});
+      status((asGif ? 'GIF готова.' : 'Видео обрезано.')+' Сохрани урок, чтобы оставить результат.');
+    } catch(error) {
+      message=error.message || 'Не удалось обработать видео.';
+      if (!asGif && format?.startsWith('video/mp4') && ['NotSupportedError','EncodingError'].includes(error.name)) {
+        format=videoRecorderFormat('video/webm');
+        if (format) message='Браузер не записал MP4. Попробуй сохранить фрагмент в WebM.';
+      }
+    } finally {
+      setBusy(false); working=committing=false;
+      if (dialog.open) {
+        video.controls=true; close.disabled=false; progress.hidden=true; update();
+        if (message) info.textContent=message;
+      }
+    }
+  }
+  buttons.append(preview,trim,gif,close);
+  dialog.append(title,video,fields,info,progress,buttons);
+  close.autofocus=true; update();
+  dialog.addEventListener('cancel',(event)=>{if (committing) event.preventDefault();});
+  dialog.addEventListener('close',()=>{
+    lifetime.abort(); stopPreview(); video.removeAttribute('src'); video.load(); dialog.remove();
+    if (videoDialog===dialog) videoDialog=null;
+    if (trigger.isConnected) trigger.focus({preventScroll:true});
+  },{once:true});
+  videoDialog=dialog;
+  document.body.append(dialog); dialog.showModal();
+  try {
+    const ready=waitVideoEvent(video,'loadeddata',signal);
+    video.src=url;
+    await ready;
+    // Older WebM recordings may not report their duration until seeking to EOF.
+    if (!Number.isFinite(video.duration)) {
+      await seekEditorVideo(video,1e6,signal);
+      await seekEditorVideo(video,0,signal);
+    }
+    if (!Number.isFinite(video.duration) || video.duration<=0 || !video.videoWidth) throw Error('Не удалось определить длительность видео.');
+    duration=video.duration;
+    start.setTime(0); end.setTime(duration);
+    if (typeof video.captureStream==='function') format=videoRecorderFormat(source.type);
+    update();
+  } catch(error) {if (dialog.open) info.textContent=error.message;}
+}
+
 
 const LOCAL_DB_NAME = 'BAKH Manual Offline v1';
 const localMediaUrls = new Map();
+const bundledMedia = new Set(LOCAL_SEED.lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
+const localRepoMedia = key => bundledMedia.has(key) ? 'docs/media/'+key : undefined;
+async function localMediaBlob(key) {
+  const stored=await localGet('media',key);
+  if (stored instanceof Blob) return stored;
+  const url=localRepoMedia(key);
+  if (url && location.protocol!=='file:') {
+    const response=await fetch(url);
+    if (response.ok) return response.blob();
+  }
+}
 let localDbPromise;
 function openLocalDb() {
   if (!localDbPromise) localDbPromise = new Promise((resolve,reject)=>{
     try {
-      const req = indexedDB.open(LOCAL_DB_NAME,1);
+      const req = indexedDB.open(LOCAL_DB_NAME,2);
       req.onupgradeneeded=()=>{
         for (const name of ['manual','media']) {
           if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name);
         }
       };
       req.onsuccess=()=>resolve(req.result);
+      req.onblocked=()=>reject(new Error('Закрой другие вкладки со старым мануалом и обнови страницу.'));
       req.onerror=()=>reject(new Error('Браузер заблокировал локальное хранилище. Открой файл в обычном окне Chrome или Edge.'));
     } catch { reject(new Error('Локальное хранилище недоступно в этом браузере.')); }
   });
@@ -255,41 +2052,103 @@ async function localPut(store,key,value) {
   });
 }
 async function localSave(input) {
+  await loadLocalMedia(input.lessons);
   const db=await openLocalDb();
   return new Promise((resolve,reject)=>{
     const tx=db.transaction('manual','readwrite');
     const storage=tx.objectStore('manual');
     const check=storage.get('current');
     let next;
-    let message='Не удалось сохранить урок в браузере.';
+    let message='Не удалось сохранить изменения в браузере.';
     check.onsuccess=()=>{
       if(input.revision!==(check.result?.revision ?? 'initial')) {
         message='Мануал изменён в другой вкладке. Скопируй правки и обнови страницу.'; tx.abort(); return;
       }
-      next={revision:crypto.randomUUID(),lessons:input.lessons};
+      next={revision:crypto.randomUUID(),sections:input.sections,lessons:input.lessons,history:input.history};
       storage.put(next,'current');
     };
     tx.oncomplete=()=>resolve(next);
     tx.onerror=tx.onabort=()=>reject(new Error(message));
   });
 }
-async function localApi(url,opts) {
-  if(url!=='/api/manual') throw Error('Эта операция недоступна офлайн.');
-  if(opts?.method==='PUT') return localSave(JSON.parse(opts.body));
-  const data=await localGet('manual','current') ?? {revision:'initial',lessons:structuredClone(LOCAL_SEED)};
-  const keys=new Set(data.lessons.flatMap((l)=>l.steps.map((s)=>s.media?.key).filter(Boolean)));
+async function loadLocalMedia(lessons) {
+  const keys=new Set(lessons.flatMap((l)=>l.steps.map((s)=>s.media?.key).filter(Boolean)));
   await Promise.all([...keys].map(async (key)=>{
     if (!localMediaUrls.has(key)) {
       const blob=await localGet('media',key);
       if (blob instanceof Blob) localMediaUrls.set(key,URL.createObjectURL(blob));
     }
   }));
-  return {...data,canEdit:true};
+}
+
+function lessonCopyEdits(lessons, entries) {
+  const byLesson = new Map(entries.map(entry => [entry.id, entry]));
+  let changed = false;
+  const next = lessons.map(lesson => {
+    const entry = byLesson.get(lesson.id);
+    if (!entry) return lesson;
+    const fields = {};
+    if (entry.title && lesson.title === entry.title.before) fields.title = entry.title.after;
+    const replacements = new Map();
+    for (const {before, after} of entry.steps) {
+      // Match the original text, not the position: a saved reorder is safe, and newer edits win.
+      const matches = lesson.steps.flatMap((step, index) =>
+        step.title === before.title && step.body === before.body ? [index] : []);
+      if (matches.length === 1) replacements.set(matches[0], after);
+    }
+    if (!Object.keys(fields).length && !replacements.size) return lesson;
+    changed = true;
+    return {
+      ...lesson, ...fields,
+      steps: replacements.size ? lesson.steps.map((step, index) =>
+        replacements.has(index) ? {...step, ...replacements.get(index)} : step) : lesson.steps
+    };
+  });
+  return changed ? next : lessons;
+}
+
+function applyLocalLessonCopyedit(db) {
+  const marker = 'lesson-copyedit:2026-12-11';
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('manual', 'readwrite');
+    const store = tx.objectStore('manual');
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error ?? Error('Не удалось сохранить вычитанный текст.'));
+    const applied = store.get(marker);
+    applied.onsuccess = () => {
+      if (applied.result) return;
+      const pending = store.get('current');
+      pending.onsuccess = () => {
+        const previous = pending.result;
+        if (!previous?.lessons) return;
+        const lessons = lessonCopyEdits(previous.lessons, LOCAL_LESSON_COPYEDIT);
+        if (lessons === previous.lessons) return;
+        const before = {sections: previous.sections ?? LOCAL_SEED.sections, lessons: previous.lessons};
+        const history = {undo: [...(previous.history?.undo ?? []).slice(-19), before], redo: []};
+        store.put({...previous, revision: crypto.randomUUID(), lessons, history}, 'current');
+        store.put(true, marker);
+      };
+    };
+  });
+}
+async function localApi(url) {
+  if(url!=='/api/manual') throw Error('Эта операция недоступна офлайн.');
+  const db=await openLocalDb();
+  await applyLocalLessonCopyedit(db);
+  const data=await localGet('manual','current') ?? {revision:'initial',...structuredClone(LOCAL_SEED)};
+  await loadLocalMedia(data.lessons);
+  return {sections:structuredClone(LOCAL_SEED.sections),...data,canEdit:true};
+}
+async function storeOfflineStepMedia(step,blob,name,ext) {
+  const key=crypto.randomUUID()+'.'+ext;
+  await localPut('media',key,blob);
+  localMediaUrls.set(key,URL.createObjectURL(blob));
+  step.media={key,type:blob.type,name:name.slice(0,120),caption:step.caption};
 }
 async function upload(file,step) {
   if (busy) return;
   if (file.size < 1 || file.size > maxMedia) {
-    status('Выбери непустой файл размером до 60 МиБ.',true);return;
+    status('Выбери непустой файл размером до '+maxMediaMiB+' МиБ.',true);return;
   }
   const inferred={mp4:'video/mp4',webm:'video/webm',gif:'image/gif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
   const ext=file.name.split('.').at(-1).toLowerCase();
@@ -297,14 +2156,51 @@ async function upload(file,step) {
   if (!type) {status('Этот формат не поддерживается.',true);return;}
   setBusy(true);status('Сохраняю файл в браузере…',false,true);
   try {
-    const key=crypto.randomUUID()+'.'+ext;
-    const blob=file.slice(0,file.size,type);
-    await localPut('media',key,blob);
-    localMediaUrls.set(key,URL.createObjectURL(blob));
-    step.media={key,type,name:file.name.slice(0,120),caption:step.caption};
+    await storeOfflineStepMedia(step,file.slice(0,file.size,type),file.name,ext);
     setBusy(false);render();
     status('Файл готов. Сохрани урок, чтобы прикрепить его к шагу.');
   } catch(e) {setBusy(false);status(e.message,true);}
+}
+
+async function writeProjectSnapshot(root,{sections,lessons},getBlob) {
+  const content=await root.getDirectoryHandle('content');
+  const catalog=await content.getFileHandle('manual.json');
+  const docs=await root.getDirectoryHandle('docs');
+  const assets=await docs.getDirectoryHandle('media',{create:true});
+  const refs=new Set(lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
+  const pending=[];
+  for (const key of refs) {
+    if (!/^[a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp)$/.test(key)) throw Error('Недопустимое имя вложения: '+key);
+    try {
+      const existing=await (await assets.getFileHandle(key)).getFile();
+      if (existing.size>0 && existing.size<=100*1024*1024) continue;
+    } catch (error) { if (error.name!=='NotFoundError') throw error; }
+    const blob=await getBlob(key);
+    if (!(blob instanceof Blob) || !blob.size || blob.size>100*1024*1024) throw Error('Не найдено подходящее вложение: '+key);
+    pending.push([key,blob]);
+  }
+  async function write(file,value) {
+    const output=await file.createWritable();
+    try { await output.write(value); await output.close(); }
+    catch (error) { await output.abort().catch(()=>{}); throw error; }
+  }
+  for(const [key,blob] of pending) await write(await assets.getFileHandle(key,{create:true}),blob);
+  // The saved catalog contains only current lessons, not browser revisions or Undo drafts.
+  await write(catalog,JSON.stringify({sections,lessons},null,2)+'\n');
+}
+async function exportForSite() {
+  if (busy) return;
+  if (!globalThis.showDirectoryPicker) {status('Для экспорта открой редактор в Chrome или Edge.',true);return;}
+  setBusy(true);
+  try {
+    const root=await showDirectoryPicker({mode:'readwrite',id:'bakh-manual-project'});
+    status('Экспортирую уроки и вложения…',false,true);
+    await writeProjectSnapshot(root,manual,localMediaBlob);
+    status('Готово. Выполни npm run build:manual, затем проверь изменения в Git.');
+  } catch(error) {
+    if (error.name==='NotFoundError') status('Выбери корневую папку репозитория BAKH Manual.',true,true);
+    else if (error.name!=='AbortError') status(error.message,true,true);
+  } finally {setBusy(false);}
 }
 
 
@@ -316,11 +2212,14 @@ function button(txt, action, cls = 'button') {
   b.addEventListener('click', action);
   return b;
 }
-const maxMedia = 60 * 1024 * 1024;
-let manual, canEdit = false, draft = null, busy = false, lastRoute = '';
-let statusTimer;
+const maxMediaMiB = 100;
+const maxMedia = maxMediaMiB * 1024 * 1024;
+let manual, canEdit = false, draft = null, blockDraft = null, busy = false, lastRoute = '';
+let statusTimer, catalogDrag, dropMarker, savedLessonDraft;
+const historyLimit = 20;
+let editHistory = {undo:[],redo:[]};
 const getLesson = () => findLesson(manual.lessons);
-const mediaUrl = (key) => localMediaUrls.get(key);
+const mediaUrl = (key) => localMediaUrls.get(key) ?? localRepoMedia(key);
 function status(text, asError = false, persistent = false) {
   clearTimeout(statusTimer);
   notice.textContent = text;
@@ -330,11 +2229,14 @@ function status(text, asError = false, persistent = false) {
 }
 async function api(url, opts) { return localApi(url, opts); }
 function begin(lesson) {
+  if (busy || !manual.sections.length) return;
   draft = lesson ? structuredClone(lesson) : {
-    id: 'lesson-' + crypto.randomUUID(), section:'basics', title:'', intro:'',
+    id: 'lesson-' + crypto.randomUUID(), section:manual.sections[0].id, title:'', intro:'',
     steps:[{title:'',body:'',media:null,caption:''}]
   };
+  draft.beforeId=lesson ? nextLessonId(lesson) : '';
   draft.steps.forEach((s)=>{ s.caption = s.media?.caption || ''; });
+  savedLessonDraft=lesson ? JSON.stringify(draft) : '';
   render();
   q('#lesson-title')?.focus();
 }
@@ -346,116 +2248,475 @@ function field(name, value, onInput, spec = {}) {
   if (spec.max) control.maxLength = spec.max;
   control.placeholder = spec.placeholder || '';
   control.required = !!spec.required;
-  if (spec.multi) control.rows = 3;
+  if (spec.multi) control.rows = spec.rows ?? 3;
   control.addEventListener('input',()=>onInput(control.value));
   label.append(create('span','field-label',name),control);
   return label;
 }
 function showEditor(current) {
-  main.append(heading(current ? 'Редактирование урока' : 'Новый урок','К каждому шагу можно прикрепить видео или изображение.'));
-  const form = create('form','author');
-  const top = create('div','editor-top');
-  top.append(field('Название урока',draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}));
+  main.append(heading(current ? 'Редактирование урока' : 'Новый урок',null,'Редактор курса'));
+  const form = create('form','author lesson-author');
+  form.id='lesson-editor';
+  const settings = create('section','lesson-settings');
+  const settingsTitle = create('h2',null,'Настройки урока');
+  settingsTitle.id='lesson-settings-heading';
+  settings.setAttribute('aria-labelledby',settingsTitle.id);
+  const settingsGrid = create('div','lesson-settings-grid');
+  const details = create('div','lesson-fields');
+  details.append(
+    field('Название урока',draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}),
+    field('Краткое описание',draft.intro,(v)=>{draft.intro=v;},{max:360,placeholder:'Что получится в конце урока?'})
+  );
   const lbl = create('label','field');
   const select = create('select');
-  for (const [id,title] of Object.entries(sections)) {
+  for (const {id,title} of manual.sections) {
     const op = create('option',null,title); op.value=id; select.append(op);
   }
   select.value=draft.section;
-  select.addEventListener('change',()=>{draft.section=select.value;});
-  lbl.append(create('span','field-label','Раздел'),select);
-  top.append(lbl); form.append(top);
-  form.append(field('Краткое описание',draft.intro,(v)=>{draft.intro=v;},{max:360,placeholder:'Что получится в конце урока?'}));
+  lbl.append(create('span','field-label','Блок'),select);
+  const position=create('select');
+  position.id='lesson-position';
+  const positionLabel=create('label','field');
+  positionLabel.append(create('span','field-label','Место в блоке'),position);
+  const fillPositions=()=>{
+    position.replaceChildren();
+    for (const lesson of manual.lessons) {
+      if (lesson.section!==draft.section || lesson.id===draft.id) continue;
+      const op=create('option',null,'Перед «'+lesson.title+'»');op.value=lesson.id;position.append(op);
+    }
+    const last=create('option',null,'В конце блока');last.value='';position.append(last);
+    position.value=draft.beforeId;
+  };
+  select.addEventListener('change',()=>{
+    draft.section=select.value;
+    const saved=getLesson();
+    draft.beforeId=saved?.section===select.value ? nextLessonId(saved) : '';
+    fillPositions();
+  });
+  position.addEventListener('change',()=>{draft.beforeId=position.value;});
+  fillPositions();
+  const placement = create('div','lesson-fields');
+  placement.append(lbl,positionLabel);
+  settingsGrid.append(details,placement);
+  settings.append(settingsTitle,settingsGrid);
+
+  const steps = create('section','lesson-steps');
+  const stepsTitle = create('h2',null,'Шаги урока');
+  stepsTitle.id='lesson-steps-heading';
+  steps.setAttribute('aria-labelledby',stepsTitle.id);
+  const stepsHead = create('header');
+  stepsHead.append(stepsTitle,create('p','hint','К каждому шагу можно прикрепить видео или изображение.'));
+  const stepList = create('div','step-editor-list');
+  steps.append(stepsHead,stepList);
   draft.steps.forEach((s,i)=>{
-    const card = create('fieldset','step-editor'); card.append(create('legend',null,'Шаг ' + (i+1)));
-    card.append(field('Заголовок',s.title,(v)=>{s.title=v;},{required:true,max:120}));
-    card.append(field('Что делать',s.body,(v)=>{s.body=v;},{multi:true,required:true,max:10000}));
+    const card = create('article','step-editor');
+    const number = i+1;
+    const stepHeading = create('h3','step-heading');
+    stepHeading.id='edit-step-'+number;
+    stepHeading.append(create('span',null,'Шаг'),' ',create('span','step-number',String(number).padStart(2,'0')));
+    card.setAttribute('aria-labelledby',stepHeading.id);
+    const copy = create('div','step-copy');
+    copy.append(
+      field('Заголовок',s.title,(v)=>{s.title=v;},{multi:true,rows:2,required:true,id:'step-title-'+number,max:120}),
+      field('Что делать',s.body,(v)=>{s.body=v;},{multi:true,required:true,max:10000})
+    );
+    const attachment = create('section','step-attachment');
     const tools = create('div','inline-actions');
-    const picker = create('label','button file-button','Загрузить файл');
+    const picker = create('label','button file-button',s.media ? 'Заменить файл' : 'Загрузить файл');
     const input = create('input');
     input.type='file'; input.accept='video/mp4,video/webm,image/gif,image/png,image/jpeg,image/webp,.mp4,.webm,.gif,.png,.jpg,.jpeg,.webp';
-    input.setAttribute('aria-label','Загрузить видео или изображение для шага ' + (i+1));
+    input.setAttribute('aria-label',(s.media ? 'Заменить' : 'Загрузить')+' видео или изображение для шага '+number);
     input.addEventListener('change',()=>{ if (input.files[0]) upload(input.files[0],s); });
     picker.append(input); tools.append(picker);
-    if (s.media) tools.append(button('Убрать файл',()=>{s.media=null;render();},'button subtle'));
-    card.append(tools);
-    card.append(create('p','hint',s.media ? (s.media.name || 'Медиа готово') : 'MP4, WebM, GIF, PNG, JPG или WebP. До 60 МиБ на файл.'));
-    if (s.media) {
-      card.append(field('Подпись к файлу',s.caption,(v)=>{s.caption=v;},{max:280}));
-      card.append(mediaBlock({...s.media,caption:s.caption},s.title || 'Медиа шага',mediaUrl(s.media.key)));
+    if (s.media?.type==='image/gif' && typeof openGifTrim==='function') {
+      tools.append(button('Обрезать GIF',(e)=>openGifTrim(s,e.currentTarget),'button gif-trim-trigger'));
     }
+    if (s.media?.type.startsWith('video/') && typeof openVideoEditor==='function') {
+      tools.append(button('Редактировать видео',(e)=>openVideoEditor(s,e.currentTarget),'button video-editor-trigger'));
+    }
+    if (s.media) tools.append(button('Убрать файл',()=>{s.media=null;render();},'button subtle'));
+    attachment.append(create('h4',null,'Вложение'),tools,
+      create('p','hint',s.media ? (s.media.name || 'Медиа готово') : 'MP4, WebM, GIF, PNG, JPG или WebP. До '+maxMediaMiB+'\u00a0МиБ на файл.'));
+    if (s.media) {
+      attachment.append(field('Подпись к файлу',s.caption,(v)=>{s.caption=v;},{max:280}),
+        mediaBlock({...s.media,caption:s.caption},s.title || 'Медиа шага',mediaUrl(s.media.key)));
+    }
+    card.append(stepHeading,copy,attachment);
     if (draft.steps.length > 1) {
-      const order = create('div','inline-actions');
+      const order = create('div','inline-actions step-order');
       const move = (offset) => {
         [draft.steps[i],draft.steps[i+offset]]=[draft.steps[i+offset],draft.steps[i]];
-        render(); main.querySelectorAll('fieldset')[i+offset]?.querySelector('input')?.focus();
+        render(); q('#step-title-'+(number+offset))?.focus();
       };
       if (i > 0) order.append(button('Выше',()=>move(-1),'button subtle'));
       if (i < draft.steps.length-1) order.append(button('Ниже',()=>move(1),'button subtle'));
       order.append(button('Удалить шаг',()=>{draft.steps.splice(i,1);render();},'button subtle danger'));
       card.append(order);
     }
-    form.append(card);
+    stepList.append(card);
   });
-  if (draft.steps.length < 30) form.append(button('+ Добавить шаг',()=>{
+  if (draft.steps.length < 30) steps.append(button('+ Добавить шаг',()=>{
     draft.steps.push({title:'',body:'',media:null,caption:''}); render();
-    main.querySelector('fieldset:last-of-type input')?.focus();
+    q('#step-title-'+draft.steps.length)?.focus();
   }));
-  const footer = create('div','edit-footer');
-  const save = create('button','button primary','Сохранить урок');
-  save.type='submit'; footer.append(save,button('Отмена',()=>{
-    if (!confirm('Отменить правки в этом уроке?')) return;
+  const saveChanges = () => {
+    const save=create('button','button primary','Сохранить изменения');
+    save.type='submit';
+    return save;
+  };
+  const headerSave=saveChanges();
+  headerSave.setAttribute('form',form.id);
+  actions.append(headerSave);
+  const close=create('button','button','Сохранить и закрыть');
+  close.type='submit';
+  const footer = create('footer','edit-footer');
+  footer.append(button('Отмена',()=>{
+    if (hasUnsavedLesson() && !confirm('Отменить несохранённые правки в этом уроке?')) return;
     draft=null; render();
     actions.querySelector('button')?.focus();
-  },'button subtle'));
+  },'button subtle'),close,saveChanges());
+  form.append(settings,steps,footer);
+  form.addEventListener('submit',async (e)=>{
+    e.preventDefault();
+    const focused=document.activeElement;
+    await saveLesson(e.submitter===close);
+    if (draft && document.activeElement===document.body) focused?.focus({preventScroll:true});
+  });
+  main.append(form);
+}
+function beginBlock(section) {
+  if (busy) return;
+  if (!section && manual.sections.length>=60) {status('Можно создать не больше 60 блоков.',true);return;}
+  blockDraft=section ? {...section,beforeId:nextBlockId(section)} : {id:'block-'+crypto.randomUUID(),title:'',icon:null,beforeId:''};
+  render();
+  q('#block-title').focus();
+}
+async function loadBlockIcon(file) {
+  if (busy) return;
+  if (!/\.(png|jpe?g|webp)$/i.test(file.name) || file.size<1 || file.size>1024*1024) {
+    status('Выбери PNG, JPG или WebP размером до 1 МиБ.',true);return;
+  }
+  setBusy(true);
+  let image;
+  try {
+    image=await createImageBitmap(file);
+    // Store a small raster image, not a URL or the original upload.
+    const canvas=create('canvas');
+    canvas.width=canvas.height=64;
+    const scale=Math.min(64/image.width,64/image.height);
+    const width=image.width*scale, height=image.height*scale;
+    canvas.getContext('2d').drawImage(image,(64-width)/2,(64-height)/2,width,height);
+    blockDraft.icon=canvas.toDataURL('image/png');
+    render(); q('#block-icon').focus(); status('');
+  } catch {status('Не удалось открыть изображение. Попробуй другой файл.',true);}
+  finally {image?.close();setBusy(false);}
+}
+function showBlockEditor() {
+  const existing=manual.sections.find((s)=>s.id===blockDraft.id);
+  main.append(heading(existing ? 'Редактирование блока' : 'Новый блок'));
+  const form=create('form','author');
+  form.append(field('Название блока',blockDraft.title,(v)=>{blockDraft.title=v;},{required:true,id:'block-title',max:100}));
+  const position=create('select');
+  position.id='block-position';
+  for (const section of manual.sections) {
+    if (section.id===blockDraft.id) continue;
+    const option=create('option',null,'Перед «'+section.title+'»');option.value=section.id;position.append(option);
+  }
+  const last=create('option',null,'В конце каталога');last.value='';position.append(last);
+  position.value=blockDraft.beforeId;
+  position.addEventListener('change',()=>{blockDraft.beforeId=position.value;});
+  const label=create('label','field');label.append(create('span','field-label','Место в каталоге'),position);form.append(label);
+  const tools=create('div','inline-actions');
+  if (blockDraft.icon) tools.append(sectionIcon(blockDraft.icon));
+  const picker=create('label','button file-button',blockDraft.icon ? 'Заменить иконку' : 'Загрузить иконку');
+  const input=create('input');
+  input.id='block-icon'; input.type='file'; input.accept='image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp';
+  input.addEventListener('change',()=>{
+    const file=input.files[0];
+    input.value='';
+    if (file) loadBlockIcon(file);
+  });
+  picker.append(input); tools.append(picker);
+  if (blockDraft.icon) tools.append(button('Убрать иконку',()=>{blockDraft.icon=null;render();q('#block-icon').focus();},'button subtle'));
+  form.append(tools,create('p','hint','Иконка необязательна. PNG, JPG или WebP до 1 МиБ.'));
+  const footer=create('div','edit-footer');
+  const save=create('button','button primary','Сохранить блок');
+  save.type='submit'; footer.append(save,button('Отмена',()=>{blockDraft=null;render();main.focus();},'button subtle'));
   form.append(footer);
-  form.addEventListener('submit',(e)=>{e.preventDefault();saveLesson();});
+  form.addEventListener('submit',(e)=>{e.preventDefault();saveBlock();});
   main.append(form);
 }
 function setBusy(next) {
   busy=next;
-  main.querySelectorAll('form button,form input,form select,form textarea').forEach((el)=>{el.disabled=next;});
+  document.querySelectorAll('#actions button,#main button,#main form input,#main form select,#main form textarea').forEach((el)=>{
+    el.disabled=next || (el.hasAttribute('data-needs-block') && !manual.sections.length);
+  });
 }
-async function saveLesson() {
+function hasUnsavedLesson() {
+  return !!draft && (busy || JSON.stringify(draft)!==savedLessonDraft);
+}
+async function saveLesson(closeEditor) {
   if (busy) return;
+  const snapshot=JSON.stringify(draft);
   const item={id:draft.id, title:draft.title, intro:draft.intro, section:draft.section,steps:draft.steps.map((s)=>({
     title:s.title,body:s.body,media:s.media ? {...s.media,caption:s.caption} : null
   }))};
-  const lessons=manual.lessons.slice();
-  const index=lessons.findIndex((x)=>x.id===item.id);
-  if (index >= 0) lessons[index]=item; else lessons.push(item);
   setBusy(true); status('Сохраняю урок…',false,true);
   try {
-    manual=await api('/api/manual',{method:'PUT',headers:{'Content-Type':'application/json','X-Manual-Edit':'1'},body:JSON.stringify({revision:manual.revision,lessons})});
-    draft=null; setBusy(false);
-    if (location.hash!==lessonUrl(item.id)) location.hash=lessonUrl(item.id);
-    else { render(); main.focus({preventScroll:true}); }
+    if (snapshot!==savedLessonDraft) await saveCatalog(placeLesson(item,draft.beforeId));
+    const route=lessonUrl(item.id);
+    if (closeEditor) {
+      draft=null;
+      if (location.hash!==route) location.hash=route;
+      else { render(); main.focus({preventScroll:true}); }
+    } else {
+      savedLessonDraft=snapshot;
+      if (location.hash!==route) {
+        // Give a new lesson its URL without firing hashchange and closing the form.
+        history.pushState(null,'',route);
+        lastRoute=location.hash;
+        main.querySelector('h1').textContent='Редактирование урока';
+      }
+    }
     status('Урок сохранён.');
+  } catch(e) {status(e.message,true,true);}
+  finally {setBusy(false);}
+}
+function nextLessonId(item) {
+  const index=manual.lessons.findIndex((lesson)=>lesson.id===item.id);
+  return manual.lessons.slice(index+1).find((lesson)=>lesson.section===item.section)?.id ?? '';
+}
+function placeLesson(item,beforeId='') {
+  const previous=manual.lessons.find((lesson)=>lesson.id===item.id);
+  if (previous?.section===item.section && nextLessonId(previous)===beforeId) {
+    return manual.lessons.map((lesson)=>lesson.id===item.id ? item : lesson);
+  }
+  const lessons=manual.lessons.filter((lesson)=>lesson.id!==item.id);
+  const index=lessons.findIndex((lesson)=>lesson.section===item.section && lesson.id===beforeId);
+  lessons.splice(index<0 ? lessons.length : index,0,item);
+  return lessons;
+}
+const catalogSnapshot=({sections,lessons}=manual)=>({sections,lessons});
+const remember=(stack,state)=>[...stack.slice(1-historyLimit),state];
+async function writeCatalog(state,nextHistory) {
+  const input={revision:manual.revision,...state};
+  manual=typeof localSave==='function' ? await localSave({...input,history:nextHistory})
+    : await api('/api/manual',{method:'PUT',headers:{'Content-Type':'application/json','X-Manual-Edit':'1'},body:JSON.stringify(input)});
+  editHistory=nextHistory;
+}
+async function saveCatalog(lessons,sections=manual.sections) {
+  const previous=catalogSnapshot();
+  const next={sections,lessons};
+  if (JSON.stringify(previous)===JSON.stringify(next)) return;
+  await writeCatalog(next,{undo:remember(editHistory.undo,previous),redo:[]});
+}
+function refreshCatalog() {
+  if (location.hash.startsWith('#/lesson/') && !getLesson()) location.hash=home();
+  else {
+    render(true);
+    main.focus({preventScroll:true});
+  }
+}
+async function changeHistory(direction) {
+  if (!canEdit || busy || draft || blockDraft || !editHistory[direction].length) return;
+  const other=direction==='undo' ? 'redo' : 'undo';
+  const stack=editHistory[direction];
+  setBusy(true);
+  try {
+    await writeCatalog(stack.at(-1),{
+      [direction]:stack.slice(0,-1),
+      [other]:remember(editHistory[other],catalogSnapshot())
+    });
+    setBusy(false);
+    refreshCatalog();
+    status(direction==='undo' ? 'Действие отменено.' : 'Действие повторено.');
   } catch(e) {setBusy(false);status(e.message,true,true);}
 }
-function render() {
-  actions.replaceChildren();
+async function removeFromCatalog(lessons,sections,message) {
+  setBusy(true);
+  try {
+    await saveCatalog(lessons,sections);
+    draft=null; blockDraft=null;
+    setBusy(false); refreshCatalog(); status(message);
+  } catch(e) {setBusy(false);status(e.message,true,true);}
+}
+function deleteLesson(lesson) {
+  if (busy || !confirm('Удалить урок «'+lesson.title+'»? Отмена: Ctrl+Z.')) return;
+  return removeFromCatalog(manual.lessons.filter((item)=>item.id!==lesson.id),manual.sections,'Урок удалён. Отменить: Ctrl+Z.');
+}
+function deleteBlock(section) {
+  const lessons=manual.lessons.filter((lesson)=>lesson.section!==section.id);
+  const count=manual.lessons.length-lessons.length;
+  const details=count ? ' В этом блоке будет удалено уроков: '+count+'.' : '';
+  if (busy || !confirm('Удалить блок «'+section.title+'»?'+details+' Отмена: Ctrl+Z.')) return;
+  return removeFromCatalog(lessons,manual.sections.filter((item)=>item.id!==section.id),'Блок удалён. Отменить: Ctrl+Z.');
+}
+function nextBlockId(section) {
+  const index=manual.sections.findIndex((s)=>s.id===section.id);
+  return manual.sections[index+1]?.id ?? '';
+}
+function placeBlock(item,beforeId) {
+  const sections=manual.sections.filter((s)=>s.id!==item.id);
+  const index=sections.findIndex((s)=>s.id===beforeId);
+  sections.splice(index<0 ? sections.length : index,0,item);
+  return sections;
+}
+async function saveBlock() {
+  if (busy) return;
+  const {beforeId,...section}=blockDraft;
+  const item={...section,title:section.title.trim()};
+  if (!item.title) {status('Введи название блока.',true);q('#block-title').focus();return;}
+  setBusy(true);status('Сохраняю блок…',false,true);
+  try {
+    await saveCatalog(manual.lessons,placeBlock(item,beforeId));
+    blockDraft=null; render();
+    main.querySelector(`[data-section="${item.id}"] .catalog-head button`)?.focus();
+    status('Блок сохранён.');
+  } catch(e) {status(e.message,true,true);}
+  finally {setBusy(false);}
+}
+async function saveMove(lessons,sections,message) {
+  setBusy(true);status('Сохраняю порядок…',false,true);
+  try {
+    await saveCatalog(lessons,sections);
+    render(true);
+    status(message);
+  } catch(e) {status(e.message,true,true);}
+  finally {setBusy(false);}
+}
+function showDropTarget(target) {
+  if (dropMarker===target?.node && dropMarker?.dataset.drop===target?.side) return;
+  dropMarker?.removeAttribute('data-drop');
+  dropMarker=target?.node;
+  if (dropMarker) dropMarker.dataset.drop=target.side;
+}
+function endCatalogDrag() {
+  catalogDrag=null;
+  showDropTarget(null);
+}
+function catalogGrip(item,kind,title,preview) {
+  const grip=create('span','catalog-grip','≡');
+  grip.title=title;
+  grip.draggable=true;
+  grip.setAttribute('aria-hidden','true');
+  grip.addEventListener('dragstart',(e)=>{
+    if (busy) {e.preventDefault();return;}
+    catalogDrag={item,kind};
+    e.dataTransfer.setData('application/x-bakh-'+kind,item.id);
+    e.dataTransfer.effectAllowed='move';
+    const {left,top}=preview.getBoundingClientRect();
+    e.dataTransfer.setDragImage(preview,e.clientX-left,e.clientY-top);
+  });
+  grip.addEventListener('dragend',endCatalogDrag);
+  return grip;
+}
+function insertionTarget(e,node,key,itemId,nextId) {
+  const id=node.dataset[key];
+  if (id===itemId) return null;
+  const rect=node.getBoundingClientRect();
+  const after=e.clientY>=rect.top+rect.height/2;
+  const beforeId=after ? (node.nextElementSibling?.dataset[key] ?? '') : id;
+  if (beforeId===itemId || beforeId===nextId) return null;
+  return {node,side:after ? 'after' : 'before',beforeId};
+}
+function catalogDelete(label,item,onDelete) {
+  const control=button('×',()=>onDelete(item),'button subtle danger catalog-delete');
+  control.title=label;
+  control.setAttribute('aria-label',label+' «'+item.title+'»');
+  return control;
+}
+function enableCatalogEditing() {
+  for (const group of main.querySelectorAll('.catalog-section')) {
+    const section=manual.sections.find((s)=>s.id===group.dataset.section);
+    const head=group.querySelector('.catalog-head');
+    if (manual.sections.length>1) head.querySelector('h2').prepend(catalogGrip(section,'block','Перетащи блок выше или ниже',group));
+    const edit=button('Редактировать блок',()=>beginBlock(section),'button subtle');
+    edit.setAttribute('aria-label','Редактировать блок «'+section.title+'»');
+    const tools=create('div','catalog-head-actions');
+    tools.append(edit,catalogDelete('Удалить блок',section,deleteBlock));
+    head.append(tools);
+    const dropTarget=(e)=>{
+      if (busy || !catalogDrag) return null;
+      const {item,kind}=catalogDrag;
+      if (kind==='block') return insertionTarget(e,group,'section',item.id,nextBlockId(item));
+      if (item.section!==section.id) return {node:group,side:'block',beforeId:''};
+      const row=e.target.closest('li[data-lesson]');
+      return row ? insertionTarget(e,row,'lesson',item.id,nextLessonId(item)) : null;
+    };
+    group.addEventListener('dragover',(e)=>{
+      const target=dropTarget(e);
+      showDropTarget(target);
+      if (!target) return;
+      e.preventDefault(); e.dataTransfer.dropEffect='move';
+    });
+    group.addEventListener('dragleave',(e)=>{
+      if (dropMarker && group.contains(dropMarker) && !group.contains(e.relatedTarget)) showDropTarget(null);
+    });
+    group.addEventListener('drop',(e)=>{
+      const target=dropTarget(e);
+      if (!target) return;
+      e.preventDefault();
+      const {item,kind}=catalogDrag;
+      endCatalogDrag();
+      if (kind==='block') saveMove(manual.lessons,placeBlock(item,target.beforeId),'Порядок блоков сохранён.');
+      else saveMove(placeLesson({...item,section:section.id},target.beforeId),manual.sections,
+        item.section===section.id ? 'Порядок уроков сохранён.' : 'Урок перемещён в «'+section.title+'».');
+    });
+    for (const row of group.querySelectorAll('[data-lesson]')) {
+      const lesson=manual.lessons.find((item)=>item.id===row.dataset.lesson);
+      row.prepend(catalogGrip(lesson,'lesson','Перетащи урок выше, ниже или в другой блок',row));
+      row.append(catalogDelete('Удалить урок',lesson,deleteLesson));
+    }
+  }
+}
+function render(keepScroll=false) {
+  const top=window.scrollY;
+  endCatalogDrag(); actions.replaceChildren();
   const current=getLesson();
   if (draft) {main.replaceChildren();showEditor(current);return;}
-  if (canEdit) actions.append(current
-    ? button('Редактировать',()=>begin(current))
-    : button('+ Новый урок',()=>begin(null),'button primary'));
-  renderReading(manual.lessons,current,mediaUrl);
+  if (blockDraft) {main.replaceChildren();showBlockEditor();return;}
+  if (canEdit && current) actions.append(button('Редактировать',()=>begin(current)));
+  if (canEdit && !current) {
+    const addLesson=button('+ Новый урок',()=>begin(null),'button primary');
+    addLesson.dataset.needsBlock='';
+    if (!manual.sections.length) addLesson.title='Сначала создай блок.';
+    actions.append(addLesson,button('+ Новый блок',()=>beginBlock(null)));
+    if (typeof exportForSite==='function') actions.append(button('Экспорт в проект',exportForSite,'button subtle'));
+  }
+  renderReading(manual,current,mediaUrl);
+  if (canEdit && !current) enableCatalogEditing();
+  if (canEdit) setBusy(busy);
+  if (keepScroll) window.scrollTo(0,top);
 }
 function navigate() {
   if (!manual) return;
-  if (draft && (busy || !confirm('Покинуть урок без сохранения?'))) {
+  if ((hasUnsavedLesson() || blockDraft) && (busy || !confirm('Покинуть редактор без сохранения?'))) {
     history.replaceState(null,'',lastRoute || home()); return;
   }
-  draft=null; lastRoute=location.hash; render();
+  if (typeof closeGifTrim==='function') closeGifTrim();
+  if (typeof closeVideoEditor==='function') closeVideoEditor();
+  draft=null; blockDraft=null; lastRoute=location.hash; render();
   main.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',navigate);
-window.addEventListener('beforeunload',(e)=>{if(draft){e.preventDefault();e.returnValue='';}});
+window.addEventListener('keydown',(e)=>{
+  if (!canEdit || busy || draft || blockDraft || e.defaultPrevented || e.altKey || !(e.ctrlKey || e.metaKey)) return;
+  if (e.target.closest?.('input,textarea,select,[contenteditable],dialog')) return;
+  const key=e.key.toLowerCase();
+  const z=key==='z' || e.code==='KeyZ';
+  const y=key==='y' || e.code==='KeyY';
+  if (!z && !y) return;
+  const direction=y || e.shiftKey ? 'redo' : 'undo';
+  if (!editHistory[direction].length) return;
+  e.preventDefault();
+  changeHistory(direction);
+});
+window.addEventListener('beforeunload',(e)=>{if(hasUnsavedLesson() || blockDraft){e.preventDefault();e.returnValue='';}});
 async function initialize() {
   try {
     const data=await api('/api/manual');
-    manual={revision:data.revision,lessons:data.lessons}; canEdit=data.canEdit;
+    manual={revision:data.revision,sections:data.sections,lessons:data.lessons}; canEdit=data.canEdit;
+    if (typeof localSave==='function' && data.history) editHistory=data.history;
     lastRoute=location.hash; render();
   } catch(e) {
     main.replaceChildren(heading('Мануал BAKH','Не удалось загрузить уроки.'));

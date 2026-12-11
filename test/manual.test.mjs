@@ -1,8 +1,8 @@
 
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {Script} from 'node:vm';
+import {readFile,stat} from 'node:fs/promises';
+import {Script,runInNewContext} from 'node:vm';
 import {memoryBucket} from '../scripts/memory-r2.mjs';
 import worker from '../dist/server/index.js';
 const origin='https://manual.test';
@@ -25,28 +25,274 @@ test('manual serves the shell, scripts and Russian starter lessons', async()=>{
   assert.equal(r.headers.get('content-type'),'image/png');
   assert.deepEqual(Buffer.from(await r.arrayBuffer()),await readFile(new URL('../web/mark.png',import.meta.url)));
   r=await call(env,'/app.js');
-  assert.match(await r.text(),/Добавить шаг/);
+  const app=await r.text();
+  assert.match(app,/Добавить шаг/);
+  assert.match(app,/const maxMediaMiB = 60;/);
   r=await call(env,'/reader.js');
   assert.match(await r.text(),/Следующий урок/);
   r=await call(env,'/api/manual');
   const data=await r.json();
   assert.equal(data.canEdit,false);
-  assert.deepEqual(data.lessons.slice(0,3).map(x=>x.id),['bullet','laser','bouncing-ball']);
-  assert.ok(data.lessons.some(x=>x.section==='advanced'));
+  assert.deepEqual(data.sections.map(x=>x.id),['basics','rhythm','gameplay','advanced','release']);
+  assert.deepEqual(data.lessons.slice(0,3).map(x=>x.id),['create-level','navigation','first-run']);
+  assert.ok(data.lessons.some(x=>x.id==='lua' && x.section==='advanced'));
+  assert.equal(data.lessons.at(-1).id,'export-level');
 });
-test('GitHub Pages build is self-contained and excludes lesson authoring',async()=>{
-  const html=await readFile(new URL('../docs/index.html',import.meta.url),'utf8');
-  const offline=await readFile(new URL('../BAKH-Manual.html',import.meta.url),'utf8');
-  const seed=JSON.parse(await readFile(new URL('../web/seed.json',import.meta.url),'utf8'));
-  const script=html.match(/<script>\n([\s\S]*?)\n<\/script>/)?.[1];
+async function catalogEditor(initial) {
+  const source=await readFile(new URL('../web/app.js',import.meta.url),'utf8');
+  return runInNewContext(source.replace(/\ninitialize\(\);\s*$/,'')+'\nmanual=initial;({placeLesson,placeBlock,nextBlockId});',
+    {q:()=>null,window:{addEventListener(){}},initial});
+}
+test('lesson placement changes only the requested block order',async()=>{
+  const lessons=[{id:'a',section:'one'},{id:'x',section:'two'},{id:'b',section:'one'},{id:'y',section:'two'},{id:'c',section:'one'}];
+  const {placeLesson:place}=await catalogEditor({lessons});
+  const ids=(result,section)=>Array.from(result).filter(x=>x.section===section).map(x=>x.id);
+  const first=place(lessons[4],'a');
+  assert.deepEqual(ids(first,'one'),['c','a','b']);
+  assert.deepEqual(ids(first,'two'),['x','y']);
+  assert.deepEqual(ids(place(lessons[0]),'one'),['b','c','a']);
+  assert.deepEqual(ids(place({...lessons[2],section:'two'}),'two'),['x','y','b']);
+  assert.deepEqual(Array.from(place({...lessons[2],title:'Обновлено'},'c')).map(x=>x.id),['a','x','b','y','c']);
+  assert.equal(lessons[2].section,'one');
+});
+test('blocks can move before another block or to the end without changing lessons',async()=>{
+  const sections=[{id:'one',title:'Первый',icon:null},{id:'two',title:'Второй',icon:'data:image/png;base64,AA=='},{id:'empty',title:'Пустой',icon:null}];
+  const lessons=[{id:'a',section:'two'},{id:'b',section:'one'},{id:'c',section:'two'}];
+  const {placeBlock,nextBlockId}=await catalogEditor({sections,lessons});
+  const [one,two,empty]=sections;
+  assert.deepEqual(Array.from(placeBlock(empty,'one')),[empty,one,two]);
+  assert.deepEqual(Array.from(placeBlock(one,'')),[two,empty,one]);
+  assert.deepEqual(Array.from(placeBlock({...two,title:'Новое название'},nextBlockId(two))),[one,{...two,title:'Новое название'},empty]);
+  assert.deepEqual(sections,[one,two,empty]);
+  assert.deepEqual(lessons,[{id:'a',section:'two'},{id:'b',section:'one'},{id:'c',section:'two'}]);
+});
+test('lesson save keeps the draft open until the author chooses to close',async()=>{
+  const source=await readFile(new URL('../web/app.js',import.meta.url),'utf8');
+  const lesson={id:'lesson',section:'block',title:'Начало',intro:'',steps:[{
+    title:'Шаг',body:'Описание',media:{key:'step.gif',type:'image/gif',name:'step.gif',caption:'Подпись'}
+  }]};
+  const initial={revision:'initial',sections:[{id:'block',title:'Блок'}],lessons:[lesson]};
+  let saved=initial, fail=false, renders=0;
+  const messages=[];
+  const editor=runInNewContext(source.replace(/\ninitialize\(\);\s*$/,'')+`
+manual=initial;
+setBusy=(next)=>{busy=next;}; render=redraw; status=(...message)=>messages.push(message);
+({begin,saveLesson,hasUnsavedLesson,getDraft:()=>draft});`,{
+    q:()=>null,window:{addEventListener(){}},structuredClone,initial,messages,
+    location:{hash:'#/lesson/lesson'},lessonUrl:(id)=>'#/lesson/'+id,main:{focus(){}},
+    redraw:()=>{renders++;},
+    localSave:async (input)=>{
+      assert.equal(input.revision,saved.revision);
+      if (fail) throw Error('Ошибка записи');
+      return saved={...input,revision:saved.revision+'-next'};
+    }
+  });
+  editor.begin(lesson);
+  const draft=editor.getDraft();
+  draft.title='Изменённый урок';
+  await editor.saveLesson(false);
+  assert.equal(saved.lessons[0].title,draft.title);
+  assert.equal(editor.getDraft(),draft);
+  assert.equal(editor.hasUnsavedLesson(),false);
+  assert.equal(renders,1);
+  await editor.saveLesson(false);
+  assert.equal(saved.history.undo.length,1);
+  draft.steps[0].caption='Новая подпись';
+  fail=true;
+  await editor.saveLesson(true);
+  assert.equal(saved.lessons[0].steps[0].media.caption,'Подпись');
+  assert.equal(editor.getDraft(),draft);
+  assert.equal(editor.hasUnsavedLesson(),true);
+  assert.deepEqual(Array.from(messages.at(-1)),['Ошибка записи',true,true]);
+  fail=false;
+  await editor.saveLesson(true);
+  assert.equal(saved.lessons[0].steps[0].media.caption,'Новая подпись');
+  assert.equal(editor.getDraft(),null);
+  assert.equal(renders,2);
+});
+function readPublished(html){
+  const data=html.match(/<script type="application\/json" id="published-data">([\s\S]*?)<\/script>/);
+  assert.ok(data);
+  const shell=html.replace(data[0],'');
+  const script=shell.match(/<script>\n([\s\S]*?)\n<\/script>/)?.[1];
   assert.ok(script);
   assert.doesNotThrow(()=>new Script(script));
-  assert.ok(script.includes('const LOCAL_SEED = '+JSON.stringify(seed).replaceAll('<','\\u003c')+';'));
-  assert.doesNotMatch(html,/<form\b|id="actions"|\/api\/manual|\/api\/media|indexedDB|Новый урок|Сохранить урок/);
-  assert.doesNotMatch(html,/<script[^>]+src=|(?:src|href)="\//);
-  assert.match(html,/form-action 'none'/);
+  assert.doesNotMatch(shell,/<form\b|id="actions"|\/api\/manual|\/api\/media|indexedDB|Экспорт в проект|Новый урок|Сохранить изменения|Сохранить и закрыть|Редактировать блок|block-position|Удалить урок|Удалить блок/);
+  assert.doesNotMatch(shell,/<script[^>]+src=|(?:src|href)="\//);
+  assert.match(shell,/form-action 'none'/);
+  return JSON.parse(data[1]);
+}
+test('offline file contains the current course and authoring controls',async()=>{
+  const offline=await readFile(new URL('../BAKH-Manual.html',import.meta.url),'utf8');
+  const seed=JSON.parse(await readFile(new URL('../content/manual.json',import.meta.url),'utf8'));
+  assert.deepEqual(JSON.parse(offline.match(/^const LOCAL_SEED = (.*);$/m)[1]),seed);
+  assert.doesNotThrow(()=>new Script(offline.match(/<script>\n([\s\S]*?)\n<\/script>/)[1]));
   assert.match(offline,/\+ Новый урок/);
-  assert.match(offline,/Редактировать/);
+  assert.match(offline,/\+ Новый блок/);
+  assert.match(offline,/Экспорт в проект/);
+  assert.match(offline,/Сохранить изменения/);
+  assert.match(offline,/Сохранить и закрыть/);
+  assert.match(offline,/const maxMediaMiB = 100;/);
+  assert.match(offline,/row\.append\(catalogDelete\('Удалить урок'/);
+  assert.match(offline,/catalogDelete\('Удалить блок',section,deleteBlock\)/);
+  assert.match(offline,/e\.code==='KeyZ'/);
+  assert.doesNotMatch(offline,/data-edit-history|control\.dataset\.editHistory/);
+});
+test('GitHub Pages build contains the shared catalog and every attachment, without authoring',async()=>{
+  const html=await readFile(new URL('../docs/index.html',import.meta.url),'utf8');
+  const data=readPublished(html);
+  const {media,...content}=data;
+  assert.deepEqual(content,JSON.parse(await readFile(new URL('../content/manual.json',import.meta.url),'utf8')));
+  const keys=new Set(data.lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
+  assert.deepEqual(new Set(Object.keys(media)),keys);
+  for (const key of keys) {
+    assert.equal(media[key],'media/'+key);
+    assert.ok((await stat(new URL('../docs/'+media[key],import.meta.url))).size);
+  }
+  assert.match(html,/\.top \{ position: sticky; top: 0;/);
+  assert.ok(data.sections.length);
+  assert.ok(data.lessons.every(lesson=>data.sections.some(section=>section.id===lesson.section)));
+});
+test('photos and GIFs animate in the page and return to the same thumbnail',async()=>{
+  const source=await readFile(new URL('../web/reader.js',import.meta.url),'utf8');
+  const thumb={left:30,top:40,width:320,height:160},zoom={left:10,top:20,width:800,height:400};
+  const makeElement=(tag)=>({
+    tag,children:[],style:{setProperty(){}},dataset:{},open:false,
+    append(...nodes){for(const node of nodes){node.remove();this.children.push(node);node.parent=this;}},
+    remove(){if(this.parent)this.parent.children.splice(this.parent.children.indexOf(this),1);this.parent=null;},
+    replaceWith(node){node.remove();this.parent.children[this.parent.children.indexOf(this)]=node;node.parent=this.parent;this.parent=null;},
+    setAttribute(name,value){this[name]=value;},addEventListener(name,handler){this['on'+name]=handler;},
+    getBoundingClientRect(){return this.parent?.tag==='dialog'?zoom:thumb;},
+    showModal(){this.open=true;},close(){this.open=false;},focus(){this.focused=true;},
+    animate(frames){
+      let finish;
+      const finished=new Promise(resolve=>{finish=resolve;});
+      return this.motion={frames,finished,finish,cancel(){}};
+    }
+  });
+  const renderMedia=runInNewContext(source+'\nmediaBlock;',{
+    document:{createElement:makeElement,querySelector:()=>makeElement('div')},
+    window:{matchMedia:()=>({matches:false})}
+  });
+  for (const type of ['image/png','image/gif']) {
+    const figure=renderMedia({type},'Шаг','file');
+    const [view,dialog]=figure.children;
+    const [image]=view.children;
+    assert.equal(view.tag,'button');
+    assert.equal(view.type,'button');
+    assert.equal(image.tag,'img');
+    assert.equal(view.inert,true);
+    image.naturalWidth=320;
+    image.naturalHeight=160;
+    image.onload();
+    assert.equal(view.inert,false);
+    assert.equal(view['aria-label'],'Увеличить: Шаг');
+    view.onclick();
+    assert.equal(dialog.open,true);
+    assert.equal(dialog.children[0],view);
+    assert.equal(view['aria-label'],'Уменьшить: Шаг');
+    const expansion=view.motion.frames.map(({transform})=>transform);
+    assert.deepEqual(Array.from(expansion),['translate(20px, 20px) scale(0.4, 0.4)','translate(0px, 0px) scale(1, 1)']);
+    const closing=view.onclick();
+    assert.equal(dialog.open,true);
+    assert.deepEqual(Array.from(view.motion.frames,({transform})=>transform),Array.from(expansion).reverse());
+    view.motion.finish();
+    await closing;
+    assert.equal(dialog.open,false);
+    assert.equal(figure.children[0],view);
+    assert.equal(view.children[0],image);
+    assert.equal(view.focused,true);
+    assert.equal(view['aria-label'],'Увеличить: Шаг');
+  }
+  const video=renderMedia({type:'video/mp4'},'Шаг','file').children;
+  assert.equal(video.length,1);
+  assert.equal(video[0].tag,'video');
+  assert.equal(video[0].controls,true);
+  const readerMedia=source.slice(source.indexOf('function mediaBlock('),source.indexOf('\nfunction showLesson('));
+  const styles=await readFile(new URL('../web/site.css',import.meta.url),'utf8');
+  const viewerStyles=styles.slice(styles.indexOf('.media-view {'),styles.indexOf('\nfigcaption {'));
+  const offline=await readFile(new URL('../BAKH-Manual.html',import.meta.url),'utf8');
+  const pages=await readFile(new URL('../docs/index.html',import.meta.url),'utf8');
+  for (const html of [pages,offline]) {
+    assert.ok(html.includes(readerMedia));
+    assert.ok(html.includes(viewerStyles));
+    assert.doesNotMatch(html,/\b(?:requestFullscreen|exitFullscreen)\b|\.media-view:fullscreen/);
+  }
+});
+test('an offline database upgrade preserves existing lessons and media',async()=>{
+  const runtime=await readFile(new URL('../scripts/offline-runtime.js',import.meta.url),'utf8');
+  for (const oldVersion of [0,1]) {
+    const changes=[];
+    const request={result:{objectStoreNames:{contains:()=>oldVersion>0},createObjectStore:(name)=>changes.push(name)}};
+    const ready=runInNewContext(runtime+'\nopenLocalDb();',{
+      LOCAL_SEED:{lessons:[]},
+      indexedDB:{open(name,version){
+        assert.equal(name,'BAKH Manual Offline v1');
+        assert.equal(version,2);
+        return request;
+      }}
+    });
+    request.onupgradeneeded({oldVersion});
+    request.onsuccess();
+    await ready;
+    assert.deepEqual(changes,oldVersion===0?['manual','media']:[]);
+  }
+});
+test('contributor export writes new media and only serializes the saved lessons',async()=>{
+  const code=await readFile(new URL('../scripts/project-export.js',import.meta.url),'utf8');
+  const output=new Map();
+  const file=(name,size)=>({
+    getFile:async()=>({size}),
+    createWritable:async()=>({write:async value=>output.set(name,value),close:async()=>{}})
+  });
+  const assetDir={async getFileHandle(key,{create=false}={}){
+    if (key==='existing.gif' || create) return file(key,42);
+    const error=Error(key); error.name='NotFoundError'; throw error;
+  }};
+  const root={async getDirectoryHandle(name){
+    if (name==='content') return {getFileHandle:async()=>file('manual.json',1)};
+    assert.equal(name,'docs');return {getDirectoryHandle:async()=>assetDir};
+  }};
+  const sections=[{id:'mechanics',title:'Механики'}];
+  const steps=[{title:'Шаг',body:'Текст',media:{key:'existing.gif'}},{title:'Ещё шаг',body:'Текст',media:{key:'new.png'}}];
+  const lessons=[{id:'tutorial',section:'mechanics',title:'Урок',steps}];
+  const state={sections,lessons,revision:'private',history:{undo:[{title:'Старый черновик'}]}};
+  const write=runInNewContext(code+'\nwriteProjectSnapshot;',{Blob});
+  const img=new Blob(['test'],{type:'image/png'});
+  await assert.rejects(write(root,state,async()=>undefined),/new\.png/);
+  assert.equal(output.size,0);
+  await write(root,state,async key=>{assert.equal(key,'new.png');return img;});
+  assert.equal(output.get('new.png'),img);
+  assert.deepEqual(JSON.parse(output.get('manual.json')),{sections,lessons});
+  assert.deepEqual([...output.keys()],['new.png','manual.json']);
+  steps.at(-1).media.key='../outside.png';
+  await assert.rejects(write(root,state,async()=>img),/Недопустимое имя/);
+});
+
+test('existing lessons keep their IDs and move into validated custom blocks',async()=>{
+  const env=setup();
+  const seed=await (await call(env,'/api/manual')).json();
+  await env.MEDIA.put('manual.json',JSON.stringify({revision:'legacy',lessons:seed.lessons}));
+  const legacy=await (await call(env,'/api/manual',{headers:own})).json();
+  assert.deepEqual(legacy.sections,seed.sections);
+  assert.deepEqual(legacy.lessons,seed.lessons);
+  const icon='data:image/png;base64,'+await readFile(new URL('../web/mark.png',import.meta.url),'base64');
+  const moved=structuredClone(legacy);
+  moved.sections.push({id:'new-block',title:'  Новый раздел  ',icon});
+  moved.lessons[0].section='new-block';
+  const put=(data)=>call(env,'/api/manual',{method:'PUT',headers:{...own,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  for (const corrupt of [
+    (data)=>{data.sections.at(-1).icon='data:image/svg+xml,<svg/>';},
+    (data)=>{data.sections.at(-1).id='basics';},
+    (data)=>{data.lessons[0].section='not-a-block';}
+  ]) {
+    const data=structuredClone(moved);corrupt(data);
+    assert.equal((await put(data)).status,400);
+  }
+  assert.equal((await put(moved)).status,200);
+  const saved=await (await call(env,'/api/manual')).json();
+  assert.deepEqual(saved.sections.at(-1),{id:'new-block',title:'Новый раздел',icon});
+  assert.deepEqual(saved.lessons[0],{...legacy.lessons[0],section:'new-block'});
 });
 test('only the author can edit, with same-origin checks', async()=>{
   const env=setup();
@@ -105,4 +351,53 @@ test('reject invalid files, invalid numbers and untrusted media keys',async()=>{
   input.lessons[0].steps[0].media={key:'https://elsewhere.test/thing.svg'};
   const r=await call(env,'/api/manual',{method:'PUT',headers:{...own,'Content-Type':'application/json'},body:JSON.stringify(input)});
   assert.equal(r.status,400);
+});
+
+test('author can save an empty catalog and restore its blocks and lessons',async()=>{
+  const env=setup();
+  const initial=await (await call(env,'/api/manual',{headers:own})).json();
+  const put=async (data)=>call(env,'/api/manual',{method:'PUT',headers:{...own,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  assert.equal((await put({...initial,sections:[]})).status,400);
+  const removed=await put({revision:initial.revision,sections:[],lessons:[]});
+  assert.equal(removed.status,200);
+  const empty=await (await call(env,'/api/manual',{headers:own})).json();
+  assert.deepEqual([empty.sections,empty.lessons],[[],[]]);
+  assert.equal((await put({...initial,revision:empty.revision})).status,200);
+  const restored=await (await call(env,'/api/manual',{headers:own})).json();
+  assert.deepEqual([restored.sections,restored.lessons],[initial.sections,initial.lessons]);
+});
+
+test('catalog history restores block order, lesson attachments and survives a failed write',async()=>{
+  const source=await readFile(new URL('../web/app.js',import.meta.url),'utf8');
+  const initial={revision:'original',sections:[{id:'a',title:'A'},{id:'b',title:'B'}],lessons:[
+    {id:'lesson',section:'a',steps:[{media:{key:'original.gif'}}]}
+  ]};
+  let last=initial, rejectWrite=false;
+  const editor=runInNewContext(source.replace(/\ninitialize\(\);\s*$/,'')+`
+manual=initial; canEdit=true;
+setBusy=(next)=>{busy=next;}; refreshCatalog=()=>{}; status=()=>{};
+({deleteBlock,changeHistory,saveCatalog});`,{
+    q:()=>null,window:{addEventListener(){}},confirm:()=>true,initial,
+    localSave:async (input)=>{
+      assert.equal(input.revision,last.revision);
+      if (rejectWrite) throw Error('Write failed.');
+      return last={...input,revision:last.revision+'-next'};
+    }
+  });
+  await editor.deleteBlock(initial.sections[0]);
+  assert.deepEqual(Array.from(last.sections),[initial.sections[1]]);
+  assert.equal(last.lessons.length,0);
+  const deleted=last;
+  rejectWrite=true;
+  await editor.changeHistory('undo');
+  assert.equal(last,deleted);
+  rejectWrite=false;
+  await editor.changeHistory('undo');
+  assert.deepEqual(last.sections,initial.sections);
+  assert.deepEqual(last.lessons,initial.lessons);
+  await editor.changeHistory('redo');
+  assert.equal(last.lessons.length,0);
+  await editor.changeHistory('undo');
+  await editor.saveCatalog(initial.lessons,[...initial.sections].reverse());
+  assert.equal(last.history.redo.length,0);
 });

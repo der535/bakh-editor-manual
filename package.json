@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:manual": "node scripts/export-offline.mjs",
+    "author": "node scripts/preview-manual.mjs",
+    "preview": "node scripts/preview-manual.mjs --reader",
     "test": "node --test",
     "dev": "node scripts/dev.mjs"
   }

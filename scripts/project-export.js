@@ -1,0 +1,40 @@
+async function writeProjectSnapshot(root,{sections,lessons},getBlob) {
+  const content=await root.getDirectoryHandle('content');
+  const catalog=await content.getFileHandle('manual.json');
+  const docs=await root.getDirectoryHandle('docs');
+  const assets=await docs.getDirectoryHandle('media',{create:true});
+  const refs=new Set(lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
+  const pending=[];
+  for (const key of refs) {
+    if (!/^[a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp)$/.test(key)) throw Error('Недопустимое имя вложения: '+key);
+    try {
+      const existing=await (await assets.getFileHandle(key)).getFile();
+      if (existing.size>0 && existing.size<=100*1024*1024) continue;
+    } catch (error) { if (error.name!=='NotFoundError') throw error; }
+    const blob=await getBlob(key);
+    if (!(blob instanceof Blob) || !blob.size || blob.size>100*1024*1024) throw Error('Не найдено подходящее вложение: '+key);
+    pending.push([key,blob]);
+  }
+  async function write(file,value) {
+    const output=await file.createWritable();
+    try { await output.write(value); await output.close(); }
+    catch (error) { await output.abort().catch(()=>{}); throw error; }
+  }
+  for(const [key,blob] of pending) await write(await assets.getFileHandle(key,{create:true}),blob);
+  // The saved catalog contains only current lessons, not browser revisions or Undo drafts.
+  await write(catalog,JSON.stringify({sections,lessons},null,2)+'\n');
+}
+async function exportForSite() {
+  if (busy) return;
+  if (!globalThis.showDirectoryPicker) {status('Для экспорта открой редактор в Chrome или Edge.',true);return;}
+  setBusy(true);
+  try {
+    const root=await showDirectoryPicker({mode:'readwrite',id:'bakh-manual-project'});
+    status('Экспортирую уроки и вложения…',false,true);
+    await writeProjectSnapshot(root,manual,localMediaBlob);
+    status('Готово. Выполни npm run build:manual, затем проверь изменения в Git.');
+  } catch(error) {
+    if (error.name==='NotFoundError') status('Выбери корневую папку репозитория BAKH Manual.',true,true);
+    else if (error.name!=='AbortError') status(error.message,true,true);
+  } finally {setBusy(false);}
+}

@@ -6,7 +6,7 @@
   <meta name="description" content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
   <meta name="color-scheme" content="dark">
   <title>BAKH · Мануал редактора</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; img-src 'self' file: data:; media-src 'self' file:;">
   <link rel="icon" href="data:image/png;base64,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" type="image/png">
   <style>
 /* BAKH MonoTerminal — use the editor's palette without copying its panels. */
@@ -41,9 +41,9 @@ h1 { font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.2; letter-spacing: -.
 h2 { font-size: 1.25rem; line-height: 1.35; letter-spacing: -.025em; }
 h3 { font-size: 1.0625rem; line-height: 1.4; }
 
-.skip { position: absolute; top: 8px; left: 8px; z-index: 2; transform: translateY(-150%); padding: 10px 16px; background: var(--bar); }
+.skip { position: absolute; top: 8px; left: 8px; z-index: 6; transform: translateY(-150%); padding: 10px 16px; background: var(--bar); }
 .skip:focus { transform: none; }
-.top { background: var(--bar); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 5; background: var(--bar); border-bottom: 1px solid var(--line); }
 .top-inner, main { max-width: 54rem; margin-inline: auto; padding-inline: var(--gutter); }
 .top-inner { min-height: 48px; padding-block: 2px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
@@ -51,6 +51,7 @@ h3 { font-size: 1.0625rem; line-height: 1.4; }
 .logo { font: 700 1.0625rem/1 var(--font-heading); letter-spacing: .06em; }
 .brand-label { border-inline-start: 1px solid var(--line); padding-inline-start: 8px; font: 600 .875rem/1.4 var(--font-heading); text-decoration: underline; text-decoration-color: var(--meta); }
 .brand:hover .brand-label { text-decoration-color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .actions:empty { display: none; }
 .button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; min-height: 44px; background: var(--color-surface); border: 1px solid var(--meta); border-radius: var(--radius); font: 700 .875rem/1.4 var(--font-heading); cursor: pointer; text-align: center; }
 .button.primary { background: var(--color-primary); }
@@ -65,12 +66,30 @@ main { padding-block: clamp(20px, 3vw, 32px) 48px; }
 .eyebrow { margin-bottom: 8px; color: var(--meta); font: 700 .875rem/1.4 var(--font-heading); }
 .lead { margin-top: 8px; max-width: 68ch; overflow-wrap: anywhere; }
 .lead, .muted, .hint, figcaption { color: var(--meta); }
-main nav { border: 1px solid var(--line); background: var(--color-surface); }
-.catalog-section + .catalog-section { border-top: 1px solid var(--line); }
-.catalog-section > h2 { padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--line); font-size: .9375rem; letter-spacing: 0; }
+.catalog-section { border: 1px solid var(--line); background: var(--color-surface); }
+.catalog-section + .catalog-section { margin-top: calc(6 * var(--spacing-base)); }
+.catalog-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.catalog-head h2 { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: .9375rem; letter-spacing: 0; }
+.section-icon { flex: none; object-fit: contain; }
+.catalog-head-actions { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.button.catalog-delete { flex: none; width: 44px; padding: 0; font-size: 1.125rem; }
+.catalog-empty { padding: 8px 12px; }
 .catalog { margin: 0; padding: 0; list-style: none; }
+.catalog li { display: flex; background: var(--color-surface); }
 .catalog li + li { border-top: 1px solid var(--line); }
-.catalog-row { display: block; min-height: 44px; padding: 8px 12px; text-decoration: none; }
+.catalog li .catalog-delete { border: 0; border-inline-start: 1px solid var(--line); border-radius: 0; }
+.catalog li .catalog-delete:focus-visible { outline-offset: -2px; }
+.catalog-grip { display: grid; place-items: center; flex: none; width: 44px; border-inline-end: 1px solid var(--line); color: var(--meta); cursor: grab; }
+.catalog-head .catalog-grip { min-height: 44px; }
+.catalog-grip:hover { background: var(--hover); color: var(--ink); }
+.catalog-grip:active { cursor: grabbing; }
+:is([data-drop="before"], [data-drop="after"]) { position: relative; }
+:is([data-drop="before"], [data-drop="after"])::after { content: ''; position: absolute; inset-inline: 0; z-index: 1; height: 2px; background: var(--ink); pointer-events: none; }
+[data-drop="before"]::after { top: 0; }
+[data-drop="after"]::after { bottom: 0; }
+.catalog-section[data-drop="block"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.catalog-section[data-drop="block"] > .catalog-head { background: var(--color-primary); }
+.catalog-row { display: block; flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; text-decoration: none; }
 .catalog-row h3 { text-decoration: underline; text-decoration-color: var(--meta); }
 .catalog-row p { margin-top: 4px; overflow-wrap: anywhere; }
 .catalog-row:hover { background: var(--hover); }
@@ -87,19 +106,39 @@ main nav { border: 1px solid var(--line); background: var(--color-surface); }
 .media { margin-top: 12px; }
 .media img, .media video { display: block; max-width: 100%; max-height: min(65dvh, 600px); border: 1px solid var(--line); border-radius: var(--radius); }
 .media video { width: 100%; height: auto; background: var(--color-bg); }
+.media-view { display: inline-block; max-width: 100%; padding: 0; border: 0; background: transparent; vertical-align: top; }
+.media-view:not([inert], :disabled) { cursor: zoom-in; }
+.media-view:focus-visible { outline-offset: -3px; }
+.media-spacer { display: inline-block; max-width: 100%; vertical-align: top; }
+html:has(.media-dialog) { scrollbar-gutter: stable; }
+body:has(.media-dialog[open]) { overflow: hidden; }
+.media-dialog {
+  --zoom-gutter: min(3vmin, 24px);
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: var(--zoom-gutter); border: 0; overflow: hidden; background: transparent; cursor: zoom-out;
+}
+.media-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+.media-dialog::backdrop { background: rgb(0 0 0 / .72); }
+.media-dialog > .media-view {
+  width: min(100%, calc((100dvh - 2 * var(--zoom-gutter)) * var(--media-ratio)));
+  transform-origin: top left; cursor: zoom-out;
+}
+.media-dialog > .media-view > img { width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .media-dialog::backdrop { transition: background-color 220ms ease-in-out; }
+  .media-dialog[data-closing]::backdrop { background-color: transparent; }
+  @starting-style { .media-dialog::backdrop { background-color: transparent; } }
+}
 figcaption { margin-top: 4px; overflow-wrap: anywhere; }
 .media-link { display: inline-flex; align-items: center; min-height: 44px; }
 
-.author, .editor-top, .field { display: grid; }
+.author, .field { display: grid; }
 .author { gap: 16px; justify-items: start; }
 .author > :not(.button) { width: 100%; }
-.editor-top { gap: 12px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .field { gap: 4px; min-width: 0; }
 .field-label { font-size: .9375rem; font-weight: 650; }
 .field input, .field textarea, .field select { min-height: 44px; width: 100%; min-width: 0; padding: 8px 12px; background: var(--color-surface); border: 1px solid var(--meta); border-radius: var(--radius); }
 .field textarea { resize: vertical; }
-.step-editor { display: grid; gap: 12px; min-inline-size: 0; margin: 0; padding: 12px; border: 1px solid var(--line); }
-.step-editor legend { padding-inline: 8px; font: 700 .9375rem var(--font-heading); }
 .inline-actions, .edit-footer { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--spacing-base)); }
 .edit-footer { border-top: 1px solid var(--line); padding-top: 16px; }
 .hint { font-size: .875rem; overflow-wrap: anywhere; }
@@ -110,8 +149,89 @@ figcaption { margin-top: 4px; overflow-wrap: anywhere; }
 .notice { position: fixed; bottom: 16px; right: var(--gutter); z-index: 1; max-width: min(440px, calc(100% - 2 * var(--gutter))); padding: 8px 12px; background: var(--bar); border: 1px solid var(--meta); border-radius: var(--radius); overflow-wrap: anywhere; }
 .notice.error { color: var(--danger); border-color: var(--danger); }
 .no-script { padding: 16px var(--gutter); }
-@media (max-width: 640px) {
-  .editor-top { grid-template-columns: 1fr; }
+@media (hover: none) and (pointer: coarse) {
+  .catalog-grip { display: none; }
+}
+
+.lesson-author {
+  --lesson-settings: #242329;
+  --lesson-step: #222b35;
+  --lesson-rail: #19232d;
+  --lesson-media: #1c2827;
+  --lesson-field: #171d24;
+  --lesson-stroke: #3d4651;
+  --lesson-control: #76818e;
+  --lesson-muted: #b0bac6;
+  --lesson-accent: #a7cde4;
+  --lesson-save: #f2bf74;
+  --lesson-sheen: linear-gradient(154deg, rgb(255 255 255 / .03), transparent 56%);
+  gap: 24px;
+}
+.lesson-settings, .step-editor {
+  min-width: 0;
+  border: 1px solid var(--lesson-stroke);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px rgb(255 255 255 / .05);
+}
+.lesson-settings { padding: clamp(16px, 3vw, 24px); background: var(--lesson-sheen), var(--lesson-settings); }
+.lesson-settings h2 { margin-bottom: 12px; }
+.lesson-settings-grid, .lesson-fields, .lesson-steps, .step-editor-list { display: grid; gap: 12px; min-width: 0; }
+.lesson-fields { align-content: start; }
+.lesson-author .hint { color: var(--lesson-muted); }
+.lesson-author .field :is(input, select, textarea) { background: var(--lesson-field); border-color: var(--lesson-control); line-height: 1.4; }
+.lesson-author .field :is(input, select, textarea):hover { border-color: var(--lesson-muted); }
+.lesson-author ::placeholder { color: var(--lesson-muted); }
+.lesson-author .field :user-invalid { border-color: var(--danger); }
+.lesson-author :focus-visible, .lesson-author .file-button:focus-within { outline: 2px solid var(--lesson-accent); }
+.lesson-steps > .button { justify-self: start; }
+.step-editor-list { gap: 16px; }
+.step-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'number' 'copy' 'media' 'order';
+  background: var(--lesson-sheen), var(--lesson-step);
+}
+.step-editor:focus-within { border-color: var(--lesson-control); }
+.step-heading {
+  grid-area: number;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--lesson-stroke);
+  background: var(--lesson-rail);
+  box-shadow: inset 2px 0 #57798e;
+  color: var(--lesson-accent);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.step-number { font-size: 1.5rem; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.step-copy, .step-attachment { display: grid; align-content: start; gap: 12px; min-width: 0; padding: 16px; }
+.step-copy { grid-area: copy; }
+@supports (field-sizing: content) {
+  .step-copy textarea[id^='step-title-'] { field-sizing: content; }
+}
+.step-attachment { grid-area: media; border-top: 1px solid var(--lesson-stroke); background: var(--lesson-sheen), var(--lesson-media); }
+.step-attachment h4 { margin: 0; color: #c1d4bc; font: 700 .9375rem/1.4 var(--font-heading); }
+.step-attachment .media { margin: 0; min-width: 0; }
+.step-order { grid-area: order; padding: 8px 16px; border-top: 1px solid var(--lesson-stroke); background: var(--lesson-rail); }
+.step-order .danger { margin-inline-start: auto; }
+.lesson-author .edit-footer { justify-content: flex-end; }
+.lesson-author .primary:not(:disabled) { background: var(--lesson-save); border-color: var(--lesson-save); color: #24190d; }
+.lesson-author .primary:hover:not(:disabled) { background: #ffce8a; box-shadow: 0 0 12px rgb(242 191 116 / .2); }
+.lesson-author .primary:active:not(:disabled) { background: #e5ad60; }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-author .button { transition: background-color 160ms cubic-bezier(.25, 1, .5, 1), border-color 160ms ease, box-shadow 160ms ease; }
+}
+@media (min-width: 640px) {
+  .lesson-settings-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 24px; }
+  .step-editor {
+    grid-template-columns: 64px minmax(0, 1fr) minmax(184px, .59fr);
+    grid-template-areas: 'number copy media' 'number order order';
+  }
+  .step-heading { display: grid; align-content: start; justify-items: center; gap: 4px; padding: 16px 8px; border-bottom: 0; border-inline-end: 1px solid var(--lesson-stroke); }
+  .step-attachment { border-top: 0; border-inline-start: 1px solid var(--lesson-stroke); }
 }
 
 </style>
@@ -130,6 +250,7 @@ figcaption { margin-top: 4px; overflow-wrap: anywhere; }
     <h1>Мануал BAKH</h1><p class="lead">Загружаются уроки…</p>
   </main>
   <noscript><p class="no-script">Включи JavaScript для просмотра уроков.</p></noscript>
+<script type="application/json" id="published-data">{"sections":[{"id":"basics","title":"Для малышей","icon":null},{"id":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","title":"Всякие механики","icon":null},{"id":"rhythm","title":"Наличие капельки мозга","icon":null}],"lessons":[{"id":"create-level","title":"Создай свой первый уровень","intro":"","section":"basics","steps":[{"title":"Возьми трек","body":"Подойдёт WAV, MP3 или OGG от 30 секунд. Удобнее начать с ровного трека, например с Cadillac от MORGENSHTERN и Элджея (не реклама, а может, и нет?).","media":null},{"title":"Заполняем поля","body":"1. Выбираем файл с музыкой.\n2. Пишем название песни. Остальные поля заполняем по желанию.\n3. Создаём уровень.","media":{"key":"72b19ba5-bb9f-4631-822f-8a3799db7fd8.png","type":"image/png","name":"2592 (2026.12.09) (10.26.03) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Сохрани","body":"В открывшемся редакторе нажми Ctrl+S. Позже откроешь этот уровень кнопкой Edit на карточке.","media":null}]},{"id":"navigation","title":"Освой сцену, таймлайн и инспектор","intro":"","section":"basics","steps":[{"title":"Найди три панели","body":"1. Сцена показывает кадр.\n2. Внизу находится таймлайн с клипами.\n3. Справа находится Inspector с настройками выделенного объекта.","media":{"key":"d893cce7-7511-4e4b-9d5f-9d3ce2346dde.png","type":"image/png","name":"2593 (2026.12.09) (10.34.10) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Передвинь плейхед","body":"Щёлкни по линейке над дорожками. Вертикальная линия покажет текущее время.","media":{"key":"df18d7a1-e757-4a45-bd0c-4d8914812d0f.gif","type":"image/gif","name":"2594 (2026.12.09) (10.35.30) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Послушай таймлайн","body":"Space запускает и останавливает музыку и анимацию.","media":null},{"title":"Подвинь вид","body":"Наведи курсор на сцену или таймлайн. Зажми колёсико мыши и потяни. Можно также зажать Alt и тянуть левой кнопкой мыши. (Видео пока нет.)","media":null},{"title":"Приблизь кадр","body":"На сцене крути колесо. На таймлайне меняй масштаб времени через Alt+колесо.","media":{"key":"bfb22db9-3925-4103-832f-28ce1bf272f7.gif","type":"image/gif","name":"2599 (2026.12.09) (10.50.44) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Перейди на точный тик","body":"В поле времени рядом с Play введи 96 и нажми Enter.","media":{"key":"0338bfb9-bcc0-4c50-91b4-3ef1d859611f.gif","type":"image/gif","name":"2600 (2026.12.09) (10.52.11) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}}]},{"id":"first-run","title":"Первый объект и сохранения","intro":"","section":"basics","steps":[{"title":"Установка финиша","body":"1. Щёлкаем правой кнопкой мыши по полю текущего времени → Level timing → Set finish here.\n2. Маркер финиша появится на текущем тике. Его также можно передвинуть мышью.","media":{"key":"7a6c3162-45e2-46c1-bdf1-414ef03cc81d.mp4","type":"video/mp4","name":"2666 (2026.12.10) (06.26.17) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Установим оффсет","body":"У MP3 в начале иногда бывает короткая пауза. Чтобы пропустить её, зададим оффсет музыки.\n\n1. Ставим плейхед туда, где начинается музыка.\n2. Щёлкаем правой кнопкой мыши по полю текущего времени → Level timing → Set music offset.","media":{"key":"41f7f352-7a3a-4563-bb46-fab1f4c0aeaf.mp4","type":"video/mp4","name":"2669 (2026.12.10) (06.31.25) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Установка BPM","body":"BPM (количество ударов в минуту) определяется автоматически при создании уровня. Если темп определился неверно, его можно указать вручную.\n\n1. Открываем Edit → Level settings.\n2. Вводим нужное значение в поле BPM.","media":{"key":"a231deda-fb7c-4e6f-b072-f17a0835119c.mp4","type":"video/mp4","name":"2670 (2026.12.10) (06.38.20) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Создаём объект","body":"Щёлкаем правой кнопкой мыши в области таймлайна → Create object → Square.","media":{"key":"442778d8-2a2c-4ec2-9dc8-1054dbfb3cdc.mp4","type":"video/mp4","name":"2678 (2026.12.10) (07.13.47) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Анимация объекта","body":"Сделаем так, чтобы куб двигался вверх. Повтори действия из видео.","media":{"key":"fbfb2f72-b763-43f1-b767-a5f7801213bc.mp4","type":"video/mp4","name":"2679 (2026.12.10) (07.15.35) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Создаём взрыв из кубов","body":"Что сделали:\n1. Настроили движение куба вверх от центра.\n2. Создали композицию и разместили её центр в центре камеры, чтобы при вращении кубы вылетали из одной точки.\n3. Продублировали композицию и повернули каждую копию.","media":{"key":"b8619989-a863-4704-8bf8-df8f9dabf756.mp4","type":"video/mp4","name":"2677 (2026.12.10) (07.09.45) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Сохраняем уровень","body":"Нажимаем Esc → Save and leave.","media":null}]},{"id":"lesson-e135d3aa-75ff-4907-b6b4-73aafd294f17","title":"Создание лазера","intro":"","section":"rhythm","steps":[{"title":"Создаём квадрат","body":"ПКМ → Create object → Square.","media":{"key":"07db8cd9-47ca-4b97-a5c9-5fcb516befdb.jpg","type":"image/jpeg","name":"mpv-shot0001.jpg","caption":""}},{"title":"Выставляем настройки","body":"1. Продолжительность клипа: 384 тика.\n2. Позиция: X = 0, Y = 0.\n3. Scale: X = 1, Y = 9.\n4. Pivot: X = 0, Y = -0.5.\n\nМеняем Pivot, чтобы лазер масштабировался от нижнего края.","media":{"key":"53bbe739-664e-48c8-8833-1cfaecb9f2e9.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip.mp4","caption":""}},{"title":"Выставляем анимацию","body":"1. Создаём ключевые кадры на тике 288.\n2. На нулевом тике выставляем значения в ноль.\n3. На последнем активном тике ставим X = 0.\n\nПока лазер раскрывается медленно.","media":{"key":"7f5488cf-6be8-4656-9af2-e6387903917c.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (2).mp4","caption":""}},{"title":"Ускоряем анимацию","body":"Передвигаем ключевые кадры, чтобы лазер раскрывался быстрее. Скорость подбираем на свой вкус.","media":{"key":"de6803b8-ccfc-4ffe-9c5a-956140fa4fab.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (3).mp4","caption":""}},{"title":"Создаём предупреждение","body":"1. Копируем лазер.\n2. Удаляем ключевые кадры.\n3. Устанавливаем позицию.\n4. Выбираем полупрозрачный красный цвет.","media":{"key":"f7e88fd9-42c8-494b-9533-4546225c1a7f.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (4).mp4","caption":""}},{"title":"Анимируем цвет предупреждения","body":"Подбираем анимацию на свой вкус.","media":{"key":"a999e5fc-6699-45f5-872a-c83e6a2f93d2.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (5).mp4","caption":""}},{"title":"Создаём композицию","body":"Сначала добавим маркер вставки, чтобы при размещении композиции на выбранный тик приходился удар лазера, а не начало предупреждения.\n\n1. Щёлкаем правой кнопкой мыши по линейке таймлайна → Markers → Add insertion marker.\n2. Передвигаем маркер на тик удара лазера.\n3. Выделяем все объекты, которые войдут в композицию.\n4. Щёлкаем правой кнопкой мыши по выделенным клипам → Create composition.\n5. В качестве названия вводим LAZER.\n\nВ поле Center position задаём центр композиции. Чтобы он совпал с точкой, из которой появляется лазер, ставим X = 0, Y = -4.5. Белый плюс показывает положение центра.\n\nСтавим галочку Move markers from selected range, чтобы перенести маркер вставки с таймлайна внутрь композиции.\n\nВ конце нажимаем Create.","media":{"key":"b5769b90-058f-43a8-a56a-beaac01d185b.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (6).mp4","caption":""}},{"title":"Расставляем лазеры под бит","body":"Теперь по маркеру вставки легко расставить композиции в нужные моменты.","media":{"key":"2545003e-76f6-4243-9f26-8254279fd4ac.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (7).mp4","caption":""}},{"title":"Дополнительно","body":"Редактируем готовую композицию: анимируем цвет лазера и добавляем коллайдер, чтобы игрок мог столкнуться с лучом.","media":{"key":"79e3ef3a-d951-4d94-a4b7-5337b3c533e5.mp4","type":"video/mp4","name":"2686 (2026.12.10) (09.19.27) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)_clip_clip (8).mp4","caption":""}}]},{"id":"lesson-22af160b-f9dc-42aa-a5b3-7c831735c561","title":"Работа с ключевыми кадрами","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Ставим первый ключ","body":"1. Выдели квадрат на таймлайне.\n2. Поставь плейхед в начало клипа.\n3. В Inspector открой Transform → Position и нажми кнопку справа от X. На этой строке появится ромб: он сохраняет текущее положение квадрата по X.","media":{"name":"01-first-key.jpg","key":"lesson-keyframes-2687-01-first-key.jpg","type":"image/jpeg","caption":""}},{"title":"Двигаем квадрат","body":"Поставь плейхед чуть дальше и потяни квадрат за красную стрелку. Можно просто ввести другое число в поле X.","media":{"name":"02-second-key.gif","key":"lesson-keyframes-2687-02-second-key.gif","type":"image/gif","caption":""}},{"title":"Смотрим, что получилось","body":"Верни плейхед к первому ключу и нажми Space. Квадрат поедет из одной точки в другую.\n\nПоставь третий ключ с другим X, если хочешь развернуть квадрат по дороге.","media":{"name":"03-playback.gif","key":"lesson-keyframes-2687-03-playback.gif","type":"image/gif","caption":""}},{"title":"Передвигаем ключи","body":"Потяни ромб влево или вправо. Значение ключа не изменится, а квадрат доберётся до этой позиции раньше или позже.\n\nЕсли ключи ушли за пределы экрана, нажми F.","media":{"name":"04-select-and-fit.jpg","key":"lesson-keyframes-2687-04-select-and-fit.jpg","type":"image/jpeg","caption":""}},{"title":"Открываем кривые","body":"Нажми значок кривой слева от Duration. В обычном режиме ключевые кадры стояли на одной высоте. На графике видно значение каждого ключа: слева направо идёт время, снизу вверх растёт значение.","media":{"name":"05-open-curves.gif","key":"lesson-keyframes-2687-05-open-curves.gif","type":"image/gif","caption":""}},{"title":"Выбираем, как двигаться между ключами","body":"Выдели среднюю точку на графике и нажми F7. Появится ручка Безье.\n\nРежимы интерполяции:\nF6 — линейная: между ключами идёт прямая.\nF7 — кривая Безье: значение меняется по плавной кривой.\nF8 — удержание: значение сохраняется до следующего ключевого кадра, а затем меняется сразу.","media":{"name":"06-bezier.jpg","key":"lesson-keyframes-2687-06-bezier.jpg","type":"image/jpeg","caption":""}},{"title":"Крутим ручку","body":"Потяни голубой кончик ручки (ус). Сам ключ останется на месте, а линия между ключами изменится. Чем круче линия, тем быстрее меняется X.","media":{"name":"07-tangent-handles.gif","key":"lesson-keyframes-2687-07-tangent-handles.gif","type":"image/gif","caption":""}},{"title":"Добавляем движение вверх или вниз","body":"Поставь ключи рядом с Y так же, как ставил их рядом с X.","media":{"name":"08-two-axes.jpg","key":"lesson-keyframes-2687-08-two-axes.jpg","type":"image/jpeg","caption":""}},{"title":"Выделение полей","body":"Выдели нужные поля, чтобы видеть только их кривые. Щелчок с зажатым Shift добавляет поле к выделению. Чтобы снять выделение, щёлкни по пустому месту в Inspector.","media":{"key":"4a6c32ce-5109-4298-b267-1993dd8da675.gif","type":"image/gif","name":"2689 (2026.12.10) (11.15.23) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Редактируем несколько ручек Безье","body":"Выдели несколько ключевых кадров и зажми Shift, чтобы двигать сразу несколько ручек.","media":{"key":"4fcb6dba-f6ee-4fe7-8921-b550f97d90b3.gif","type":"image/gif","name":"2693 (2026.12.10) (11.37.04) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}}]},{"id":"lesson-b7a0c056-7c68-4b8e-a11a-0c22edffac9f","title":"Работа с композициями","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Что такое композиции?","body":"Композиция — это заготовка с объектами. Если изменить заготовку, обновятся и все её экземпляры.","media":null},{"title":"Пример создания","body":"Вот куб, который движется из центра влево.\n\n1. Щёлкаем правой кнопкой мыши по клипу.\n2. Выбираем Composition → Create composition.\n3. В первом поле вводим имя композиции.\n4. В поле Center position задаём её центр. Я делаю пулю, поэтому ставлю нули по обеим осям: квадрат будет вылетать ровно из центра.\n5. Move markers from selected range переносит маркеры из выбранного диапазона таймлайна внутрь композиции. Сейчас маркеров нет, поэтому галочка ничего не меняет. К этому ещё вернёмся.","media":{"key":"211111fc-3f04-4dc2-bbd7-77e9fc63cdcd.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Манипуляции с композицией","body":"Теперь композицию можно дублировать и расставлять по сцене. Её можно поворачивать, масштабировать и анимировать как обычный объект.","media":{"key":"ffb0d459-b8e0-4226-8a70-78cfb585af48.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Редактирование композиции","body":"Второй куб, который я скопировал, исчезает, не успев вылететь за границы камеры. Увеличим длительность его клипа на таймлайне.\n\nДважды щёлкни по композиции, чтобы открыть её на редактирование.","media":{"key":"86630325-3a62-4b94-8b6b-f613c0691d23.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Редактирование в контексте и без него","body":"По двойному клику композиция открывается в режиме редактирования в контексте. Кроме объектов этой композиции, на фоне будут видны остальные объекты уровня.\n\nЩёлкни правой кнопкой мыши по композиции, чтобы выбрать редактирование в контексте или без него.","media":{"key":"39a4c763-afcc-49d1-872f-dad3d798f514.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Список всех композиций","body":"Открой вкладку Composition в правой панели рядом с Inspector. Там находятся все созданные композиции.\n\nЩёлкни правой кнопкой мыши по композиции в списке, чтобы редактировать, переименовать или удалить её.","media":{"key":"6ef85ad9-b8c8-4c8b-89c7-de715af688d9.png","type":"image/png","name":"2740 (2026.12.11) (10.57.02) (BAKH_·_Мануал_редактора_(офлайн)_-_Google_Chrome).png","caption":""}},{"title":"Работа с маркером вставки","body":"Вернёмся к маркерам. Маркер вставки позволяет привязать композицию к нужному моменту внутри неё, а не к началу клипа.\n\nВ примере с лазером нужно, чтобы при вставке выбранный тик совпадал с ударом о стенку.\n\nПовтори действия из видео. В окне создания композиции поставь её центр у нижнего края лазера: Y = -4.5. Так будет удобнее расставлять копии на сцене: центр совпадёт с точкой появления луча. Высота камеры — 9 единиц, половина — 4,5. Знак минус означает, что точка находится ниже центра камеры, где Y = 0.\n\nНе забудь поставить галочку Move markers from selected range, чтобы маркер вставки перенёсся внутрь композиции.","media":{"key":"676f83dc-e394-4f6f-9c0b-bfd19e8a5282.mp4","type":"video/mp4","name":"2738 (2026.12.11) (10.26.21) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}}]},{"id":"lesson-dad8e6a8-3c2f-4e13-afa9-5822c3e1f2f6","title":"Работа с коллайдерами","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Добавляем прямоугольный коллайдер","body":"1. Выбираем нужный объект.\n2. Прокручиваем Inspector до конца.\n3. Нажимаем Add component.\n4. Выбираем Physics.\n5. Выбираем Box collider.","media":{"key":"dd52f1f8-540f-447c-9efa-577bc5e84027.mp4","type":"video/mp4","name":"2699 (2026.12.10) (14.29.57) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}},{"title":"Что значат поля","body":"1. Size X и Y — размер коллайдера.\n2. Offset X и Y — смещение коллайдера относительно центра.\n3. Trigger — в режиме триггера объект не сталкивается с игроком физически.\n4. Dangerous — включает урон при контакте.\n5. One Way Platform — платформа удерживает игрока, когда он падает сверху, и пропускает его, когда он прыгает снизу.\n6. Carry Player — движущийся коллайдер перемещает стоящего на нём игрока.\n7. Transfer Boost — передаёт импульс игроку, когда тот перестаёт соприкасаться с коллайдером.","media":{"key":"c41047e9-20b1-48c1-8918-685364efa8a3.png","type":"image/png","name":"2700 (2026.12.10) (14.30.35) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Круглый коллайдер","body":"Настройки почти такие же, как у прямоугольного коллайдера. Поле Radius задаёт радиус.","media":{"key":"144c1541-b487-4f93-b373-58dd11a0200e.png","type":"image/png","name":"2701 (2026.12.10) (14.36.57) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Полигональный коллайдер","body":"Кнопка Edit collider позволяет менять форму коллайдера. Левой кнопкой мыши перетаскиваем точки или добавляем новую точку щелчком по линии. Правой кнопкой удаляем точку. У полигона должно остаться не меньше трёх точек.\n\nEdge Collider оставляет столкновения только по контуру. Внутри него игрока не выталкивает.","media":{"key":"c19a551f-206e-4642-a9b3-624666832766.mp4","type":"video/mp4","name":"2702 (2026.12.10) (14.38.18) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).mp4","caption":""}}]},{"id":"lesson-4b1da44c-a51f-452f-9412-9cb24ab8570c","title":"Работа с картинками","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Создаём объект со спрайтом","body":"1. Создаём пустой объект.\n2. Добавляем компонент Sprite renderer.\n3. Нажимаем Set native size.\n\nТеперь квадрат отображается спрайтом, а не процедурной фигурой. У процедурной фигуры контур остаётся чётким при масштабировании, а у спрайта при увеличении могут стать заметны пиксели.","media":{"key":"9ebfe81f-e110-4c2f-bdfc-c746507a754c.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Добавляем своё изображение","body":"Нажимаем на поле спрайта, чтобы открыть галерею. В ней можно выбрать готовый спрайт или добавить своё изображение кнопкой Add sprite.","media":{"key":"bf6135a8-b28b-4bf9-a8c6-9441508b9812.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Переименовываем спрайт","body":"Выделяем нужный спрайт и нажимаем F2.","media":{"key":"88b944fa-7a20-4afd-a7af-1a7d128c8ca6.gif","type":"image/gif","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Устанавливаем настройки картинки","body":"Pixels per unit — количество пикселей на одну единицу сцены. По превью слева видно, сколько места займёт спрайт после нажатия Set native size.\n\nFilter mode — режим фильтрации. Point оставляет пиксели чёткими, а Bilinear сглаживает переходы между ними. Trilinear здесь выглядит так же, как Bilinear.","media":{"key":"1924b544-fd00-49f8-9ccc-fceb6d935dd9.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Установка цвета","body":"Нажимаем на поле цвета и выбираем оттенок.\n\nBlend mode задаёт способ наложения. Попробуй несколько режимов и сравни результат.","media":{"key":"69c254b9-1cec-4879-99d0-b2a3daaaa1f0.mp4","type":"video/mp4","name":"2710 (2026.12.10) (15.56.06) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}}]},{"id":"lesson-77a6fe80-5e68-49a6-aac0-de29c3921ce7","title":"Экспрешены","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Что такое экспрешен?","body":"Это математическое выражение, которое помогает автоматизировать действия с помощью формулы.","media":null},{"title":"Открываем поле экспрешена","body":"Нажимаем Alt + ЛКМ по кнопке ключевого кадра.","media":{"key":"5832f0a7-0962-49b8-ad7c-a18a5ffbec2d.gif","type":"image/gif","name":"2703 (2026.12.10) (14.49.14) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Записываем первый экспрешен","body":"В появившемся поле пишем localTime.\n\nТеперь значение поля берётся из локального времени, которое отсчитывается с начала клипа.","media":{"key":"26037c27-0f9a-42be-80f0-79039e4a662a.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Ускоряем движение","body":"Если панель закрылась после снятия выделения с объекта, снова нажмите fx.\n\nЧтобы объект двигался быстрее, умножим локальное время на 10: localTime*10.","media":{"key":"d8338812-4e96-41dd-ba71-362973f925e3.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Делаем анимацию покачивания","body":"Заменяем формулу на sin(localTime).\n\nТеперь объект будет качаться из стороны в сторону. Чтобы качание стало быстрее, умножь аргумент синуса на 10: sin(localTime*10). Чтобы увеличить амплитуду, умножь результат на 10: sin(localTime)*10.","media":{"key":"9e79d503-8265-4926-a074-c562ffa23f8e.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Добавляем в формулу значение поля","body":"Изначально объект качался вокруг нуля. Чтобы он качался вокруг исходной позиции, прибавим value: value + sin(localTime).","media":{"key":"011f3109-3dfd-404b-bae7-e92622f42249.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}},{"title":"Подсказка","body":"Чтобы посмотреть доступные функции, нажми на знак вопроса в левом верхнем углу. Откроется подсказка с краткими описаниями.","media":{"key":"b3558cf2-f52b-4345-901d-459fd8c5e14f.png","type":"image/png","name":"2705 (2026.12.10) (14.52.26) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).png","caption":""}},{"title":"Экспрешены в ключевых кадрах","body":"Экспрешены можно использовать и в ключевых кадрах. Щёлкни правой кнопкой мыши по выбранному ключу и нажми Edit Value. В этом окне можно изменить значение ключа, а на второй вкладке — вписать экспрешен.","media":{"key":"857ae367-b6b2-4014-a908-582f045b7e09.gif","type":"image/gif","name":"2704 (2026.12.10) (14.49.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6).gif","caption":""}}]},{"id":"lesson-d87089e8-174c-4071-b5aa-07dc8652f3fd","title":"Переменные","intro":"","section":"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8","steps":[{"title":"Зачем мне это?","body":"Вкладка Variables позволяет задать общие настройки уровня. Например, можно настроить один цвет для нескольких объектов, а потом менять его в одном месте, не перекрашивая каждый объект отдельно.","media":null},{"title":"Начнём со встроенных переменных","body":"1. Переходим во вкладку Variables.\n2. Нажимаем Add → Preset fields → Player Type.\n\nМы добавили поле, с помощью которого можно менять тип управления игроком по ходу уровня.","media":{"key":"ac6e5221-0b65-46aa-91b2-af8cad93e309.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Анимация поля","body":"Переменные можно анимировать так же, как обычные поля в Inspector.","media":{"key":"b3c8064b-ddc6-4445-a2cf-470c1305dab6.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Смотрим результат","body":"Запусти Preview Play, чтобы посмотреть результат.","media":{"key":"3aeb67b7-d61c-4af7-ba95-d263b8861407.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Создаём поле виньетки","body":"Среди заготовок есть не только настройки игрока, но и эффекты уровня. Их тоже можно анимировать.","media":{"key":"beb21700-20f5-48e2-a320-fd87cea20210.gif","type":"image/gif","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.gif","caption":""}},{"title":"Экспрешен для эффекта","body":"Как и в Inspector, в поле можно добавить экспрешен. Пример из видео: sin(localTime*10).","media":{"key":"6827b332-3f17-4b8b-a6e4-12885d90605f.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Экспрешены в ключевых кадрах","body":"Экспрешен можно вписать и в ключевой кадр, как в Inspector.","media":{"key":"8f79fb7d-b917-47c2-847e-46578e3b9624.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Теперь самое главное","body":"Создаём своё поле, чтобы потом использовать его значение в других полях.","media":{"key":"553f977a-0c2b-446f-919d-78e115f87f82.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Подключаем глобальную переменную к позиции","body":"В примере я создал куб и вписал в экспрешен global.Variable3.\n\nПрефикс global даёт доступ к глобальным переменным.\n\nVariable3 — имя переменной. Его можно поменять во вкладке Variables.","media":{"key":"505eaa1d-da5e-4ad1-8ca5-d689294773bd.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}},{"title":"Закрепляем поле на таймлайне","body":"Для удобства отдельное поле можно закрепить прямо на таймлайне.","media":{"key":"6253f46f-ac5d-4b06-a257-91119c58d80b.mp4","type":"video/mp4","name":"2722 (2026.12.11) (04.13.39) (BAKH_-_Editor_-_Windows,_Mac,_Linux_-_Unity_6.6_(6)-фрагмент.mp4","caption":""}}]}],"media":{"72b19ba5-bb9f-4631-822f-8a3799db7fd8.png":"media/72b19ba5-bb9f-4631-822f-8a3799db7fd8.png","d893cce7-7511-4e4b-9d5f-9d3ce2346dde.png":"media/d893cce7-7511-4e4b-9d5f-9d3ce2346dde.png","df18d7a1-e757-4a45-bd0c-4d8914812d0f.gif":"media/df18d7a1-e757-4a45-bd0c-4d8914812d0f.gif","bfb22db9-3925-4103-832f-28ce1bf272f7.gif":"media/bfb22db9-3925-4103-832f-28ce1bf272f7.gif","0338bfb9-bcc0-4c50-91b4-3ef1d859611f.gif":"media/0338bfb9-bcc0-4c50-91b4-3ef1d859611f.gif","7a6c3162-45e2-46c1-bdf1-414ef03cc81d.mp4":"media/7a6c3162-45e2-46c1-bdf1-414ef03cc81d.mp4","41f7f352-7a3a-4563-bb46-fab1f4c0aeaf.mp4":"media/41f7f352-7a3a-4563-bb46-fab1f4c0aeaf.mp4","a231deda-fb7c-4e6f-b072-f17a0835119c.mp4":"media/a231deda-fb7c-4e6f-b072-f17a0835119c.mp4","442778d8-2a2c-4ec2-9dc8-1054dbfb3cdc.mp4":"media/442778d8-2a2c-4ec2-9dc8-1054dbfb3cdc.mp4","fbfb2f72-b763-43f1-b767-a5f7801213bc.mp4":"media/fbfb2f72-b763-43f1-b767-a5f7801213bc.mp4","b8619989-a863-4704-8bf8-df8f9dabf756.mp4":"media/b8619989-a863-4704-8bf8-df8f9dabf756.mp4","07db8cd9-47ca-4b97-a5c9-5fcb516befdb.jpg":"media/07db8cd9-47ca-4b97-a5c9-5fcb516befdb.jpg","53bbe739-664e-48c8-8833-1cfaecb9f2e9.mp4":"media/53bbe739-664e-48c8-8833-1cfaecb9f2e9.mp4","7f5488cf-6be8-4656-9af2-e6387903917c.mp4":"media/7f5488cf-6be8-4656-9af2-e6387903917c.mp4","de6803b8-ccfc-4ffe-9c5a-956140fa4fab.mp4":"media/de6803b8-ccfc-4ffe-9c5a-956140fa4fab.mp4","f7e88fd9-42c8-494b-9533-4546225c1a7f.mp4":"media/f7e88fd9-42c8-494b-9533-4546225c1a7f.mp4","a999e5fc-6699-45f5-872a-c83e6a2f93d2.mp4":"media/a999e5fc-6699-45f5-872a-c83e6a2f93d2.mp4","b5769b90-058f-43a8-a56a-beaac01d185b.mp4":"media/b5769b90-058f-43a8-a56a-beaac01d185b.mp4","2545003e-76f6-4243-9f26-8254279fd4ac.mp4":"media/2545003e-76f6-4243-9f26-8254279fd4ac.mp4","79e3ef3a-d951-4d94-a4b7-5337b3c533e5.mp4":"media/79e3ef3a-d951-4d94-a4b7-5337b3c533e5.mp4","lesson-keyframes-2687-01-first-key.jpg":"media/lesson-keyframes-2687-01-first-key.jpg","lesson-keyframes-2687-02-second-key.gif":"media/lesson-keyframes-2687-02-second-key.gif","lesson-keyframes-2687-03-playback.gif":"media/lesson-keyframes-2687-03-playback.gif","lesson-keyframes-2687-04-select-and-fit.jpg":"media/lesson-keyframes-2687-04-select-and-fit.jpg","lesson-keyframes-2687-05-open-curves.gif":"media/lesson-keyframes-2687-05-open-curves.gif","lesson-keyframes-2687-06-bezier.jpg":"media/lesson-keyframes-2687-06-bezier.jpg","lesson-keyframes-2687-07-tangent-handles.gif":"media/lesson-keyframes-2687-07-tangent-handles.gif","lesson-keyframes-2687-08-two-axes.jpg":"media/lesson-keyframes-2687-08-two-axes.jpg","4a6c32ce-5109-4298-b267-1993dd8da675.gif":"media/4a6c32ce-5109-4298-b267-1993dd8da675.gif","4fcb6dba-f6ee-4fe7-8921-b550f97d90b3.gif":"media/4fcb6dba-f6ee-4fe7-8921-b550f97d90b3.gif","211111fc-3f04-4dc2-bbd7-77e9fc63cdcd.mp4":"media/211111fc-3f04-4dc2-bbd7-77e9fc63cdcd.mp4","ffb0d459-b8e0-4226-8a70-78cfb585af48.mp4":"media/ffb0d459-b8e0-4226-8a70-78cfb585af48.mp4","86630325-3a62-4b94-8b6b-f613c0691d23.mp4":"media/86630325-3a62-4b94-8b6b-f613c0691d23.mp4","39a4c763-afcc-49d1-872f-dad3d798f514.mp4":"media/39a4c763-afcc-49d1-872f-dad3d798f514.mp4","6ef85ad9-b8c8-4c8b-89c7-de715af688d9.png":"media/6ef85ad9-b8c8-4c8b-89c7-de715af688d9.png","676f83dc-e394-4f6f-9c0b-bfd19e8a5282.mp4":"media/676f83dc-e394-4f6f-9c0b-bfd19e8a5282.mp4","dd52f1f8-540f-447c-9efa-577bc5e84027.mp4":"media/dd52f1f8-540f-447c-9efa-577bc5e84027.mp4","c41047e9-20b1-48c1-8918-685364efa8a3.png":"media/c41047e9-20b1-48c1-8918-685364efa8a3.png","144c1541-b487-4f93-b373-58dd11a0200e.png":"media/144c1541-b487-4f93-b373-58dd11a0200e.png","c19a551f-206e-4642-a9b3-624666832766.mp4":"media/c19a551f-206e-4642-a9b3-624666832766.mp4","9ebfe81f-e110-4c2f-bdfc-c746507a754c.mp4":"media/9ebfe81f-e110-4c2f-bdfc-c746507a754c.mp4","bf6135a8-b28b-4bf9-a8c6-9441508b9812.mp4":"media/bf6135a8-b28b-4bf9-a8c6-9441508b9812.mp4","88b944fa-7a20-4afd-a7af-1a7d128c8ca6.gif":"media/88b944fa-7a20-4afd-a7af-1a7d128c8ca6.gif","1924b544-fd00-49f8-9ccc-fceb6d935dd9.mp4":"media/1924b544-fd00-49f8-9ccc-fceb6d935dd9.mp4","69c254b9-1cec-4879-99d0-b2a3daaaa1f0.mp4":"media/69c254b9-1cec-4879-99d0-b2a3daaaa1f0.mp4","5832f0a7-0962-49b8-ad7c-a18a5ffbec2d.gif":"media/5832f0a7-0962-49b8-ad7c-a18a5ffbec2d.gif","26037c27-0f9a-42be-80f0-79039e4a662a.gif":"media/26037c27-0f9a-42be-80f0-79039e4a662a.gif","d8338812-4e96-41dd-ba71-362973f925e3.gif":"media/d8338812-4e96-41dd-ba71-362973f925e3.gif","9e79d503-8265-4926-a074-c562ffa23f8e.gif":"media/9e79d503-8265-4926-a074-c562ffa23f8e.gif","011f3109-3dfd-404b-bae7-e92622f42249.gif":"media/011f3109-3dfd-404b-bae7-e92622f42249.gif","b3558cf2-f52b-4345-901d-459fd8c5e14f.png":"media/b3558cf2-f52b-4345-901d-459fd8c5e14f.png","857ae367-b6b2-4014-a908-582f045b7e09.gif":"media/857ae367-b6b2-4014-a908-582f045b7e09.gif","ac6e5221-0b65-46aa-91b2-af8cad93e309.gif":"media/ac6e5221-0b65-46aa-91b2-af8cad93e309.gif","b3c8064b-ddc6-4445-a2cf-470c1305dab6.gif":"media/b3c8064b-ddc6-4445-a2cf-470c1305dab6.gif","3aeb67b7-d61c-4af7-ba95-d263b8861407.gif":"media/3aeb67b7-d61c-4af7-ba95-d263b8861407.gif","beb21700-20f5-48e2-a320-fd87cea20210.gif":"media/beb21700-20f5-48e2-a320-fd87cea20210.gif","6827b332-3f17-4b8b-a6e4-12885d90605f.mp4":"media/6827b332-3f17-4b8b-a6e4-12885d90605f.mp4","8f79fb7d-b917-47c2-847e-46578e3b9624.mp4":"media/8f79fb7d-b917-47c2-847e-46578e3b9624.mp4","553f977a-0c2b-446f-919d-78e115f87f82.mp4":"media/553f977a-0c2b-446f-919d-78e115f87f82.mp4","505eaa1d-da5e-4ad1-8ca5-d689294773bd.mp4":"media/505eaa1d-da5e-4ad1-8ca5-d689294773bd.mp4","6253f46f-ac5d-4b06-a257-91119c58d80b.mp4":"media/6253f46f-ac5d-4b06-a257-91119c58d80b.mp4"}}</script>
 <script>
 'use strict';
 const q = (s) => document.querySelector(s);
@@ -141,7 +262,6 @@ const create = (tag, cls, txt) => {
 };
 function link(text, href, cls) { const a = create('a', cls, text); a.href = href; return a; }
 const main = q('#main');
-const sections = {basics:'Первые шаги', advanced:'Продвинутая работа'};
 const home = () => '#/';
 const lessonUrl = (id) => '#/lesson/' + id;
 const findLesson = (lessons) => lessons.find((item) => location.hash.split('/')[2] === item.id);
@@ -152,27 +272,39 @@ function heading(title, lead, label) {
   if (lead) head.append(create('p','lead',lead));
   return head;
 }
-function showHome(lessons) {
-  main.append(heading('Мануал BAKH', 'Уроки по редактору уровней: от первого объекта до композиций и выражений.'));
-  if (!lessons.length) {
-    main.append(create('p','muted','Уроков пока нет.'));
-    return;
-  }
+function sectionIcon(src) {
+  const img = create('img','section-icon');
+  img.alt = '';
+  img.width = img.height = 18;
+  img.src = src;
+  img.draggable = false;
+  return img;
+}
+function showHome({sections,lessons}) {
+  main.append(heading('Мануал BAKH', 'Начни с первого уровня. Дальше можно добавить препятствия, композиции и скрипты.'));
   const catalog = create('nav');
   catalog.setAttribute('aria-label','Уроки');
-  for (const [id,label] of Object.entries(sections)) {
+  if (!sections.length) catalog.append(create('p','catalog-empty muted','Пока нет блоков.'));
+  for (const {id,title,icon} of sections) {
     const entries = lessons.filter((x)=>x.section===id);
-    if (!entries.length) continue;
     const group = create('section','catalog-section');
+    group.dataset.section = id;
+    const head = create('div','catalog-head');
+    const titleEl = create('h2');
+    if (icon) titleEl.append(sectionIcon(icon));
+    titleEl.append(create('span',null,title));
+    head.append(titleEl);
     const list = create('ul','catalog');
     for (const lesson of entries) {
       const li = create('li');
+      li.dataset.lesson = lesson.id;
       const a = link('',lessonUrl(lesson.id),'catalog-row');
       a.append(create('h3',null,lesson.title));
       if (lesson.intro) a.append(create('p','muted',lesson.intro));
       li.append(a); list.append(li);
     }
-    group.append(create('h2',null,label),list);
+    group.append(head,list);
+    if (!entries.length) group.append(create('p','catalog-empty muted','Пока нет уроков.'));
     catalog.append(group);
   }
   main.append(catalog);
@@ -188,14 +320,71 @@ function mediaBlock(m, title, src) {
   } else {
     media.loading = 'lazy'; media.decoding = 'async'; media.alt = m.caption || title;
   }
+  const caption = m.caption ? create('figcaption',null,m.caption) : null;
+  if (isVideo) figure.append(media);
+  else imageZoom(figure,media,m.caption || title);
+  if (caption) figure.append(caption);
+  media.addEventListener('error',()=>figure.insertBefore(link('Открыть файл отдельно',src,'media-link'),caption), { once:true });
   media.src = src;
-  figure.append(media);
-  if (m.caption) figure.append(create('figcaption',null,m.caption));
-  media.addEventListener('error',()=>figure.append(link('Открыть файл отдельно',src,'media-link')), { once:true });
   return figure;
 }
-function showLesson(lesson, lessons, mediaUrl) {
-  main.append(heading(lesson.title,lesson.intro,sections[lesson.section]));
+function imageZoom(figure, image, label) {
+  const view = create('button','media-view');
+  view.type = 'button';
+  image.draggable = false;
+  const dialog = create('dialog','media-dialog');
+  dialog.setAttribute('aria-label',label);
+  const spacer = create('span','media-spacer');
+  let animation;
+  const sync = () => {
+    view.setAttribute('aria-label',(dialog.open ? 'Уменьшить' : 'Увеличить') + ': ' + label);
+    // The authoring UI manages disabled separately while saving or uploading.
+    view.inert = !dialog.open && !image.naturalWidth;
+  };
+  const animate = (from, to, base) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !base.width || !base.height) return;
+    // Keep the loaded image (and GIF playback) while animating between its two layouts.
+    const frame = (rect) => ({transform:`translate(${rect.left-base.left}px, ${rect.top-base.top}px) scale(${rect.width/base.width}, ${rect.height/base.height})`});
+    return view.animate([frame(from),frame(to)],{duration:220,easing:'ease-in-out',fill:'both'});
+  };
+  const shrink = async () => {
+    if (!dialog.open || dialog.dataset.closing) return;
+    dialog.dataset.closing = 'true';
+    const from = view.getBoundingClientRect();
+    animation?.cancel();
+    animation = animate(from,spacer.getBoundingClientRect(),view.getBoundingClientRect());
+    if (animation) await animation.finished.catch(()=>{});
+    dialog.close();
+    animation?.cancel();
+    spacer.replaceWith(view);
+    delete dialog.dataset.closing;
+    sync();
+    view.focus({preventScroll:true});
+  };
+  view.addEventListener('click',()=>{
+    if (dialog.open) return shrink();
+    if (!image.naturalWidth) return;
+    const from = view.getBoundingClientRect();
+    spacer.style.width = from.width + 'px';
+    spacer.style.aspectRatio = `${from.width} / ${from.height}`;
+    view.replaceWith(spacer);
+    dialog.append(view);
+    view.style.setProperty('--media-ratio',image.naturalWidth/image.naturalHeight);
+    dialog.showModal();
+    sync();
+    const to = view.getBoundingClientRect();
+    animation = animate(from,to,to);
+  });
+  dialog.addEventListener('cancel',(e)=>{e.preventDefault();shrink();});
+  dialog.addEventListener('click',(e)=>{if (e.target===dialog) shrink();});
+  image.addEventListener('load',sync,{once:true});
+  image.addEventListener('error',sync,{once:true});
+  sync();
+  view.append(image);
+  figure.append(view,dialog);
+}
+function showLesson(lesson, {sections,lessons}, mediaUrl) {
+  main.append(heading(lesson.title,lesson.intro,sections.find((section)=>section.id===lesson.section)?.title));
   const order = create('ol','steps');
   for (const step of lesson.steps) {
     const row = create('li');
@@ -208,19 +397,19 @@ function showLesson(lesson, lessons, mediaUrl) {
   const next = local[local.findIndex((x)=>x.id===lesson.id)+1];
   if (next) main.append(link('Следующий урок: ' + next.title,lessonUrl(next.id),'next'));
 }
-function renderReading(lessons, current, mediaUrl) {
+function renderReading(manual, current, mediaUrl) {
   main.replaceChildren();
-  if (current) showLesson(current,lessons,mediaUrl); else showHome(lessons);
+  if (current) showLesson(current,manual,mediaUrl); else showHome(manual);
   window.scrollTo(0,0);
 }
 q('.skip').addEventListener('click',(e)=>{e.preventDefault();main.focus();main.scrollIntoView();});
 
-const LOCAL_SEED = [{"id":"bullet","title":"Как создать пулю","intro":"Первый объект, два ключа позиции и проверка траектории.","section":"basics","steps":[{"title":"Выбери момент появления","body":"Открой уровень в редакторе и поставь курсор на тик, с которого должна появиться пуля.","media":null},{"title":"Добавь объект","body":"Создай объект на таймлайне. Выбери простую форму или спрайт и поставь объект в начальную точку.","media":null},{"title":"Задай движение","body":"Поставь ключ Position в точке старта. Перейди на более поздний тик, перемести объект и создай второй ключ. Запусти Preview Play чуть раньше появления пули.","media":null}]},{"id":"laser","title":"Как создать лазер","intro":"Раздели предупреждение и активную фазу луча.","section":"basics","steps":[{"title":"Подготовь луч","body":"Добавь вытянутую форму и поверни её в нужном направлении. Для визуального луча можешь взять LightBeam2D как основу.","media":null},{"title":"Разметь фазы","body":"Выбери на таймлайне момент предупреждения и момент включения. До включения сделай луч тонким или полупрозрачным, после включения обозначь опасную область явно.","media":null},{"title":"Проверь опасную зону","body":"Если луч должен наносить урон, настрой коллайдер отдельно от картинки. В Preview Play проверь, что у игрока есть время отреагировать и что попадание совпадает с видимым лучом.","media":null}]},{"id":"bouncing-ball","title":"Как создать прыгающий мячик","intro":"Сделай прыжок на ключах и подстрой высоту и ритм.","section":"basics","steps":[{"title":"Создай мячик","body":"Добавь круглый объект и запомни его нижнюю точку. Она будет положением при касании пола.","media":null},{"title":"Расставь ключи","body":"Для Position поставь три ключа: касание, верхняя точка прыжка, следующее касание. Для нескольких прыжков повтори этот рисунок на таймлайне.","media":null},{"title":"Подстрой кривую","body":"Сделай движение медленнее в верхней точке и быстрее перед касанием. Проверь в превью, что мяч не проваливается ниже пола.","media":null}]},{"id":"curves","title":"Ключевые кадры и кривые","intro":"Меняй скорость анимации, не сдвигая сами ключи.","section":"advanced","steps":[{"title":"Начни с двух ключей","body":"Выбери свойство, задай значения на двух тиках и прокрути промежуток между ними.","media":null},{"title":"Сравни интерполяции","body":"Посмотри, как отличаются Linear, Bézier и Hold на одном участке. Проверь переход и точные значения на границах.","media":null}]},{"id":"compositions","title":"Композиции","intro":"Собирай повторяющиеся группы объектов в один блок.","section":"advanced","steps":[{"title":"Выдели нужные клипы","body":"Собери объекты одного паттерна в композицию. Открой её из контекстного меню, чтобы редактировать внутренний таймлайн.","media":null},{"title":"Проверь экземпляр в уровне","body":"Вернись на основной таймлайн и проверь ход времени и порядок отрисовки вместе с окружающими объектами.","media":null}]},{"id":"variables","title":"Переменные и Expressions","intro":"Связывай свойства и управляй ими из одного места.","section":"advanced","steps":[{"title":"Заведи общую переменную","body":"Создай глобальную переменную и свяжи с ней параметр объекта через Expression.","media":null},{"title":"Проверь, когда значение читается","body":"Обычное выражение может обновляться вместе с таймлайном. Если нужно зафиксировать значение с начала клипа, используй init(…) и проверь результат при переходе сразу в середину.","media":null}]}];
 
-const renderPublished=()=>renderReading(LOCAL_SEED,findLesson(LOCAL_SEED),()=>null);
-renderPublished();
+const published=JSON.parse(q('#published-data').textContent);
+const showPublished=()=>renderReading(published,findLesson(published.lessons),(key)=>published.media?.[key]);
+showPublished();
 window.addEventListener('hashchange',()=>{
-  renderPublished();
+  showPublished();
   main.focus({preventScroll:true});
 });
 </script>

@@ -1,18 +1,57 @@
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
-const pages=process.argv.includes('--pages');
+import {mkdir,readFile,writeFile,stat} from 'node:fs/promises';
+const pagesOnly=process.argv.includes('--pages');
+const offlineOnly=process.argv.includes('--offline');
 const html=await readFile('web/index.html','utf8');
 const css=await readFile('web/site.css','utf8');
 const markUrl='data:image/png;base64,'+await readFile('web/mark.png','base64');
-const seed=JSON.parse(await readFile('web/seed.json','utf8'));
+const seed=JSON.parse(await readFile('content/manual.json','utf8'));
+const mediaKeys=[...new Set(seed.lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])))];
+for (const key of mediaKeys) {
+  if (!/^[a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp)$/.test(key)) throw Error('Недопустимое имя вложения: '+key);
+  const file=await stat('docs/media/'+key);
+  if (!file.isFile() || !file.size || file.size>100*1024*1024) throw Error('Пустое или слишком большое вложение: '+key);
+}
 const reader=await readFile('web/reader.js','utf8');
+const dataSlot='__BAKH_PUBLIC_DATA__';
+const jsonForHtml=(value)=>JSON.stringify(value).replaceAll('<','\\u003c');
 const replace=(s,a,b)=>{
   const t=s.replace(a,()=>b);
   if(t===s) throw Error('Не найдена точка подключения: '+a);
   return t;
 };
+function shell(mediaPolicy){
+  const csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; "+mediaPolicy;
+  let markup=replace(html,'<link rel="icon" href="/mark.png" type="image/png">',
+    '<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n  <link rel="icon" href="'+markUrl+'" type="image/png">');
+  markup=replace(markup,'src="/mark.png"','src="'+markUrl+'"');
+  markup=replace(markup,'<link rel="stylesheet" href="/site.css">','<style>\n'+css+'\n</style>');
+  return replace(markup,/^  <script src="\/(?:reader|app)\.js" defer><\/script>\n/gm,'');
+}
+function pack(markup,scripts){
+  const packed=scripts.join('\n').replaceAll('</script','<\\/script');
+  return replace(markup,'</body>','<script>\n'+packed+'\n</script>\n</body>');
+}
+function publishedTemplate(){
+  let markup=shell("img-src 'self' file: data:; media-src 'self' file:;");
+  markup=replace(markup,/^ +<div id="actions".*\n/m,'');
+  markup=replace(markup,/^ +<div class="notice".*\n/m,'');
+  markup=replace(markup,'для просмотра уроков и загрузки медиа.','для просмотра уроков.');
+  markup=replace(markup,'</body>','<script type="application/json" id="published-data">'+dataSlot+'</script>\n</body>');
+  // Both the starter site and browser exports run this reader without a write API.
+  return pack(markup,[reader,`
+const published=JSON.parse(q('#published-data').textContent);
+const showPublished=()=>renderReading(published,findLesson(published.lessons),(key)=>published.media?.[key]);
+showPublished();
+window.addEventListener('hashchange',()=>{
+  showPublished();
+  main.focus({preventScroll:true});
+});`]);
+}
 async function authorRuntime(){
   const offline=await readFile('scripts/offline-runtime.js','utf8');
-  const source=await readFile('web/app.js','utf8');
+  const projectExport=await readFile('scripts/project-export.js','utf8');
+  const source=replace(await readFile('web/app.js','utf8'),
+    'const maxMediaMiB = 60;', 'const maxMediaMiB = 100;');
   const app=replace(
     replace(
       replace(source,/async function api\(url, opts\) \{[\s\S]*?\n\}\nfunction begin\(/,
@@ -20,37 +59,33 @@ async function authorRuntime(){
       /function upload\(file, step\) \{[\s\S]*?\n\}\nasync function saveLesson\(/,
       'async function saveLesson('),
     "const mediaUrl = (key) => '/media/' + key;",
-    'const mediaUrl = (key) => localMediaUrls.get(key);'
+    'const mediaUrl = (key) => localMediaUrls.get(key) ?? localRepoMedia(key);'
   );
-  return offline+'\n'+app;
+  const gifCore=await readFile('scripts/gif-trim.js','utf8');
+  const gifEditor=await readFile('scripts/gif-editor.js','utf8');
+  const videoEditor=await readFile('scripts/video-editor.js','utf8');
+  const license=await readFile('scripts/vendor/gifenc-1.0.3.LICENSE.md','utf8');
+  const encoder=(await readFile('scripts/vendor/gifenc-1.0.3.cjs','utf8')).replace(/^\/\/# sourceMappingURL=.*$/m,'');
+  const bundled='/* gifenc 1.0.3 (mattdesl/gifenc)\n'+license+'*/\n'
+    +'const gifenc = (()=>{ const exports = {};\n'+encoder+'\nreturn exports; })();';
+  return [bundled,gifCore,gifEditor,videoEditor,offline,projectExport,app].join('\n');
 }
-// Pages has no write API and never reads the local author's browser storage.
-const publishedRuntime=`
-const renderPublished=()=>renderReading(LOCAL_SEED,findLesson(LOCAL_SEED),()=>null);
-renderPublished();
-window.addEventListener('hashchange',()=>{
-  renderPublished();
-  main.focus({preventScroll:true});
-});`;
-const seedJs='const LOCAL_SEED = '+JSON.stringify(seed).replaceAll('<','\\u003c')+';';
-const packed=[reader,seedJs,pages ? publishedRuntime : await authorRuntime()].join('\n').replaceAll('</script','<\\/script');
-const csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "+(pages
-  ? "img-src data:; form-action 'none'; base-uri 'none';"
-  : 'img-src blob: data:; media-src blob:;');
-let result=replace(html,'<link rel="icon" href="/mark.png" type="image/png">',
-  '<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n  <link rel="icon" href="'+markUrl+'" type="image/png">');
-result=replace(result,'src="/mark.png"','src="'+markUrl+'"');
-result=replace(result,'<link rel="stylesheet" href="/site.css">','<style>\n'+css+'\n</style>');
-result=replace(result,/^  <script src="\/(?:reader|app)\.js" defer><\/script>\n/gm,'');
-if(pages){
-  result=replace(result,/^ +<div id="actions".*\n/m,'');
-  result=replace(result,/^ +<div class="notice".*\n/m,'');
-  result=replace(result,'для просмотра уроков и загрузки медиа.','для просмотра уроков.');
+if (!offlineOnly) {
   await mkdir('docs',{recursive:true});
-}else{
-  result=replace(result,'<title>BAKH · Мануал редактора</title>','<title>BAKH · Мануал редактора (офлайн)</title>');
+  const media=Object.fromEntries(mediaKeys.map(key=>[key,'media/'+key]));
+  await writeFile('docs/index.html',replace(publishedTemplate(),dataSlot,jsonForHtml({...seed,media})));
+  await writeFile('docs/.nojekyll','');
+  console.log('Готово: docs/index.html');
 }
-result=replace(result,'</body>','<script>\n'+packed+'\n</script>\n</body>');
-const path=pages ? 'docs/index.html' : 'BAKH-Manual.html';
-await writeFile(path,result);
-console.log('Готово: '+path);
+if (!pagesOnly) {
+  const withStyles=replace(shell("img-src 'self' file: blob: data:; media-src 'self' file: blob:; connect-src 'self';"),'</style>',
+    await readFile('scripts/gif-editor.css','utf8')+'\n</style>');
+  const markup=replace(withStyles,
+    '<title>BAKH · Мануал редактора</title>','<title>BAKH · Мануал редактора (офлайн)</title>');
+  await writeFile('BAKH-Manual.html',pack(markup,[reader,
+    'const LOCAL_SEED = '+jsonForHtml(seed)+';',
+    'const LOCAL_LESSON_COPYEDIT = '+jsonForHtml(JSON.parse(await readFile('content/local-proofreading-2026-12-11.json','utf8')))+';',
+    await authorRuntime()
+  ]));
+  console.log('Готово: BAKH-Manual.html');
+}

@@ -8,6 +8,7 @@ const mediaKey = /^[a-f0-9-]{36}\.(mp4|webm|gif|png|jpg|webp)$/;
 const maxMedia = 60*1024*1024;
 const maxManual = 1024*1024;
 const manualKey = 'manual.json';
+const catalogId = /^[a-z0-9-]{1,60}$/;
 const security = {
   'X-Content-Type-Options':'nosniff',
   'Referrer-Policy':'same-origin'
@@ -33,13 +34,26 @@ function sanitizeText(x,max,required=false) {
   if (typeof x!=='string' || x.length>max || (required && !x.trim())) throw Error('Заполни обязательные поля и проверь длину текста.');
   return x.trim();
 }
-function sanitizeLessons(raw) {
-  if (!Array.isArray(raw) || !raw.length || raw.length>60) throw Error('Можно сохранить от 1 до 60 уроков.');
+function sanitizeSections(raw) {
+  if (!Array.isArray(raw) || raw.length>60) throw Error('Можно сохранить не больше 60 блоков.');
+  const ids=new Set();
+  return raw.map((section)=>{
+    const id=section?.id;
+    if (typeof id!=='string' || !catalogId.test(id) || ids.has(id)) throw Error('Не удалось опознать один из блоков.');
+    ids.add(id);
+    const icon=section.icon ?? null;
+    if (icon!==null && (typeof icon!=='string' || icon.length>24*1024 || !/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/.test(icon))) throw Error('Иконку нужно загрузить через форму блока.');
+    return {id,title:sanitizeText(section.title,100,true),icon};
+  });
+}
+function sanitizeLessons(raw,sections) {
+  if (!Array.isArray(raw) || raw.length>60) throw Error('Можно сохранить не больше 60 уроков.');
   const used = new Set();
+  const sectionIds = new Set(sections.map((section)=>section.id));
   return raw.map((lesson)=>{
-    if (!lesson || typeof lesson.id!=='string' || !/^[a-z0-9-]{1,60}$/.test(lesson.id) || used.has(lesson.id)) throw Error('Не удалось опознать один из уроков.');
+    if (!lesson || typeof lesson.id!=='string' || !catalogId.test(lesson.id) || used.has(lesson.id)) throw Error('Не удалось опознать один из уроков.');
     used.add(lesson.id);
-    if (!['basics','advanced'].includes(lesson.section)) throw Error('Выбери раздел.');
+    if (!sectionIds.has(lesson.section)) throw Error('Выбери существующий блок.');
     if (!Array.isArray(lesson.steps) || !lesson.steps.length || lesson.steps.length>30) throw Error('В уроке должно быть от 1 до 30 шагов.');
     return {id:lesson.id,section:lesson.section,
       title:sanitizeText(lesson.title,100,true),intro:sanitizeText(lesson.intro,360),
@@ -58,7 +72,8 @@ function sanitizeLessons(raw) {
 }
 async function loadManual(env) {
   const stored = await env.MEDIA.get(manualKey);
-  return stored ? {data:await stored.json(),etag:stored.httpEtag} : {data:{revision:'initial',lessons:SEED},etag:null};
+  // Old saves contain only lessons; the original block IDs already match the seed.
+  return stored ? {data:{sections:SEED.sections,...await stored.json()},etag:stored.httpEtag} : {data:{revision:'initial',...SEED},etag:null};
 }
 async function save(req,env) {
   if (!req.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) return fail('Некорректный формат запроса.',415);
@@ -71,10 +86,12 @@ async function save(req,env) {
   } catch {return fail('Не удалось прочитать данные урока.',400);}
   const {data,etag}=await loadManual(env);
   if (input?.revision!==data.revision) return fail('Мануал уже изменился в другой вкладке. Скопируй свой текст и обнови страницу.',409);
-  let lessons;
-  try {lessons=sanitizeLessons(input.lessons);}
-  catch(e) {return fail(e.message,400);}
-  const next={revision:crypto.randomUUID(),lessons};
+  let sections,lessons;
+  try {
+    sections=input.sections===undefined ? data.sections : sanitizeSections(input.sections);
+    lessons=sanitizeLessons(input.lessons,sections);
+  } catch(e) {return fail(e.message,400);}
+  const next={revision:crypto.randomUUID(),sections,lessons};
   const onlyIf=new Headers(etag ? {'If-Match':etag} : {'If-None-Match':'*'});
   const put=await env.MEDIA.put(manualKey,JSON.stringify(next),{onlyIf,httpMetadata:{contentType:'application/json'}});
   return put ? json(next) : fail('Мануал только что изменился в другой вкладке. Скопируй свой текст и обнови страницу.',409);
@@ -120,7 +137,7 @@ async function readMedia(req,env,key) {
   const obj=await env.MEDIA.get(id,range ? {range} : undefined);
   return obj ? new Response(obj.body,{status,headers}) : fail('Файл не найден.',404);
 }
-const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'";
+const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'";
 export default {
   async fetch(req,env) {
     const path=new URL(req.url).pathname;
