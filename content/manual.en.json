@@ -1,0 +1,384 @@
+{
+  "sections": {
+    "basics": {
+      "title": {
+        "source": "zes60j",
+        "text": "Getting started"
+      }
+    },
+    "block-baaa8e05-32af-4e6c-97e4-73d81476a1c8": {
+      "title": {
+        "source": "w211al",
+        "text": "Editor mechanics"
+      }
+    },
+    "rhythm": {
+      "title": {
+        "source": "bpjsfu",
+        "text": "Rhythm and animation"
+      }
+    }
+  },
+  "lessons": {
+    "create-level": {
+      "title": {
+        "source": "xbk5wt",
+        "text": "Make your first level"
+      },
+      "steps": {
+        "1k1nlfq": [
+          "Pick a track",
+          "Use a WAV, MP3, or OGG file at least 30 seconds long. A steady beat makes things easier. Try Cadillac by MORGENSHTERN and Eldzhey (not an ad. Or is it?)."
+        ],
+        "145z7lq": [
+          "Fill in the form",
+          "1. Choose your music file.\n2. Enter the song title. The other fields are optional.\n3. Create the level."
+        ],
+        "82peo6": [
+          "Save your level",
+          "Press Ctrl+S once the editor opens. To reopen the level later, click Edit on its card."
+        ]
+      }
+    },
+    "navigation": {
+      "title": {
+        "source": "d7v35t",
+        "text": "Get around the editor"
+      },
+      "steps": {
+        "24nvtq": [
+          "Find the three panels",
+          "1. The Scene shows the current frame.\n2. The timeline with your clips is at the bottom.\n3. The Inspector on the right shows settings for the selected object."
+        ],
+        "19xudpi": [
+          "Move the playhead",
+          "Click the ruler above the tracks. The vertical line marks the current time."
+        ],
+        "1s0e2ko": [
+          "Play the timeline",
+          "Press Space to start or stop the music and animation."
+        ],
+        "3jaeez": [
+          "Pan the view",
+          "Move the cursor over the Scene or timeline and drag with the middle mouse button. You can also hold Alt and drag with the left mouse button."
+        ],
+        "5dfc88": [
+          "Zoom in",
+          "In the Scene, scroll the mouse wheel. On the timeline, hold Alt and scroll to zoom in or out in time."
+        ],
+        "1kqalgx": [
+          "Another way to zoom",
+          "This works on the timeline and in the keyframe panel.\n\nHold Ctrl+Alt and drag with the right mouse button."
+        ],
+        "5kdoll": [
+          "Jump to an exact tick",
+          "In the time field next to Play, type 96 and press Enter."
+        ]
+      }
+    },
+    "first-run": {
+      "title": {
+        "source": "uc2pil",
+        "text": "Your first object and how to save"
+      },
+      "steps": {
+        "1lsh0c2": [
+          "Set the finish",
+          "1. Right-click the current time field and choose Level timing → Set finish here.\n2. The finish marker appears at the current tick. You can also drag it."
+        ],
+        "3fjtym": [
+          "Set the music offset",
+          "MP3 files sometimes start with a short silence. Set a music offset to skip it.\n\n1. Move the playhead to where the music begins.\n2. Right-click the current time field and choose Level timing → Set music offset."
+        ],
+        "1gkqkcq": [
+          "Set the BPM",
+          "The editor detects BPM (beats per minute) when you create a level. If it gets the tempo wrong, enter it yourself.\n\n1. Open Edit → Level settings.\n2. Enter the correct number in the BPM field."
+        ],
+        "v4p7h3": [
+          "Create an object",
+          "Right-click the timeline and choose Create object → Square."
+        ],
+        "17lv0rf": [
+          "Animate the square",
+          "Let's make the square move up. Follow the steps in the video."
+        ],
+        "1cess8g": [
+          "Make a burst of squares",
+          "Here's what we did:\n1. Animated a square moving up from the center.\n2. Created a composition and placed its center at the camera's center so all the squares burst out from the same point as it rotates.\n3. Duplicated the composition and rotated each copy."
+        ],
+        "1emhokz": [
+          "Save and leave",
+          "Press Esc, then choose Save and leave."
+        ]
+      }
+    },
+    "lesson-e135d3aa-75ff-4907-b6b4-73aafd294f17": {
+      "title": {
+        "source": "15sd4vq",
+        "text": "Make a laser"
+      },
+      "steps": {
+        "1jwtgs5": [
+          "Create a square",
+          "Right-click and choose Create object → Square."
+        ],
+        "wibvn0": [
+          "Set up the laser",
+          "1. Clip duration: 384 ticks.\n2. Position: X = 0, Y = 0.\n3. Scale: X = 1, Y = 9.\n4. Pivot: X = 0, Y = -0.5.\n\nChanging the Pivot lets the laser scale from its bottom edge."
+        ],
+        "18qoukk": [
+          "Set up the animation",
+          "1. Add keyframes at tick 288.\n2. At tick 0, set the values to zero.\n3. At the last active tick, set X = 0.\n\nAt this point, the laser opens slowly."
+        ],
+        "bvd6it": [
+          "Speed up the animation",
+          "Move the keyframes so the laser opens faster. Pick a speed that feels right."
+        ],
+        "4ntjf6": [
+          "Make a warning",
+          "1. Copy the laser.\n2. Remove its keyframes.\n3. Set its position.\n4. Choose a translucent red color."
+        ],
+        "12a3haw": [
+          "Animate the warning color",
+          "Adjust the animation until it looks right to you."
+        ],
+        "1ic4d3z": [
+          "Create a composition",
+          "First, add an insertion marker. When you place the composition, the laser should fire on the chosen tick, rather than start its warning there.\n\n1. Right-click the timeline ruler and choose Markers → Add insertion marker.\n2. Move the marker to the tick when the laser fires.\n3. Select all objects that belong in the composition.\n4. Right-click the selected clips and choose Create composition.\n5. Enter LAZER as the name.\n\nSet the composition’s Center position to X = 0, Y = -4.5 to line it up with the point where the laser appears. The white plus shows the center.\n\nCheck Move markers from selected range to bring the insertion marker into the composition. Then click Create."
+        ],
+        "14nq3rs": [
+          "Place the lasers on the beat",
+          "The insertion marker makes it easy to put each laser on the right beat."
+        ],
+        "1bg1ui8": [
+          "Try this next",
+          "Edit the composition to animate the laser color and add a collider so the player can hit the beam."
+        ]
+      }
+    },
+    "lesson-22af160b-f9dc-42aa-a5b3-7c831735c561": {
+      "title": {
+        "source": "6ui4x5",
+        "text": "Work with keyframes"
+      },
+      "steps": {
+        "7ri2x2": [
+          "Set the first keyframe",
+          "1. Select the square on the timeline.\n2. Put the playhead at the start of the clip.\n3. In the Inspector, open Transform → Position and click the button to the right of X. A diamond appears on that row. It stores the square's current X position."
+        ],
+        "38cp0a": [
+          "Move the square",
+          "Move the playhead a little farther along, then drag the square by its red arrow. You can also type a different number into the X field."
+        ],
+        "2p68vo": [
+          "Play it back",
+          "Move the playhead back to the first keyframe and press Space. The square moves from one position to the other.\n\nAdd a third keyframe with a different X value if you want the square to change direction."
+        ],
+        "1u9woew": [
+          "Move the keyframes",
+          "Drag a diamond left or right. The value stays the same, but the square reaches that position earlier or later.\n\nIf you lose sight of the keyframes, press F."
+        ],
+        "123q49x": [
+          "Open the curve editor",
+          "Click the curve icon to the left of Duration. In regular mode, all keyframes sit at the same height. The graph shows each keyframe's value: time runs left to right and values increase from bottom to top."
+        ],
+        "nfufha": [
+          "Choose how values change",
+          "Select the middle point and press F7 to show its Bézier handle.\n\nF6, Linear: a straight line between keyframes.\nF7, Bézier: a smooth curve between values.\nF8, Hold: keeps the current value until the next keyframe, then changes it instantly."
+        ],
+        "1gv0efy": [
+          "Adjust the handle",
+          "Drag the blue tip of the handle. The keyframe stays in place, but the curve changes. The steeper the line, the faster X changes."
+        ],
+        "9kl00e": [
+          "Add vertical movement",
+          "Set keyframes on the Y row just as you did on X."
+        ],
+        "1leyq5s": [
+          "Select the fields to show",
+          "Select the fields whose curves you want to see. Shift-click to add a field to your selection. Click an empty spot in the Inspector to clear it."
+        ],
+        "umcwbm": [
+          "Move several Bézier handles",
+          "Select multiple keyframes, then hold Shift while dragging to move several handles at once."
+        ]
+      }
+    },
+    "lesson-b7a0c056-7c68-4b8e-a11a-0c22edffac9f": {
+      "title": {
+        "source": "4bo7bq",
+        "text": "Work with compositions"
+      },
+      "steps": {
+        "33wkjs": [
+          "What's a composition?",
+          "A composition is a reusable group of objects. Edit the original and all its instances update."
+        ],
+        "5c2s6n": [
+          "Create a composition",
+          "Here's a square moving left from the center.\n\n1. Right-click the clip.\n2. Choose Composition → Create composition.\n3. Enter a name in the first field.\n4. Set the Center position. I'm making a bullet, so I set both axes to zero. The square will shoot out right from the center.\n5. Move markers from selected range brings timeline markers in the selected range into the composition. We don't have any yet, so the checkbox makes no difference this time."
+        ],
+        "huonub": [
+          "Place and transform it",
+          "You can duplicate the composition and place copies around the scene. Rotate, scale, or animate it like any other object."
+        ],
+        "12ppfov": [
+          "Edit the composition",
+          "My second square disappears before it reaches the edge of the camera. Let's make its timeline clip longer.\n\nDouble-click the composition to open it for editing."
+        ],
+        "u9disg": [
+          "Edit in context or on its own",
+          "Double-clicking opens the composition in context. You can still see the rest of the level behind the objects you're editing.\n\nRight-click the composition to choose whether to edit it in context or on its own."
+        ],
+        "1uwv00o": [
+          "Find all your compositions",
+          "Open the Composition tab next to Inspector in the right panel. It lists every composition you've made.\n\nRight-click a composition in the list to edit, rename, or delete it."
+        ],
+        "uv8d13": [
+          "Work with the insertion marker",
+          "An insertion marker anchors the composition to a specific moment inside the clip, not to its start.\n\nFor the laser, we want the chosen tick to be when the beam hits the wall.\n\nFollow the video. In the creation window, set the center to the bottom of the laser: Y = -4.5. Now the center is where the beam starts, which makes copies easier to place. The camera is 9 units tall. Half of that is 4.5; the minus sign puts the point below the camera center at Y = 0.\n\nCheck Move markers from selected range to move the insertion marker into the composition."
+        ]
+      }
+    },
+    "lesson-dad8e6a8-3c2f-4e13-afa9-5822c3e1f2f6": {
+      "title": {
+        "source": "gqrc21",
+        "text": "Work with colliders"
+      },
+      "steps": {
+        "1t3h6mw": [
+          "Add a box collider",
+          "1. Select the object.\n2. Scroll to the bottom of the Inspector.\n3. Click Add component.\n4. Choose Physics.\n5. Choose Box collider."
+        ],
+        "1xue518": [
+          "What the fields do",
+          "1. Size X and Y set the collider size.\n2. Offset X and Y move the collider relative to the object's center.\n3. Trigger lets the player pass through without a physical collision.\n4. Dangerous deals damage on contact.\n5. One Way Platform catches the player from above and lets them jump through from below.\n6. Carry Player moves a player who is standing on a moving collider.\n7. Transfer Boost passes momentum to the player when they stop touching the collider."
+        ],
+        "12igvrc": [
+          "Circle collider",
+          "The settings are mostly the same as for a box. Radius sets the size of the circle."
+        ],
+        "1ucaho4": [
+          "Polygon collider",
+          "Click Edit collider to change its shape. Drag points with the left mouse button, or click an edge to add a point. Right-click a point to remove it. Keep at least three points.\n\nEdge Collider limits collisions to the outline. It won't push the player out of the interior."
+        ]
+      }
+    },
+    "lesson-4b1da44c-a51f-452f-9412-9cb24ab8570c": {
+      "title": {
+        "source": "11ddsge",
+        "text": "Work with sprites"
+      },
+      "steps": {
+        "1snrqk": [
+          "Make an object that uses a sprite",
+          "1. Create an empty object.\n2. Add Sprite renderer.\n3. Click Set native size.\n\nThe square now uses a sprite instead of a procedural shape. A procedural shape keeps its edges sharp as you scale it. If you enlarge a sprite, you may see its pixels."
+        ],
+        "13xusob": [
+          "Add your own image",
+          "Click the sprite field to open the gallery. Choose a built-in sprite or click Add sprite to import your own image."
+        ],
+        "189d4jm": [
+          "Rename a sprite",
+          "Select the sprite and press F2."
+        ],
+        "gk04yk": [
+          "Set up the image",
+          "Pixels per unit is how many image pixels fit in one scene unit. The preview shows how much space the sprite will take up after you click Set native size.\n\nFilter mode sets how the image is sampled. Point keeps hard pixel edges; Bilinear smooths them. Trilinear looks the same as Bilinear here."
+        ],
+        "11jj43a": [
+          "Set the color",
+          "Click the color field and pick a tint.\n\nBlend mode controls how the sprite mixes with what's behind it. Try a few modes and compare them."
+        ]
+      }
+    },
+    "lesson-77a6fe80-5e68-49a6-aac0-de29c3921ce7": {
+      "title": {
+        "source": "1p8lnk6",
+        "text": "Expressions"
+      },
+      "steps": {
+        "ssgw1p": [
+          "What's an expression?",
+          "An expression is a formula that lets you drive a value automatically."
+        ],
+        "tavyf": [
+          "Open the expression field",
+          "Alt-click the keyframe button with the left mouse button."
+        ],
+        "ypbuq2": [
+          "Write your first expression",
+          "Type localTime in the field that opens.\n\nThe field now takes its value from the time elapsed since the start of the clip."
+        ],
+        "6t99bt": [
+          "Make it move faster",
+          "If the panel closed when you deselected the object, click fx again.\n\nTo make the object move faster, multiply local time by 10: localTime*10."
+        ],
+        "1njg3ad": [
+          "Make it sway",
+          "Replace the formula with sin(localTime).\n\nThe object now sways back and forth. For faster motion, multiply the input by 10: sin(localTime*10). To make the swings wider, multiply the result by 10: sin(localTime)*10."
+        ],
+        "f0dc3c": [
+          "Use the field's original value",
+          "The object was swaying around zero. To make it sway around its original position, add value: value + sin(localTime)."
+        ],
+        "yzzbdh": [
+          "Find the function reference",
+          "Click the question mark in the top-left corner to see the available functions and what they do."
+        ],
+        "cs8hbq": [
+          "Use expressions in keyframes",
+          "Expressions work in keyframes too. Right-click the selected keyframe and choose Edit Value. Change the keyframe's value in the first tab, or enter an expression in the second."
+        ]
+      }
+    },
+    "lesson-d87089e8-174c-4071-b5aa-07dc8652f3fd": {
+      "title": {
+        "source": "6e45lb",
+        "text": "Variables"
+      },
+      "steps": {
+        "1r7glrr": [
+          "Why use variables?",
+          "The Variables tab holds shared level settings. For example, you can give several objects the same color and change them all from one place."
+        ],
+        "izh2d6": [
+          "Start with a preset variable",
+          "1. Open the Variables tab.\n2. Click Add → Preset fields → Player Type.\n\nYou've added a field that lets you change how the player is controlled during the level."
+        ],
+        "apljzx": [
+          "Animate the field",
+          "Animate variables the same way you animate ordinary Inspector fields."
+        ],
+        "3xxdc8": [
+          "Check the result",
+          "Start Preview Play to see the result."
+        ],
+        "7z7rct": [
+          "Add a vignette field",
+          "Presets include level effects as well as player settings. You can animate effects too."
+        ],
+        "1vft0e9": [
+          "Drive an effect with an expression",
+          "Just like in the Inspector, you can add an expression to a field. The video uses sin(localTime*10)."
+        ],
+        "jvsn30": [
+          "Use an expression in a keyframe",
+          "You can put an expression in a keyframe just like you can in the Inspector."
+        ],
+        "6bg4g5": [
+          "Make your own variable",
+          "Create a custom field so you can use its value in other fields."
+        ],
+        "jsy4dq": [
+          "Use a global variable for position",
+          "In the example, I created a square and entered global.Variable3 in its expression field.\n\nThe global prefix gives you access to global variables. Variable3 is the variable's name. You can rename it in the Variables tab."
+        ],
+        "1yctbes": [
+          "Pin a field to the timeline",
+          "Pin an individual field to the timeline to keep it within reach."
+        ]
+      }
+    }
+  }
+}

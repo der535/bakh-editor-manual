@@ -5,21 +5,21 @@ function closeGifTrim() { gifDialog?.close(); }
 async function openGifTrim(step, trigger) {
   if (busy || gifDialog?.open || step.media?.type !== 'image/gif') return;
   if (!globalThis.ImageDecoder || !globalThis.HTMLDialogElement?.prototype.showModal) {
-    status('Для обрезки GIF открой этот файл в актуальном Chrome или Edge.',true); return;
+    status(tr('Для обрезки GIF открой этот файл в актуальном Chrome или Edge.'),true); return;
   }
   const source = step.media;
   const dialog = create('dialog','gif-trim');
   gifDialog = dialog;
-  const title = create('h2',null,'Обрезка GIF');
+  const title = create('h2',null,tr('Обрезка GIF'));
   title.id = 'gif-trim-title';
   dialog.setAttribute('aria-labelledby',title.id);
-  const info = create('p','hint','Читаю GIF…');
+  const info = create('p','hint',tr('Читаю GIF…'));
   info.setAttribute('role','status');
   const frame = create('canvas','gif-preview');
-  frame.setAttribute('aria-label','Предпросмотр выбранного кадра');
+  frame.setAttribute('aria-label',tr('Предпросмотр выбранного кадра'));
   frame.hidden = true;
   const controls = create('div','gif-controls'), actionsRow = create('div','inline-actions');
-  const close = button('Отмена',()=>dialog.close(),'button subtle');
+  const close = button(tr('Отмена'),()=>dialog.close(),'button subtle');
   close.autofocus = true;
   actionsRow.append(close);
   dialog.append(title,frame,controls,info,actionsRow);
@@ -28,7 +28,7 @@ async function openGifTrim(step, trigger) {
   let decoder, timer, stripObserver, playRevision = 0, drawRevision = 0, saving = false, play;
   function stop() {
     ++playRevision; clearTimeout(timer);
-    if (play) play.textContent = 'Предпросмотр';
+    if (play) play.textContent = tr('Предпросмотр');
   }
   dialog.addEventListener('cancel',(event)=>{ if (saving) event.preventDefault(); });
   dialog.addEventListener('close',()=>{
@@ -38,20 +38,20 @@ async function openGifTrim(step, trigger) {
   },{once:true});
   try {
     const blob = await localMediaBlob(source.key);
-    if (!(blob instanceof Blob)) throw Error('Не нашёл исходный файл. Для GIF из репозитория запусти npm run author.');
+    if (!(blob instanceof Blob)) throw Error(tr('Не нашёл исходный файл. Для GIF из репозитория запусти npm run author.'));
     const bytes = new Uint8Array(await blob.arrayBuffer());
     if (!dialog.open) return;
     const gif = GIFTrimCore.readGif(bytes);
-    if (gif.frames.length < 2) throw Error('В этой GIF только один кадр. Обрезать нечего.');
-    if (gif.width * gif.height > 8300000) throw Error('Кадр слишком большой для предпросмотра.');
+    if (gif.frames.length < 2) throw Error(tr('В этой GIF только один кадр. Обрезать нечего.'));
+    if (gif.width * gif.height > 8300000) throw Error(tr('Кадр слишком большой для предпросмотра.'));
     decoder = new ImageDecoder({data:bytes,type:'image/gif',preferAnimation:true});
     await decoder.tracks.ready;
     if (!dialog.open) return;
-    if (decoder.tracks.selectedTrack.frameCount !== gif.frames.length) throw Error('Браузер прочитал не все кадры. Попробуй другой GIF.');
+    if (decoder.tracks.selectedTrack.frameCount !== gif.frames.length) throw Error(tr('Браузер прочитал не все кадры. Попробуй другой GIF.'));
     const offsets = [0];
     for (const f of gif.frames) offsets.push(offsets.at(-1)+f.previewDelay);
-    const time = new Intl.NumberFormat('ru',{minimumFractionDigits:2,maximumFractionDigits:2});
-    const fmt = (ms) => time.format(ms/1000)+' с';
+    const time = new Intl.NumberFormat(manualLanguage,{minimumFractionDigits:2,maximumFractionDigits:2});
+    const fmt = (ms) => tr('%1 с',time.format(ms/1000));
 
     let first = 0, last = gif.frames.length-1;
     const total = gif.frames.length;
@@ -62,7 +62,7 @@ async function openGifTrim(step, trigger) {
     strip.setAttribute('aria-hidden','true');
     const keep = create('div','gif-kept'), cutBefore = create('div','gif-cut gif-cut-before');
     const cutAfter = create('div','gif-cut gif-cut-after'), cursor = create('div','gif-cursor');
-    const start = grip('start','Начало'), end = grip('end','Конец');
+    const start = grip('start',tr('Начало')), end = grip('end',tr('Конец'));
     ruler.append(strip,cutBefore,cutAfter,keep,cursor,start,end);
     track.append(ruler);
     controls.append(times,track);
@@ -161,7 +161,7 @@ async function openGifTrim(step, trigger) {
         ruler.style.setProperty('--cursor',100*(index+.5)/total+'%');
         return true;
       } catch {
-        if (dialog.open && version===drawRevision) info.textContent = 'Не удалось показать этот кадр.';
+        if (dialog.open && version===drawRevision) info.textContent = tr('Не удалось показать этот кадр.');
         return false;
       } finally { image?.close(); }
     }
@@ -170,16 +170,16 @@ async function openGifTrim(step, trigger) {
       ruler.style.setProperty('--start',100*first/total+'%');
       ruler.style.setProperty('--end',100*(last+1)/total+'%');
       const startTime=fmt(offsets[first]), endTime=fmt(offsets[last+1]);
-      from.textContent='Начало '+startTime; to.textContent='Конец '+endTime;
+      from.textContent=tr('Начало %1',startTime); to.textContent=tr('Конец %1',endTime);
       start.setAttribute('aria-valuemin',0);
       start.setAttribute('aria-valuemax',last);
       start.setAttribute('aria-valuenow',first);
-      start.setAttribute('aria-valuetext',startTime+', кадр '+(first+1));
+      start.setAttribute('aria-valuetext',tr('%1, кадр %2',startTime,first+1));
       end.setAttribute('aria-valuemin',first+1);
       end.setAttribute('aria-valuemax',total);
       end.setAttribute('aria-valuenow',last+1);
-      end.setAttribute('aria-valuetext',endTime+', кадр '+(last+1));
-      info.textContent = 'Останется '+fmt(offsets[last+1]-offsets[first])+' · Кадры '+(first+1)+'–'+(last+1)+' из '+total;
+      end.setAttribute('aria-valuetext',tr('%1, кадр %2',endTime,last+1));
+      info.textContent = tr('Останется %1 · Кадры %2–%3 из %4',fmt(offsets[last+1]-offsets[first]),first+1,last+1,total);
       apply.disabled = first===0 && last===total-1;
     }
     function change(kind, value) {
@@ -193,11 +193,11 @@ async function openGifTrim(step, trigger) {
         paint(edge);
       }
     }
-    play = button('Предпросмотр',()=>{
-      if (play.textContent==='Пауза') { stop(); return; }
+    play = button(tr('Предпросмотр'),()=>{
+      if (play.textContent===tr('Пауза')) { stop(); return; }
       stop();
       const version = playRevision;
-      play.textContent = 'Пауза';
+      play.textContent = tr('Пауза');
       async function next(index) {
         if (version!==playRevision || !dialog.open) return;
         if (!await paint(index) || version!==playRevision) return;
@@ -205,12 +205,12 @@ async function openGifTrim(step, trigger) {
       }
       next(first);
     });
-    const apply = button('Применить обрезку',async ()=>{
+    const apply = button(tr('Применить обрезку'),async ()=>{
       if (saving || (first===0 && last===gif.frames.length-1)) return;
       stop(); ++drawRevision;
       saving=true; setBusy(true);
       for (const el of [start,end,play,close,apply]) el.disabled=true;
-      info.textContent='Сохраняю фрагмент…';
+      info.textContent=tr('Сохраняю фрагмент…');
       try {
         let output = GIFTrimCore.losslessGif(gif,first,last);
         if (!output) {
@@ -220,7 +220,7 @@ async function openGifTrim(step, trigger) {
           const target = gifenc.GIFEncoder();
           const transparent = gif.frames.some((f)=>f.transparent);
           for (let i=first;i<=last;i++) {
-            info.textContent='Собираю кадр '+(i-first+1)+' из '+(last-first+1)+'…';
+            info.textContent=tr('Собираю кадр %1 из %2…',i-first+1,last-first+1);
             await new Promise((resolve)=>setTimeout(resolve,0));
             const {image}=await decoder.decode({frameIndex:i});
             try {
@@ -231,13 +231,13 @@ async function openGifTrim(step, trigger) {
               target.writeFrame(index,canvas.width,canvas.height,{
                 palette,delay:gif.frames[i].delay,repeat:gif.repeat,transparent,transparentIndex:0,dispose:2
               });
-              if (target.bytesView().length > maxMedia) throw Error('Фрагмент больше '+maxMediaMiB+' МиБ. Выбери более короткий отрезок.');
+              if (target.bytesView().length > maxMedia) throw Error(tr('Фрагмент больше %1 МиБ. Выбери более короткий отрезок.',maxMediaMiB));
             } finally { image.close(); }
           }
           target.finish();
           output = new Blob([target.bytesView()],{type:'image/gif'});
         }
-        if (output.size > maxMedia) throw Error('Фрагмент больше '+maxMediaMiB+' МиБ. Выбери более короткий отрезок.');
+        if (output.size > maxMedia) throw Error(tr('Фрагмент больше %1 МиБ. Выбери более короткий отрезок.',maxMediaMiB));
         const key = crypto.randomUUID()+'.gif';
         await localPut('media',key,output);
         localMediaUrls.set(key,URL.createObjectURL(output));
@@ -245,16 +245,16 @@ async function openGifTrim(step, trigger) {
         const stepIndex = draft.steps.indexOf(step);
         dialog.close(); setBusy(false); render();
         main.querySelectorAll('.step-editor')[stepIndex]?.querySelector('.gif-trim-trigger')?.focus({preventScroll:true});
-        status('Обрезка применена. Сохрани урок, чтобы оставить этот фрагмент.');
+        status(tr('Обрезка применена. Сохрани урок, чтобы оставить этот фрагмент.'));
       } catch(error) {
         saving=false; setBusy(false);
         for (const el of [start,end,play,close,apply]) el.disabled=false;
-        info.textContent=error.message || 'Не удалось сохранить GIF.';
+        info.textContent=error.message || tr('Не удалось сохранить GIF.');
       }
     },'button primary');
     actionsRow.prepend(play,apply);
     update(); paint(first); fillStrip();
   } catch(error) {
-    if (dialog.open) info.textContent=error.message || 'Не удалось открыть GIF.';
+    if (dialog.open) info.textContent=error.message || tr('Не удалось открыть GIF.');
   }
 }

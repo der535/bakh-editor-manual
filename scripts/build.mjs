@@ -2,6 +2,7 @@
 import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
 const fileTypes = {
   '/':['web/index.html','text/html; charset=utf-8'],
+  '/locale.js':['web/locale.js','text/javascript; charset=utf-8'],
   '/reader.js':['web/reader.js','text/javascript; charset=utf-8'],
   '/app.js':['web/app.js','text/javascript; charset=utf-8'],
   '/site.css':['web/site.css','text/css; charset=utf-8'],

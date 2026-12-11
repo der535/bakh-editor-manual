@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
+  <meta name="description" data-i18n-content="Первые шаги и продвинутые уроки по редактору уровней BAKH." content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
   <meta name="color-scheme" content="dark">
   <title>BAKH · Мануал редактора (офлайн)</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; img-src 'self' file: blob: data:; media-src 'self' file: blob:; connect-src 'self';">
@@ -44,6 +44,9 @@ h3 { font-size: 1.0625rem; line-height: 1.4; }
 .skip { position: absolute; top: 8px; left: 8px; z-index: 6; transform: translateY(-150%); padding: 10px 16px; background: var(--bar); }
 .skip:focus { transform: none; }
 .top { position: sticky; top: 0; z-index: 5; background: var(--bar); border-bottom: 1px solid var(--line); }
+.top-nav { display: flex; flex: 1; justify-content: space-between; align-items: center; gap: 8px; }
+.language-switch { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 640px) { .top-nav { flex-basis: 100%; } }
 .top-inner, main { max-width: 54rem; margin-inline: auto; padding-inline: var(--gutter); }
 .top-inner { min-height: 48px; padding-block: 2px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
@@ -352,22 +355,285 @@ figcaption { margin-top: 4px; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
+  <a class="skip" href="#main" data-i18n="К содержанию">К содержанию</a>
   <header class="top" data-ai-id="manual-header">
     <div class="top-inner">
-      <a class="brand" href="#/">
-        <img class="mark" src="data:image/png;base64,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" width="24" height="24" alt="">
-        <span class="logo">BAKH</span><span class="brand-label">Все уроки</span>
-      </a>
+      <div class="top-nav">
+        <a class="brand" href="#/">
+          <img class="mark" src="data:image/png;base64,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" width="24" height="24" alt="">
+          <span class="logo">BAKH</span><span class="brand-label" data-i18n="Все уроки">Все уроки</span>
+        </a>
+        <button id="manual-language" type="button" class="button subtle language-switch" lang="en" hidden>English</button>
+      </div>
       <div id="actions" class="actions"></div>
     </div>
   </header>
   <main id="main" tabindex="-1" data-ai-id="manual-content">
-    <h1>Мануал BAKH</h1><p class="lead">Загружаются уроки…</p>
+    <h1 data-i18n="Мануал BAKH">Мануал BAKH</h1><p class="lead" data-i18n="Загружаются уроки…">Загружаются уроки…</p>
   </main>
   <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
   <noscript><p class="no-script">Включи JavaScript для просмотра уроков и загрузки медиа.</p></noscript>
+<script type="application/json" id="manual-en">{"sections":{"basics":{"title":{"source":"zes60j","text":"Getting started"}},"block-baaa8e05-32af-4e6c-97e4-73d81476a1c8":{"title":{"source":"w211al","text":"Editor mechanics"}},"rhythm":{"title":{"source":"bpjsfu","text":"Rhythm and animation"}}},"lessons":{"create-level":{"title":{"source":"xbk5wt","text":"Make your first level"},"steps":{"1k1nlfq":["Pick a track","Use a WAV, MP3, or OGG file at least 30 seconds long. A steady beat makes things easier. Try Cadillac by MORGENSHTERN and Eldzhey (not an ad. Or is it?)."],"145z7lq":["Fill in the form","1. Choose your music file.\n2. Enter the song title. The other fields are optional.\n3. Create the level."],"82peo6":["Save your level","Press Ctrl+S once the editor opens. To reopen the level later, click Edit on its card."]}},"navigation":{"title":{"source":"d7v35t","text":"Get around the editor"},"steps":{"24nvtq":["Find the three panels","1. The Scene shows the current frame.\n2. The timeline with your clips is at the bottom.\n3. The Inspector on the right shows settings for the selected object."],"19xudpi":["Move the playhead","Click the ruler above the tracks. The vertical line marks the current time."],"1s0e2ko":["Play the timeline","Press Space to start or stop the music and animation."],"3jaeez":["Pan the view","Move the cursor over the Scene or timeline and drag with the middle mouse button. You can also hold Alt and drag with the left mouse button."],"5dfc88":["Zoom in","In the Scene, scroll the mouse wheel. On the timeline, hold Alt and scroll to zoom in or out in time."],"1kqalgx":["Another way to zoom","This works on the timeline and in the keyframe panel.\n\nHold Ctrl+Alt and drag with the right mouse button."],"5kdoll":["Jump to an exact tick","In the time field next to Play, type 96 and press Enter."]}},"first-run":{"title":{"source":"uc2pil","text":"Your first object and how to save"},"steps":{"1lsh0c2":["Set the finish","1. Right-click the current time field and choose Level timing → Set finish here.\n2. The finish marker appears at the current tick. You can also drag it."],"3fjtym":["Set the music offset","MP3 files sometimes start with a short silence. Set a music offset to skip it.\n\n1. Move the playhead to where the music begins.\n2. Right-click the current time field and choose Level timing → Set music offset."],"1gkqkcq":["Set the BPM","The editor detects BPM (beats per minute) when you create a level. If it gets the tempo wrong, enter it yourself.\n\n1. Open Edit → Level settings.\n2. Enter the correct number in the BPM field."],"v4p7h3":["Create an object","Right-click the timeline and choose Create object → Square."],"17lv0rf":["Animate the square","Let's make the square move up. Follow the steps in the video."],"1cess8g":["Make a burst of squares","Here's what we did:\n1. Animated a square moving up from the center.\n2. Created a composition and placed its center at the camera's center so all the squares burst out from the same point as it rotates.\n3. Duplicated the composition and rotated each copy."],"1emhokz":["Save and leave","Press Esc, then choose Save and leave."]}},"lesson-e135d3aa-75ff-4907-b6b4-73aafd294f17":{"title":{"source":"15sd4vq","text":"Make a laser"},"steps":{"1jwtgs5":["Create a square","Right-click and choose Create object → Square."],"wibvn0":["Set up the laser","1. Clip duration: 384 ticks.\n2. Position: X = 0, Y = 0.\n3. Scale: X = 1, Y = 9.\n4. Pivot: X = 0, Y = -0.5.\n\nChanging the Pivot lets the laser scale from its bottom edge."],"18qoukk":["Set up the animation","1. Add keyframes at tick 288.\n2. At tick 0, set the values to zero.\n3. At the last active tick, set X = 0.\n\nAt this point, the laser opens slowly."],"bvd6it":["Speed up the animation","Move the keyframes so the laser opens faster. Pick a speed that feels right."],"4ntjf6":["Make a warning","1. Copy the laser.\n2. Remove its keyframes.\n3. Set its position.\n4. Choose a translucent red color."],"12a3haw":["Animate the warning color","Adjust the animation until it looks right to you."],"1ic4d3z":["Create a composition","First, add an insertion marker. When you place the composition, the laser should fire on the chosen tick, rather than start its warning there.\n\n1. Right-click the timeline ruler and choose Markers → Add insertion marker.\n2. Move the marker to the tick when the laser fires.\n3. Select all objects that belong in the composition.\n4. Right-click the selected clips and choose Create composition.\n5. Enter LAZER as the name.\n\nSet the composition’s Center position to X = 0, Y = -4.5 to line it up with the point where the laser appears. The white plus shows the center.\n\nCheck Move markers from selected range to bring the insertion marker into the composition. Then click Create."],"14nq3rs":["Place the lasers on the beat","The insertion marker makes it easy to put each laser on the right beat."],"1bg1ui8":["Try this next","Edit the composition to animate the laser color and add a collider so the player can hit the beam."]}},"lesson-22af160b-f9dc-42aa-a5b3-7c831735c561":{"title":{"source":"6ui4x5","text":"Work with keyframes"},"steps":{"7ri2x2":["Set the first keyframe","1. Select the square on the timeline.\n2. Put the playhead at the start of the clip.\n3. In the Inspector, open Transform → Position and click the button to the right of X. A diamond appears on that row. It stores the square's current X position."],"38cp0a":["Move the square","Move the playhead a little farther along, then drag the square by its red arrow. You can also type a different number into the X field."],"2p68vo":["Play it back","Move the playhead back to the first keyframe and press Space. The square moves from one position to the other.\n\nAdd a third keyframe with a different X value if you want the square to change direction."],"1u9woew":["Move the keyframes","Drag a diamond left or right. The value stays the same, but the square reaches that position earlier or later.\n\nIf you lose sight of the keyframes, press F."],"123q49x":["Open the curve editor","Click the curve icon to the left of Duration. In regular mode, all keyframes sit at the same height. The graph shows each keyframe's value: time runs left to right and values increase from bottom to top."],"nfufha":["Choose how values change","Select the middle point and press F7 to show its Bézier handle.\n\nF6, Linear: a straight line between keyframes.\nF7, Bézier: a smooth curve between values.\nF8, Hold: keeps the current value until the next keyframe, then changes it instantly."],"1gv0efy":["Adjust the handle","Drag the blue tip of the handle. The keyframe stays in place, but the curve changes. The steeper the line, the faster X changes."],"9kl00e":["Add vertical movement","Set keyframes on the Y row just as you did on X."],"1leyq5s":["Select the fields to show","Select the fields whose curves you want to see. Shift-click to add a field to your selection. Click an empty spot in the Inspector to clear it."],"umcwbm":["Move several Bézier handles","Select multiple keyframes, then hold Shift while dragging to move several handles at once."]}},"lesson-b7a0c056-7c68-4b8e-a11a-0c22edffac9f":{"title":{"source":"4bo7bq","text":"Work with compositions"},"steps":{"33wkjs":["What's a composition?","A composition is a reusable group of objects. Edit the original and all its instances update."],"5c2s6n":["Create a composition","Here's a square moving left from the center.\n\n1. Right-click the clip.\n2. Choose Composition → Create composition.\n3. Enter a name in the first field.\n4. Set the Center position. I'm making a bullet, so I set both axes to zero. The square will shoot out right from the center.\n5. Move markers from selected range brings timeline markers in the selected range into the composition. We don't have any yet, so the checkbox makes no difference this time."],"huonub":["Place and transform it","You can duplicate the composition and place copies around the scene. Rotate, scale, or animate it like any other object."],"12ppfov":["Edit the composition","My second square disappears before it reaches the edge of the camera. Let's make its timeline clip longer.\n\nDouble-click the composition to open it for editing."],"u9disg":["Edit in context or on its own","Double-clicking opens the composition in context. You can still see the rest of the level behind the objects you're editing.\n\nRight-click the composition to choose whether to edit it in context or on its own."],"1uwv00o":["Find all your compositions","Open the Composition tab next to Inspector in the right panel. It lists every composition you've made.\n\nRight-click a composition in the list to edit, rename, or delete it."],"uv8d13":["Work with the insertion marker","An insertion marker anchors the composition to a specific moment inside the clip, not to its start.\n\nFor the laser, we want the chosen tick to be when the beam hits the wall.\n\nFollow the video. In the creation window, set the center to the bottom of the laser: Y = -4.5. Now the center is where the beam starts, which makes copies easier to place. The camera is 9 units tall. Half of that is 4.5; the minus sign puts the point below the camera center at Y = 0.\n\nCheck Move markers from selected range to move the insertion marker into the composition."]}},"lesson-dad8e6a8-3c2f-4e13-afa9-5822c3e1f2f6":{"title":{"source":"gqrc21","text":"Work with colliders"},"steps":{"1t3h6mw":["Add a box collider","1. Select the object.\n2. Scroll to the bottom of the Inspector.\n3. Click Add component.\n4. Choose Physics.\n5. Choose Box collider."],"1xue518":["What the fields do","1. Size X and Y set the collider size.\n2. Offset X and Y move the collider relative to the object's center.\n3. Trigger lets the player pass through without a physical collision.\n4. Dangerous deals damage on contact.\n5. One Way Platform catches the player from above and lets them jump through from below.\n6. Carry Player moves a player who is standing on a moving collider.\n7. Transfer Boost passes momentum to the player when they stop touching the collider."],"12igvrc":["Circle collider","The settings are mostly the same as for a box. Radius sets the size of the circle."],"1ucaho4":["Polygon collider","Click Edit collider to change its shape. Drag points with the left mouse button, or click an edge to add a point. Right-click a point to remove it. Keep at least three points.\n\nEdge Collider limits collisions to the outline. It won't push the player out of the interior."]}},"lesson-4b1da44c-a51f-452f-9412-9cb24ab8570c":{"title":{"source":"11ddsge","text":"Work with sprites"},"steps":{"1snrqk":["Make an object that uses a sprite","1. Create an empty object.\n2. Add Sprite renderer.\n3. Click Set native size.\n\nThe square now uses a sprite instead of a procedural shape. A procedural shape keeps its edges sharp as you scale it. If you enlarge a sprite, you may see its pixels."],"13xusob":["Add your own image","Click the sprite field to open the gallery. Choose a built-in sprite or click Add sprite to import your own image."],"189d4jm":["Rename a sprite","Select the sprite and press F2."],"gk04yk":["Set up the image","Pixels per unit is how many image pixels fit in one scene unit. The preview shows how much space the sprite will take up after you click Set native size.\n\nFilter mode sets how the image is sampled. Point keeps hard pixel edges; Bilinear smooths them. Trilinear looks the same as Bilinear here."],"11jj43a":["Set the color","Click the color field and pick a tint.\n\nBlend mode controls how the sprite mixes with what's behind it. Try a few modes and compare them."]}},"lesson-77a6fe80-5e68-49a6-aac0-de29c3921ce7":{"title":{"source":"1p8lnk6","text":"Expressions"},"steps":{"ssgw1p":["What's an expression?","An expression is a formula that lets you drive a value automatically."],"tavyf":["Open the expression field","Alt-click the keyframe button with the left mouse button."],"ypbuq2":["Write your first expression","Type localTime in the field that opens.\n\nThe field now takes its value from the time elapsed since the start of the clip."],"6t99bt":["Make it move faster","If the panel closed when you deselected the object, click fx again.\n\nTo make the object move faster, multiply local time by 10: localTime*10."],"1njg3ad":["Make it sway","Replace the formula with sin(localTime).\n\nThe object now sways back and forth. For faster motion, multiply the input by 10: sin(localTime*10). To make the swings wider, multiply the result by 10: sin(localTime)*10."],"f0dc3c":["Use the field's original value","The object was swaying around zero. To make it sway around its original position, add value: value + sin(localTime)."],"yzzbdh":["Find the function reference","Click the question mark in the top-left corner to see the available functions and what they do."],"cs8hbq":["Use expressions in keyframes","Expressions work in keyframes too. Right-click the selected keyframe and choose Edit Value. Change the keyframe's value in the first tab, or enter an expression in the second."]}},"lesson-d87089e8-174c-4071-b5aa-07dc8652f3fd":{"title":{"source":"6e45lb","text":"Variables"},"steps":{"1r7glrr":["Why use variables?","The Variables tab holds shared level settings. For example, you can give several objects the same color and change them all from one place."],"izh2d6":["Start with a preset variable","1. Open the Variables tab.\n2. Click Add → Preset fields → Player Type.\n\nYou've added a field that lets you change how the player is controlled during the level."],"apljzx":["Animate the field","Animate variables the same way you animate ordinary Inspector fields."],"3xxdc8":["Check the result","Start Preview Play to see the result."],"7z7rct":["Add a vignette field","Presets include level effects as well as player settings. You can animate effects too."],"1vft0e9":["Drive an effect with an expression","Just like in the Inspector, you can add an expression to a field. The video uses sin(localTime*10)."],"jvsn30":["Use an expression in a keyframe","You can put an expression in a keyframe just like you can in the Inspector."],"6bg4g5":["Make your own variable","Create a custom field so you can use its value in other fields."],"jsy4dq":["Use a global variable for position","In the example, I created a square and entered global.Variable3 in its expression field.\n\nThe global prefix gives you access to global variables. Variable3 is the variable's name. You can rename it in the Variables tab."],"1yctbes":["Pin a field to the timeline","Pin an individual field to the timeline to keep it within reach."]}}}}</script>
 <script>
+'use strict';
+
+const uiEnglish = {
+  "К содержанию": "Skip to content",
+  "Все уроки": "All lessons",
+  "Мануал BAKH": "BAKH Manual",
+  "Загружаются уроки…": "Loading lessons…",
+  "BAKH · Мануал редактора": "BAKH · Editor manual",
+  "BAKH · Мануал редактора (офлайн)": "BAKH · Editor manual (offline)",
+  "Первые шаги и продвинутые уроки по редактору уровней BAKH.": "Beginner and advanced lessons for the BAKH level editor.",
+  "Начни с первого уровня. Дальше можно добавить препятствия, композиции и скрипты.": "Start with your first level. Then add obstacles, compositions, and scripts.",
+  "Уроки": "Lessons",
+  "Пока нет блоков.": "No sections yet.",
+  "Пока нет уроков.": "No lessons in this section yet.",
+  "Файл недоступен в этой версии.": "This attachment isn't available in this edition.",
+  "Открыть файл отдельно": "Open attachment in a new view",
+  "Уменьшить": "Zoom out",
+  "Увеличить": "Zoom in",
+  "Следующий урок: %1": "Next lesson: %1",
+  "Не удалось выполнить запрос (%1).": "The request failed (%1).",
+  "Редактирование урока": "Edit lesson",
+  "Новый урок": "New lesson",
+  "Редактор курса": "Manual editor",
+  "Настройки урока": "Lesson settings",
+  "Название урока": "Lesson title",
+  "Краткое описание": "Short description",
+  "Что получится в конце урока?": "What will the reader make in this lesson?",
+  "Блок": "Section",
+  "Место в блоке": "Position in section",
+  "Перед «%1»": "Before “%1”",
+  "В конце блока": "At the end of the section",
+  "Шаги урока": "Lesson steps",
+  "К каждому шагу можно прикрепить видео или изображение.": "You can attach a video or image to each step.",
+  "Шаг": "Step",
+  "Заголовок": "Heading",
+  "Что делать": "Instructions",
+  "Заменить файл": "Replace file",
+  "Загрузить файл": "Upload file",
+  "Заменить видео или изображение для шага %1": "Replace video or image for step %1",
+  "Загрузить видео или изображение для шага %1": "Upload a video or image for step %1",
+  "Обрезать GIF": "Trim GIF",
+  "Редактировать видео": "Edit video",
+  "Убрать файл": "Remove file",
+  "Вложение": "Attachment",
+  "Медиа готово": "Attachment ready",
+  "MP4, WebM, GIF, PNG, JPG или WebP. До %1 МиБ на файл.": "MP4, WebM, GIF, PNG, JPG, or WebP. Up to %1 MiB per file.",
+  "Подпись к файлу": "Attachment caption",
+  "Медиа шага": "Step attachment",
+  "Выше": "Move up",
+  "Ниже": "Move down",
+  "Удалить шаг": "Delete step",
+  "+ Добавить шаг": "+ Add step",
+  "Сохранить изменения": "Save changes",
+  "Сохранить и закрыть": "Save and close",
+  "Отмена": "Cancel",
+  "Отменить несохранённые правки в этом уроке?": "Discard unsaved changes to this lesson?",
+  "Можно создать не больше 60 блоков.": "You can create up to 60 sections.",
+  "Выбери PNG, JPG или WebP размером до 1 МиБ.": "Choose a PNG, JPG, or WebP file up to 1 MiB.",
+  "Не удалось открыть изображение. Попробуй другой файл.": "Couldn't open the image. Try a different file.",
+  "Редактирование блока": "Edit section",
+  "Новый блок": "New section",
+  "Название блока": "Section title",
+  "В конце каталога": "At the end of the catalog",
+  "Место в каталоге": "Position in the catalog",
+  "Заменить иконку": "Replace icon",
+  "Загрузить иконку": "Upload icon",
+  "Убрать иконку": "Remove icon",
+  "Иконка необязательна. PNG, JPG или WebP до 1 МиБ.": "An icon is optional. Use PNG, JPG, or WebP up to 1 MiB.",
+  "Сохранить блок": "Save section",
+  "Выбери непустой файл размером до %1 МиБ.": "Choose a non-empty file up to %1 MiB.",
+  "Этот формат не поддерживается.": "This file format isn't supported.",
+  "Загрузка файла…": "Uploading file…",
+  "Загрузка: %1%": "Uploading: %1%",
+  "Файл загружен. Сохрани урок, чтобы прикрепить его к шагу.": "Upload complete. Save the lesson to attach the file to this step.",
+  "Файл не загрузился. Попробуй ещё раз.": "The upload failed. Try again.",
+  "Загрузка прервалась. Попробуй ещё раз.": "The upload was interrupted. Try again.",
+  "Сохраняю урок…": "Saving lesson…",
+  "Урок сохранён.": "Lesson saved.",
+  "Действие отменено.": "Change undone.",
+  "Действие повторено.": "Change redone.",
+  "Удалить урок «%1»? Отмена: Ctrl+Z.": "Delete “%1”? Press Ctrl+Z to undo.",
+  "Урок удалён. Отменить: Ctrl+Z.": "Lesson deleted. Press Ctrl+Z to undo.",
+  "Удалить блок «%1»?%2 Отмена: Ctrl+Z.": "Delete the section “%1”?%2 Press Ctrl+Z to undo.",
+  " В этом блоке будет удалено уроков: %1.": " Lessons to be deleted: %1.",
+  "Блок удалён. Отменить: Ctrl+Z.": "Section deleted. Press Ctrl+Z to undo.",
+  "Введи название блока.": "Enter a section title.",
+  "Сохраняю блок…": "Saving section…",
+  "Блок сохранён.": "Section saved.",
+  "Сохраняю порядок…": "Saving order…",
+  "Перетащи блок выше или ниже": "Drag the section up or down",
+  "Редактировать блок": "Edit section",
+  "Редактировать блок «%1»": "Edit the section “%1”",
+  "Удалить блок": "Delete section",
+  "Порядок блоков сохранён.": "Section order saved.",
+  "Порядок уроков сохранён.": "Lesson order saved.",
+  "Урок перемещён в «%1».": "Lesson moved to “%1”.",
+  "Перетащи урок выше, ниже или в другой блок": "Drag the lesson up, down, or to another section",
+  "Удалить урок": "Delete lesson",
+  "Редактировать": "Edit",
+  "+ Новый урок": "+ New lesson",
+  "Сначала создай блок.": "Create a section first.",
+  "+ Новый блок": "+ New section",
+  "Экспорт в проект": "Export to project",
+  "Покинуть редактор без сохранения?": "Leave without saving?",
+  "Не удалось загрузить уроки.": "Couldn't load the lessons.",
+  "Попробовать ещё раз": "Try again",
+  "Здесь редактируется русский оригинал урока.": "This form edits the Russian source lesson.",
+  "Здесь редактируется название блока на русском.": "This form edits the Russian section title.",
+  "Недопустимое имя вложения: %1": "Invalid attachment name: %1",
+  "Не найдено подходящее вложение: %1": "No usable attachment found: %1",
+  "Для экспорта открой редактор в Chrome или Edge.": "Open the editor in Chrome or Edge to export.",
+  "Экспортирую уроки и вложения…": "Exporting lessons and attachments…",
+  "Готово. Выполни npm run build:manual, затем проверь изменения в Git.": "Export complete. Run npm run build:manual, then review the changes in Git.",
+  "Выбери корневую папку репозитория BAKH Manual.": "Select the root folder of the BAKH Manual repository.",
+  "Закрой другие вкладки со старым мануалом и обнови страницу.": "Close tabs with the older manual, then reload this page.",
+  "Браузер заблокировал локальное хранилище. Открой файл в обычном окне Chrome или Edge.": "The browser blocked local storage. Open this file in a regular Chrome or Edge window.",
+  "Локальное хранилище недоступно в этом браузере.": "Local storage isn't available in this browser.",
+  "Не удалось прочитать локальные данные.": "Couldn't read the saved manual.",
+  "Не удалось сохранить данные. Возможно, исчерпано место браузера.": "Couldn't save the changes. The browser may be out of storage.",
+  "Не удалось сохранить изменения в браузере.": "Couldn't save the changes in this browser.",
+  "Мануал изменён в другой вкладке. Скопируй правки и обнови страницу.": "The manual changed in another tab. Copy your edits and reload this page.",
+  "Не удалось сохранить вычитанный текст.": "Couldn't save the copy edits.",
+  "Эта операция недоступна офлайн.": "This operation isn't available offline.",
+  "Сохраняю файл в браузере…": "Saving the file in the browser…",
+  "Файл готов. Сохрани урок, чтобы прикрепить его к шагу.": "File ready. Save the lesson to attach it to this step.",
+  "Браузер не смог прочитать видео. Проверь файл и его кодек.": "The browser couldn't read the video. Check the file and its codec.",
+  "Видео не ответило за 15 секунд. Попробуй другой файл.": "The video didn't respond within 15 seconds. Try another file.",
+  "Воспроизведение прервалось. Попробуй ещё раз.": "Playback stopped unexpectedly. Try again.",
+  "Фрагмент слишком длинный для лимита %1 МиБ. Выбери более короткий.": "The clip is too long for the %1 MiB limit. Choose a shorter range.",
+  "Не удалось записать фрагмент.": "Couldn't record the clip.",
+  "Видео не записалось. Выбери более длинный фрагмент.": "No video was recorded. Choose a longer range.",
+  "GIF больше %1 МиБ. Выбери более короткий фрагмент.": "The GIF is over %1 MiB. Choose a shorter range.",
+  "Для редактирования видео нужен актуальный браузер.": "Use an up-to-date browser to edit video.",
+  "Не нашёл исходное видео. Прикрепи файл заново.": "Couldn't find the original video. Attach the file again.",
+  "Редактирование видео": "Edit video",
+  "Предпросмотр видео": "Video preview",
+  "М:СС": "M:SS",
+  "С плейхэда": "Use playhead",
+  "С плейхэда: %1": "Use playhead: %1",
+  "Начало": "Start",
+  "Конец": "End",
+  "Загружаю видео…": "Loading video…",
+  "Готовность фрагмента": "Clip progress",
+  "Смотреть фрагмент": "Preview clip",
+  "Обрезать видео": "Trim video",
+  "Обрезать видео · %1": "Trim video · %1",
+  "Сделать GIF": "Make GIF",
+  "Пауза": "Pause",
+  "Укажи начало и конец в формате М:СС, от 0:00 до %1.": "Enter start and end times in M:SS, between 0:00 and %1.",
+  "Фрагмент: %1. %2": "Clip: %1. %2",
+  "Запись видео недоступна в этом браузере. Можно сделать GIF.": "This browser can't record video. You can still make a GIF.",
+  "Для видео выбери не менее 0,1 с.": "Choose at least 0.1 seconds for a video.",
+  "GIF будет без звука.": "The GIF won't have audio.",
+  "Собираю GIF…": "Making GIF…",
+  "Записываю фрагмент. Это займёт примерно %1…": "Recording the clip. This will take about %1…",
+  "Результат больше %1 МиБ. Выбери более короткий фрагмент.": "The result is over %1 MiB. Choose a shorter range.",
+  "GIF готова.": "GIF ready.",
+  "Видео обрезано.": "Video trimmed.",
+  "%1 Сохрани урок, чтобы оставить результат.": "%1 Save the lesson to keep it.",
+  "Не удалось обработать видео.": "Couldn't process the video.",
+  "Браузер не записал MP4. Попробуй сохранить фрагмент в WebM.": "MP4 recording failed. Try saving the clip as WebM.",
+  "Не удалось определить длительность видео.": "Couldn't read the video duration.",
+  "Для обрезки GIF открой этот файл в актуальном Chrome или Edge.": "Open this file in an up-to-date Chrome or Edge to trim GIFs.",
+  "Обрезка GIF": "Trim GIF",
+  "Читаю GIF…": "Reading GIF…",
+  "Предпросмотр выбранного кадра": "Selected frame preview",
+  "Предпросмотр": "Preview",
+  "Не нашёл исходный файл. Для GIF из репозитория запусти npm run author.": "Couldn't find the original file. Run npm run author to edit GIFs from the repository.",
+  "В этой GIF только один кадр. Обрезать нечего.": "This GIF has only one frame. There's nothing to trim.",
+  "Кадр слишком большой для предпросмотра.": "The frame is too large to preview.",
+  "Браузер прочитал не все кадры. Попробуй другой GIF.": "The browser couldn't read every frame. Try a different GIF.",
+  "%1 с": "%1 s",
+  "Не удалось показать этот кадр.": "Couldn't display this frame.",
+  "Начало %1": "Start %1",
+  "Конец %1": "End %1",
+  "%1, кадр %2": "%1, frame %2",
+  "Останется %1 · Кадры %2–%3 из %4": "Keeping %1 · Frames %2–%3 of %4",
+  "Применить обрезку": "Apply trim",
+  "Сохраняю фрагмент…": "Saving the clip…",
+  "Собираю кадр %1 из %2…": "Building frame %1 of %2…",
+  "Фрагмент больше %1 МиБ. Выбери более короткий отрезок.": "The clip is over %1 MiB. Choose a shorter range.",
+  "Обрезка применена. Сохрани урок, чтобы оставить этот фрагмент.": "Trim applied. Save the lesson to keep the clip.",
+  "Не удалось сохранить GIF.": "Couldn't save the GIF.",
+  "Не удалось открыть GIF.": "Couldn't open the GIF."
+};
+const manualLanguageKey = 'bakh-manual-language';
+
+function chooseManualLanguage(saved,languages) {
+  if (saved==='ru' || saved==='en') return saved;
+  for (const language of languages) {
+    const base=String(language).toLowerCase().split(/[-_]/)[0];
+    if (base==='ru' || base==='en') return base;
+  }
+  return 'en';
+}
+function savedManualLanguage() {
+  try { return globalThis.localStorage?.getItem(manualLanguageKey); } catch { return null; }
+}
+let manualLanguage=chooseManualLanguage(savedManualLanguage(),globalThis.navigator?.languages?.length ?
+  globalThis.navigator.languages : [globalThis.navigator?.language]);
+
+function tr(source,...values) {
+  const localized=manualLanguage==='en' && Object.hasOwn(uiEnglish,source) ? uiEnglish[source] : source;
+  return values.length ? localized.replace(/%([1-9])/g,(_,n)=>values[Number(n)-1] ?? '') : localized;
+}
+function manualTextKey(parts) {
+  const text=JSON.stringify(parts);
+  let hash=0x811c9dc5;
+  for(let i=0;i<text.length;i++) hash=Math.imul(hash^text.charCodeAt(i),0x01000193);
+  return (hash>>>0).toString(36);
+}
+const localeDocument=globalThis.document;
+const sourcePageTitle=localeDocument?.title;
+const langButton=localeDocument?.getElementById?.('manual-language');
+const manualEnglish=JSON.parse(localeDocument?.getElementById?.('manual-en')?.textContent || '{}');
+
+// Project a translation for display only. Authors can still reorder and edit their original catalog.
+function localizeManual(manual, translations=manualEnglish, language=manualLanguage) {
+  if(language!=='en') return manual;
+  const translatedValue=(row,key,value='')=>row?.[key]?.source===manualTextKey([value]) ? row[key].text : value;
+  return {...manual,
+    sections:manual.sections.map(section=>({...section,title:translatedValue(translations.sections?.[section.id],'title',section.title)})),
+    lessons:manual.lessons.map(lesson=>{
+      const translation=translations.lessons?.[lesson.id];
+      if (!translation) return lesson;
+      return {...lesson,
+        title:translatedValue(translation,'title',lesson.title),
+        intro:translatedValue(translation,'intro',lesson.intro),
+        steps:lesson.steps.map(step=>{
+          const key=manualTextKey([step.title,step.body,step.media?.caption ?? '']);
+          const words=translation.steps?.[key];
+          if(!words) return step;
+          const [title,body,caption]=words;
+          return {...step,title,body,media:step.media ? {...step.media,caption:caption ?? step.media.caption} : step.media};
+        })
+      };
+    })
+  };
+}
+function updateManualLanguage() {
+  localeDocument.documentElement.lang=manualLanguage;
+  localeDocument.title=tr(sourcePageTitle);
+  for (const item of localeDocument.querySelectorAll('[data-i18n]')) item.textContent=tr(item.dataset.i18n);
+  for (const item of localeDocument.querySelectorAll('[data-i18n-content]')) item.content=tr(item.dataset.i18nContent);
+  langButton.textContent=manualLanguage==='ru' ? 'English' : 'Русский';
+  langButton.lang=manualLanguage==='ru' ? 'en' : 'ru';
+  langButton.setAttribute('aria-label',manualLanguage==='ru' ? 'Switch to English' : 'Переключить на русский');
+  langButton.hidden=false;
+}
+if(langButton){
+  updateManualLanguage();
+  langButton.addEventListener('click',()=>{
+    manualLanguage=manualLanguage==='ru' ? 'en' : 'ru';
+    try { globalThis.localStorage?.setItem(manualLanguageKey,manualLanguage); } catch {}
+    updateManualLanguage();
+    globalThis.dispatchEvent(new Event('bakh-language-change'));
+  });
+}
+
 'use strict';
 const q = (s) => document.querySelector(s);
 const create = (tag, cls, txt) => {
@@ -397,10 +663,10 @@ function sectionIcon(src) {
   return img;
 }
 function showHome({sections,lessons}) {
-  main.append(heading('Мануал BAKH', 'Начни с первого уровня. Дальше можно добавить препятствия, композиции и скрипты.'));
+  main.append(heading(tr('Мануал BAKH'), tr('Начни с первого уровня. Дальше можно добавить препятствия, композиции и скрипты.')));
   const catalog = create('nav');
-  catalog.setAttribute('aria-label','Уроки');
-  if (!sections.length) catalog.append(create('p','catalog-empty muted','Пока нет блоков.'));
+  catalog.setAttribute('aria-label',tr('Уроки'));
+  if (!sections.length) catalog.append(create('p','catalog-empty muted',tr('Пока нет блоков.')));
   for (const {id,title,icon} of sections) {
     const entries = lessons.filter((x)=>x.section===id);
     const group = create('section','catalog-section');
@@ -420,13 +686,13 @@ function showHome({sections,lessons}) {
       li.append(a); list.append(li);
     }
     group.append(head,list);
-    if (!entries.length) group.append(create('p','catalog-empty muted','Пока нет уроков.'));
+    if (!entries.length) group.append(create('p','catalog-empty muted',tr('Пока нет уроков.')));
     catalog.append(group);
   }
   main.append(catalog);
 }
 function mediaBlock(m, title, src) {
-  if (!src) return create('p','hint','Файл недоступен в этой версии.');
+  if (!src) return create('p','hint',tr('Файл недоступен в этой версии.'));
   const isVideo = m.type.startsWith('video/');
   const figure = create('figure','media');
   const media = create(isVideo?'video':'img');
@@ -440,7 +706,7 @@ function mediaBlock(m, title, src) {
   if (isVideo) figure.append(media);
   else imageZoom(figure,media,m.caption || title);
   if (caption) figure.append(caption);
-  media.addEventListener('error',()=>figure.insertBefore(link('Открыть файл отдельно',src,'media-link'),caption), { once:true });
+  media.addEventListener('error',()=>figure.insertBefore(link(tr('Открыть файл отдельно'),src,'media-link'),caption), { once:true });
   media.src = src;
   return figure;
 }
@@ -453,7 +719,7 @@ function imageZoom(figure, image, label) {
   const spacer = create('span','media-spacer');
   let animation;
   const sync = () => {
-    view.setAttribute('aria-label',(dialog.open ? 'Уменьшить' : 'Увеличить') + ': ' + label);
+    view.setAttribute('aria-label',(dialog.open ? tr('Уменьшить') : tr('Увеличить')) + ': ' + label);
     // The authoring UI manages disabled separately while saving or uploading.
     view.inert = !dialog.open && !image.naturalWidth;
   };
@@ -511,11 +777,12 @@ function showLesson(lesson, {sections,lessons}, mediaUrl) {
   main.append(order);
   const local = lessons.filter((x)=>x.section===lesson.section);
   const next = local[local.findIndex((x)=>x.id===lesson.id)+1];
-  if (next) main.append(link('Следующий урок: ' + next.title,lessonUrl(next.id),'next'));
+  if (next) main.append(link(tr('Следующий урок: %1',next.title),lessonUrl(next.id),'next'));
 }
 function renderReading(manual, current, mediaUrl) {
+  const shown=localizeManual(manual);
   main.replaceChildren();
-  if (current) showLesson(current,manual,mediaUrl); else showHome(manual);
+  if (current) showLesson(shown.lessons.find(lesson=>lesson.id===current.id),shown,mediaUrl); else showHome(shown);
   window.scrollTo(0,0);
 }
 q('.skip').addEventListener('click',(e)=>{e.preventDefault();main.focus();main.scrollIntoView();});
@@ -1485,21 +1752,21 @@ function closeGifTrim() { gifDialog?.close(); }
 async function openGifTrim(step, trigger) {
   if (busy || gifDialog?.open || step.media?.type !== 'image/gif') return;
   if (!globalThis.ImageDecoder || !globalThis.HTMLDialogElement?.prototype.showModal) {
-    status('Для обрезки GIF открой этот файл в актуальном Chrome или Edge.',true); return;
+    status(tr('Для обрезки GIF открой этот файл в актуальном Chrome или Edge.'),true); return;
   }
   const source = step.media;
   const dialog = create('dialog','gif-trim');
   gifDialog = dialog;
-  const title = create('h2',null,'Обрезка GIF');
+  const title = create('h2',null,tr('Обрезка GIF'));
   title.id = 'gif-trim-title';
   dialog.setAttribute('aria-labelledby',title.id);
-  const info = create('p','hint','Читаю GIF…');
+  const info = create('p','hint',tr('Читаю GIF…'));
   info.setAttribute('role','status');
   const frame = create('canvas','gif-preview');
-  frame.setAttribute('aria-label','Предпросмотр выбранного кадра');
+  frame.setAttribute('aria-label',tr('Предпросмотр выбранного кадра'));
   frame.hidden = true;
   const controls = create('div','gif-controls'), actionsRow = create('div','inline-actions');
-  const close = button('Отмена',()=>dialog.close(),'button subtle');
+  const close = button(tr('Отмена'),()=>dialog.close(),'button subtle');
   close.autofocus = true;
   actionsRow.append(close);
   dialog.append(title,frame,controls,info,actionsRow);
@@ -1508,7 +1775,7 @@ async function openGifTrim(step, trigger) {
   let decoder, timer, stripObserver, playRevision = 0, drawRevision = 0, saving = false, play;
   function stop() {
     ++playRevision; clearTimeout(timer);
-    if (play) play.textContent = 'Предпросмотр';
+    if (play) play.textContent = tr('Предпросмотр');
   }
   dialog.addEventListener('cancel',(event)=>{ if (saving) event.preventDefault(); });
   dialog.addEventListener('close',()=>{
@@ -1518,20 +1785,20 @@ async function openGifTrim(step, trigger) {
   },{once:true});
   try {
     const blob = await localMediaBlob(source.key);
-    if (!(blob instanceof Blob)) throw Error('Не нашёл исходный файл. Для GIF из репозитория запусти npm run author.');
+    if (!(blob instanceof Blob)) throw Error(tr('Не нашёл исходный файл. Для GIF из репозитория запусти npm run author.'));
     const bytes = new Uint8Array(await blob.arrayBuffer());
     if (!dialog.open) return;
     const gif = GIFTrimCore.readGif(bytes);
-    if (gif.frames.length < 2) throw Error('В этой GIF только один кадр. Обрезать нечего.');
-    if (gif.width * gif.height > 8300000) throw Error('Кадр слишком большой для предпросмотра.');
+    if (gif.frames.length < 2) throw Error(tr('В этой GIF только один кадр. Обрезать нечего.'));
+    if (gif.width * gif.height > 8300000) throw Error(tr('Кадр слишком большой для предпросмотра.'));
     decoder = new ImageDecoder({data:bytes,type:'image/gif',preferAnimation:true});
     await decoder.tracks.ready;
     if (!dialog.open) return;
-    if (decoder.tracks.selectedTrack.frameCount !== gif.frames.length) throw Error('Браузер прочитал не все кадры. Попробуй другой GIF.');
+    if (decoder.tracks.selectedTrack.frameCount !== gif.frames.length) throw Error(tr('Браузер прочитал не все кадры. Попробуй другой GIF.'));
     const offsets = [0];
     for (const f of gif.frames) offsets.push(offsets.at(-1)+f.previewDelay);
-    const time = new Intl.NumberFormat('ru',{minimumFractionDigits:2,maximumFractionDigits:2});
-    const fmt = (ms) => time.format(ms/1000)+' с';
+    const time = new Intl.NumberFormat(manualLanguage,{minimumFractionDigits:2,maximumFractionDigits:2});
+    const fmt = (ms) => tr('%1 с',time.format(ms/1000));
 
     let first = 0, last = gif.frames.length-1;
     const total = gif.frames.length;
@@ -1542,7 +1809,7 @@ async function openGifTrim(step, trigger) {
     strip.setAttribute('aria-hidden','true');
     const keep = create('div','gif-kept'), cutBefore = create('div','gif-cut gif-cut-before');
     const cutAfter = create('div','gif-cut gif-cut-after'), cursor = create('div','gif-cursor');
-    const start = grip('start','Начало'), end = grip('end','Конец');
+    const start = grip('start',tr('Начало')), end = grip('end',tr('Конец'));
     ruler.append(strip,cutBefore,cutAfter,keep,cursor,start,end);
     track.append(ruler);
     controls.append(times,track);
@@ -1641,7 +1908,7 @@ async function openGifTrim(step, trigger) {
         ruler.style.setProperty('--cursor',100*(index+.5)/total+'%');
         return true;
       } catch {
-        if (dialog.open && version===drawRevision) info.textContent = 'Не удалось показать этот кадр.';
+        if (dialog.open && version===drawRevision) info.textContent = tr('Не удалось показать этот кадр.');
         return false;
       } finally { image?.close(); }
     }
@@ -1650,16 +1917,16 @@ async function openGifTrim(step, trigger) {
       ruler.style.setProperty('--start',100*first/total+'%');
       ruler.style.setProperty('--end',100*(last+1)/total+'%');
       const startTime=fmt(offsets[first]), endTime=fmt(offsets[last+1]);
-      from.textContent='Начало '+startTime; to.textContent='Конец '+endTime;
+      from.textContent=tr('Начало %1',startTime); to.textContent=tr('Конец %1',endTime);
       start.setAttribute('aria-valuemin',0);
       start.setAttribute('aria-valuemax',last);
       start.setAttribute('aria-valuenow',first);
-      start.setAttribute('aria-valuetext',startTime+', кадр '+(first+1));
+      start.setAttribute('aria-valuetext',tr('%1, кадр %2',startTime,first+1));
       end.setAttribute('aria-valuemin',first+1);
       end.setAttribute('aria-valuemax',total);
       end.setAttribute('aria-valuenow',last+1);
-      end.setAttribute('aria-valuetext',endTime+', кадр '+(last+1));
-      info.textContent = 'Останется '+fmt(offsets[last+1]-offsets[first])+' · Кадры '+(first+1)+'–'+(last+1)+' из '+total;
+      end.setAttribute('aria-valuetext',tr('%1, кадр %2',endTime,last+1));
+      info.textContent = tr('Останется %1 · Кадры %2–%3 из %4',fmt(offsets[last+1]-offsets[first]),first+1,last+1,total);
       apply.disabled = first===0 && last===total-1;
     }
     function change(kind, value) {
@@ -1673,11 +1940,11 @@ async function openGifTrim(step, trigger) {
         paint(edge);
       }
     }
-    play = button('Предпросмотр',()=>{
-      if (play.textContent==='Пауза') { stop(); return; }
+    play = button(tr('Предпросмотр'),()=>{
+      if (play.textContent===tr('Пауза')) { stop(); return; }
       stop();
       const version = playRevision;
-      play.textContent = 'Пауза';
+      play.textContent = tr('Пауза');
       async function next(index) {
         if (version!==playRevision || !dialog.open) return;
         if (!await paint(index) || version!==playRevision) return;
@@ -1685,12 +1952,12 @@ async function openGifTrim(step, trigger) {
       }
       next(first);
     });
-    const apply = button('Применить обрезку',async ()=>{
+    const apply = button(tr('Применить обрезку'),async ()=>{
       if (saving || (first===0 && last===gif.frames.length-1)) return;
       stop(); ++drawRevision;
       saving=true; setBusy(true);
       for (const el of [start,end,play,close,apply]) el.disabled=true;
-      info.textContent='Сохраняю фрагмент…';
+      info.textContent=tr('Сохраняю фрагмент…');
       try {
         let output = GIFTrimCore.losslessGif(gif,first,last);
         if (!output) {
@@ -1700,7 +1967,7 @@ async function openGifTrim(step, trigger) {
           const target = gifenc.GIFEncoder();
           const transparent = gif.frames.some((f)=>f.transparent);
           for (let i=first;i<=last;i++) {
-            info.textContent='Собираю кадр '+(i-first+1)+' из '+(last-first+1)+'…';
+            info.textContent=tr('Собираю кадр %1 из %2…',i-first+1,last-first+1);
             await new Promise((resolve)=>setTimeout(resolve,0));
             const {image}=await decoder.decode({frameIndex:i});
             try {
@@ -1711,13 +1978,13 @@ async function openGifTrim(step, trigger) {
               target.writeFrame(index,canvas.width,canvas.height,{
                 palette,delay:gif.frames[i].delay,repeat:gif.repeat,transparent,transparentIndex:0,dispose:2
               });
-              if (target.bytesView().length > maxMedia) throw Error('Фрагмент больше '+maxMediaMiB+' МиБ. Выбери более короткий отрезок.');
+              if (target.bytesView().length > maxMedia) throw Error(tr('Фрагмент больше %1 МиБ. Выбери более короткий отрезок.',maxMediaMiB));
             } finally { image.close(); }
           }
           target.finish();
           output = new Blob([target.bytesView()],{type:'image/gif'});
         }
-        if (output.size > maxMedia) throw Error('Фрагмент больше '+maxMediaMiB+' МиБ. Выбери более короткий отрезок.');
+        if (output.size > maxMedia) throw Error(tr('Фрагмент больше %1 МиБ. Выбери более короткий отрезок.',maxMediaMiB));
         const key = crypto.randomUUID()+'.gif';
         await localPut('media',key,output);
         localMediaUrls.set(key,URL.createObjectURL(output));
@@ -1725,17 +1992,17 @@ async function openGifTrim(step, trigger) {
         const stepIndex = draft.steps.indexOf(step);
         dialog.close(); setBusy(false); render();
         main.querySelectorAll('.step-editor')[stepIndex]?.querySelector('.gif-trim-trigger')?.focus({preventScroll:true});
-        status('Обрезка применена. Сохрани урок, чтобы оставить этот фрагмент.');
+        status(tr('Обрезка применена. Сохрани урок, чтобы оставить этот фрагмент.'));
       } catch(error) {
         saving=false; setBusy(false);
         for (const el of [start,end,play,close,apply]) el.disabled=false;
-        info.textContent=error.message || 'Не удалось сохранить GIF.';
+        info.textContent=error.message || tr('Не удалось сохранить GIF.');
       }
     },'button primary');
     actionsRow.prepend(play,apply);
     update(); paint(first); fillStrip();
   } catch(error) {
-    if (dialog.open) info.textContent=error.message || 'Не удалось открыть GIF.';
+    if (dialog.open) info.textContent=error.message || tr('Не удалось открыть GIF.');
   }
 }
 
@@ -1782,8 +2049,8 @@ function waitVideoEvent(video,event,signal) {
       if (error) reject(error); else resolve();
     };
     const ready=()=>finish();
-    const fail=()=>finish(Error('Браузер не смог прочитать видео. Проверь файл и его кодек.'));
-    const cancel=()=>finish(guard.reason.name==='TimeoutError' ? Error('Видео не ответило за 15 секунд. Попробуй другой файл.') : guard.reason);
+    const fail=()=>finish(Error(tr('Браузер не смог прочитать видео. Проверь файл и его кодек.')));
+    const cancel=()=>finish(guard.reason.name==='TimeoutError' ? Error(tr('Видео не ответило за 15 секунд. Попробуй другой файл.')) : guard.reason);
     if (guard.aborted) {cancel();return;}
     if (video.error) {fail();return;}
     video.addEventListener(event,ready);
@@ -1803,7 +2070,7 @@ async function playEditorVideo(video,range,signal,report=()=>{}) {
   let lastTime=video.currentTime, lastMove=performance.now();
   while (!video.ended && video.currentTime<range.end) {
     signal.throwIfAborted();
-    if (video.error || performance.now()-lastMove>15000) throw Error('Воспроизведение прервалось. Попробуй ещё раз.');
+    if (video.error || performance.now()-lastMove>15000) throw Error(tr('Воспроизведение прервалось. Попробуй ещё раз.'));
     if (video.paused) return;
     report((video.currentTime-range.start)/range.length);
     await new Promise(resolve=>setTimeout(resolve,25));
@@ -1813,7 +2080,7 @@ async function playEditorVideo(video,range,signal,report=()=>{}) {
 async function encodeVideoClip(video,range,format,signal,report) {
   await seekEditorVideo(video,range.start,signal);
   const budget=maxMedia*8*.8/range.length;
-  if (budget<180000) throw Error('Фрагмент слишком длинный для лимита '+maxMediaMiB+' МиБ. Выбери более короткий.');
+  if (budget<180000) throw Error(tr('Фрагмент слишком длинный для лимита %1 МиБ. Выбери более короткий.',maxMediaMiB));
   const muted=video.muted;
   const stream=video.captureStream();
   let recorder;
@@ -1823,7 +2090,7 @@ async function encodeVideoClip(video,range,format,signal,report) {
     let data, failure;
     const stopped=new Promise(resolve=>{recorder.onstop=resolve;});
     recorder.ondataavailable=(event)=>{data=event.data;};
-    recorder.onerror=(event)=>{failure=event.error || Error('Не удалось записать фрагмент.');};
+    recorder.onerror=(event)=>{failure=event.error || Error(tr('Не удалось записать фрагмент.'));};
     video.muted=true;
     // Without a timeslice Chromium finalizes the duration and seek index.
     recorder.start();
@@ -1832,7 +2099,7 @@ async function encodeVideoClip(video,range,format,signal,report) {
     await stopped;
     signal.throwIfAborted();
     if (failure) throw failure;
-    if (!data?.size) throw Error('Видео не записалось. Выбери более длинный фрагмент.');
+    if (!data?.size) throw Error(tr('Видео не записалось. Выбери более длинный фрагмент.'));
     return data.slice(0,data.size,format.split(';')[0]);
   } finally {
     if (recorder && recorder.state!=='inactive') recorder.stop();
@@ -1854,7 +2121,7 @@ async function encodeVideoGif(video,range,signal,report) {
     const pixels=ctx.getImageData(0,0,frame.width,frame.height).data;
     const indexed=GIFTrimCore.indexedPixels(pixels,false,gifenc);
     encoder.writeFrame(indexed.index,frame.width,frame.height,{palette:indexed.palette,delay:frameTime.delay,repeat:0});
-    if (encoder.bytesView().length>maxMedia) throw Error('GIF больше '+maxMediaMiB+' МиБ. Выбери более короткий фрагмент.');
+    if (encoder.bytesView().length>maxMedia) throw Error(tr('GIF больше %1 МиБ. Выбери более короткий фрагмент.',maxMediaMiB));
     report((index+1)/frames.length);
   }
   encoder.finish();
@@ -1864,22 +2131,22 @@ async function encodeVideoGif(video,range,signal,report) {
 async function openVideoEditor(step,trigger) {
   if (busy || videoDialog?.open || !step.media?.type.startsWith('video/')) return;
   if (!globalThis.HTMLDialogElement?.prototype.showModal || !globalThis.AbortSignal?.any) {
-    status('Для редактирования видео нужен актуальный браузер.',true);return;
+    status(tr('Для редактирования видео нужен актуальный браузер.'),true);return;
   }
   const source=step.media, url=mediaUrl(source.key);
-  if (!url) {status('Не нашёл исходное видео. Прикрепи файл заново.',true);return;}
+  if (!url) {status(tr('Не нашёл исходное видео. Прикрепи файл заново.'),true);return;}
   const dialog=create('dialog','gif-trim video-editor');
-  const title=create('h2',null,'Редактирование видео');
+  const title=create('h2',null,tr('Редактирование видео'));
   title.id='video-editor-title'; dialog.setAttribute('aria-labelledby',title.id);
   const video=create('video','gif-preview');
   video.controls=true; video.playsInline=true; video.preload='auto';
-  video.setAttribute('aria-label','Предпросмотр видео');
+  video.setAttribute('aria-label',tr('Предпросмотр видео'));
   const fields=create('div','video-range');
   function timeField(key,name) {
     const field=create('div','field'), label=create('label','field-label',name);
     const controls=create('div','video-time-controls'), input=create('input');
     input.id='video-editor-'+key; label.htmlFor=input.id;
-    input.placeholder='М:СС'; input.spellcheck=false;
+    input.placeholder=tr('М:СС'); input.spellcheck=false;
     input.setAttribute('aria-describedby','video-editor-status');
     let shown='', exact=NaN;
     // Keep the original timestamp until the author edits the displayed value.
@@ -1887,11 +2154,11 @@ async function openVideoEditor(step,trigger) {
     function setTime(time) {
       exact=time; shown=input.value=formatVideoTime(time);
     }
-    const fromPlayhead=button('С плейхэда',()=>{
+    const fromPlayhead=button(tr('С плейхэда'),()=>{
       if (playback) stopPreview();
       setTime(video.currentTime); update();
     },'button video-playhead');
-    fromPlayhead.setAttribute('aria-label','С плейхэда: '+name.toLowerCase());
+    fromPlayhead.setAttribute('aria-label',tr('С плейхэда: %1',name.toLowerCase()));
     function commitTime(seek) {
       if (input.value===shown || !selection()) return;
       setTime(readTime());
@@ -1904,37 +2171,37 @@ async function openVideoEditor(step,trigger) {
     controls.append(input,fromPlayhead); field.append(label,controls); fields.append(field);
     return {input,fromPlayhead,readTime,setTime};
   }
-  const start=timeField('start','Начало'), end=timeField('end','Конец');
-  const info=create('p','hint','Загружаю видео…');
+  const start=timeField('start',tr('Начало')), end=timeField('end',tr('Конец'));
+  const info=create('p','hint',tr('Загружаю видео…'));
   info.id='video-editor-status'; info.setAttribute('role','status');
   const progress=create('progress');
-  progress.hidden=true;progress.max=1;progress.setAttribute('aria-label','Готовность фрагмента');
+  progress.hidden=true;progress.max=1;progress.setAttribute('aria-label',tr('Готовность фрагмента'));
   const buttons=create('div','inline-actions');
-  const preview=button('Смотреть фрагмент',showPreview), trim=button('Обрезать видео',()=>apply(false),'button primary');
-  const gif=button('Сделать GIF',()=>apply(true)), close=button('Отмена',()=>dialog.close(),'button subtle');
+  const preview=button(tr('Смотреть фрагмент'),showPreview), trim=button(tr('Обрезать видео'),()=>apply(false),'button primary');
+  const gif=button(tr('Сделать GIF'),()=>apply(true)), close=button(tr('Отмена'),()=>dialog.close(),'button subtle');
   const lifetime=new AbortController(), signal=lifetime.signal;
   let playback, duration=NaN, format, working=false, committing=false;
   const ext=()=>format?.startsWith('video/mp4') ? 'mp4' : 'webm';
   const selection=()=>videoSelection(duration,start.readTime(),end.readTime());
   function stopPreview() {
-    playback?.abort(); playback=null; video.pause(); preview.textContent='Смотреть фрагмент';
+    playback?.abort(); playback=null; video.pause(); preview.textContent=tr('Смотреть фрагмент');
   }
   function update() {
     const range=selection();
     for (const {input,fromPlayhead} of [start,end]) input.disabled=fromPlayhead.disabled=working || !Number.isFinite(duration);
     preview.disabled=gif.disabled=working || !range;
     trim.disabled=working || !format || !range || range.length<.1;
-    trim.textContent=format ? 'Обрезать видео · '+ext().toUpperCase() : 'Обрезать видео';
+    trim.textContent=format ? tr('Обрезать видео · %1',ext().toUpperCase()) : tr('Обрезать видео');
     if (!Number.isFinite(duration)) return;
-    info.textContent=!range ? 'Укажи начало и конец в формате М:СС, от 0:00 до '+formatVideoTime(duration)+'.' :
-      'Фрагмент: '+formatVideoTime(range.length)+'. '+(!format ? 'Запись видео недоступна в этом браузере. Можно сделать GIF.' :
-        range.length<.1 ? 'Для видео выбери не менее 0,1 с.' : 'GIF будет без звука.');
+    info.textContent=!range ? tr('Укажи начало и конец в формате М:СС, от 0:00 до %1.',formatVideoTime(duration)) :
+      tr('Фрагмент: %1. %2',formatVideoTime(range.length),!format ? tr('Запись видео недоступна в этом браузере. Можно сделать GIF.') :
+        range.length<.1 ? tr('Для видео выбери не менее 0,1 с.') : tr('GIF будет без звука.'));
   }
   async function showPreview() {
     if (playback) {stopPreview();return;}
     const range=selection(); if (!range || working) return;
     const playing=new AbortController();
-    playback=playing; preview.textContent='Пауза';
+    playback=playing; preview.textContent=tr('Пауза');
     try {
       await seekEditorVideo(video,range.start,playing.signal);
       await playEditorVideo(video,range,playing.signal);
@@ -1946,26 +2213,26 @@ async function openVideoEditor(step,trigger) {
     if (working || !range || (!asGif && trim.disabled)) return;
     stopPreview(); setBusy(true); working=true; video.controls=false; update();
     progress.value=0; progress.hidden=false;
-    info.textContent=asGif ? 'Собираю GIF…' : 'Записываю фрагмент. Это займёт примерно '+formatVideoTime(range.length)+'…';
+    info.textContent=asGif ? tr('Собираю GIF…') : tr('Записываю фрагмент. Это займёт примерно %1…',formatVideoTime(range.length));
     let message;
     try {
       const report=(value)=>{progress.value=value;};
       const result=asGif ? await encodeVideoGif(video,range,signal,report) : await encodeVideoClip(video,range,format,signal,report);
       signal.throwIfAborted();
-      if (result.size>maxMedia) throw Error('Результат больше '+maxMediaMiB+' МиБ. Выбери более короткий фрагмент.');
+      if (result.size>maxMedia) throw Error(tr('Результат больше %1 МиБ. Выбери более короткий фрагмент.',maxMediaMiB));
       const extension=asGif ? 'gif' : ext();
       const name=(source.name || 'Видео').replace(/\.(mp4|webm)$/i,'').slice(0,100)+'-фрагмент.'+extension;
-      committing=true; close.disabled=true; info.textContent='Сохраняю файл в браузере…';
+      committing=true; close.disabled=true; info.textContent=tr('Сохраняю файл в браузере…');
       await storeOfflineStepMedia(step,result,name,extension);
       const index=draft.steps.indexOf(step);
       dialog.close(); setBusy(false); render();
       main.querySelectorAll('.step-editor')[index]?.querySelector(asGif ? '.gif-trim-trigger' : '.video-editor-trigger')?.focus({preventScroll:true});
-      status((asGif ? 'GIF готова.' : 'Видео обрезано.')+' Сохрани урок, чтобы оставить результат.');
+      status(tr('%1 Сохрани урок, чтобы оставить результат.',asGif ? tr('GIF готова.') : tr('Видео обрезано.')));
     } catch(error) {
-      message=error.message || 'Не удалось обработать видео.';
+      message=error.message || tr('Не удалось обработать видео.');
       if (!asGif && format?.startsWith('video/mp4') && ['NotSupportedError','EncodingError'].includes(error.name)) {
         format=videoRecorderFormat('video/webm');
-        if (format) message='Браузер не записал MP4. Попробуй сохранить фрагмент в WebM.';
+        if (format) message=tr('Браузер не записал MP4. Попробуй сохранить фрагмент в WebM.');
       }
     } finally {
       setBusy(false); working=committing=false;
@@ -1995,7 +2262,7 @@ async function openVideoEditor(step,trigger) {
       await seekEditorVideo(video,1e6,signal);
       await seekEditorVideo(video,0,signal);
     }
-    if (!Number.isFinite(video.duration) || video.duration<=0 || !video.videoWidth) throw Error('Не удалось определить длительность видео.');
+    if (!Number.isFinite(video.duration) || video.duration<=0 || !video.videoWidth) throw Error(tr('Не удалось определить длительность видео.'));
     duration=video.duration;
     start.setTime(0); end.setTime(duration);
     if (typeof video.captureStream==='function') format=videoRecorderFormat(source.type);
@@ -2028,9 +2295,9 @@ function openLocalDb() {
         }
       };
       req.onsuccess=()=>resolve(req.result);
-      req.onblocked=()=>reject(new Error('Закрой другие вкладки со старым мануалом и обнови страницу.'));
-      req.onerror=()=>reject(new Error('Браузер заблокировал локальное хранилище. Открой файл в обычном окне Chrome или Edge.'));
-    } catch { reject(new Error('Локальное хранилище недоступно в этом браузере.')); }
+      req.onblocked=()=>reject(new Error(tr('Закрой другие вкладки со старым мануалом и обнови страницу.')));
+      req.onerror=()=>reject(new Error(tr('Браузер заблокировал локальное хранилище. Открой файл в обычном окне Chrome или Edge.')));
+    } catch { reject(new Error(tr('Локальное хранилище недоступно в этом браузере.'))); }
   });
   return localDbPromise;
 }
@@ -2039,7 +2306,7 @@ async function localGet(store,key) {
   return new Promise((resolve,reject)=>{
     const req=db.transaction(store,'readonly').objectStore(store).get(key);
     req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(new Error('Не удалось прочитать локальные данные.'));
+    req.onerror=()=>reject(new Error(tr('Не удалось прочитать локальные данные.')));
   });
 }
 async function localPut(store,key,value) {
@@ -2048,7 +2315,7 @@ async function localPut(store,key,value) {
     const tx=db.transaction(store,'readwrite');
     tx.objectStore(store).put(value,key);
     tx.oncomplete=()=>resolve();
-    tx.onerror=tx.onabort=()=>reject(new Error('Не удалось сохранить данные. Возможно, исчерпано место браузера.'));
+    tx.onerror=tx.onabort=()=>reject(new Error(tr('Не удалось сохранить данные. Возможно, исчерпано место браузера.')));
   });
 }
 async function localSave(input) {
@@ -2059,10 +2326,10 @@ async function localSave(input) {
     const storage=tx.objectStore('manual');
     const check=storage.get('current');
     let next;
-    let message='Не удалось сохранить изменения в браузере.';
+    let message=tr('Не удалось сохранить изменения в браузере.');
     check.onsuccess=()=>{
       if(input.revision!==(check.result?.revision ?? 'initial')) {
-        message='Мануал изменён в другой вкладке. Скопируй правки и обнови страницу.'; tx.abort(); return;
+        message=tr('Мануал изменён в другой вкладке. Скопируй правки и обнови страницу.'); tx.abort(); return;
       }
       next={revision:crypto.randomUUID(),sections:input.sections,lessons:input.lessons,history:input.history};
       storage.put(next,'current');
@@ -2113,7 +2380,7 @@ function applyLocalLessonCopyedit(db) {
     const tx = db.transaction('manual', 'readwrite');
     const store = tx.objectStore('manual');
     tx.oncomplete = () => resolve();
-    tx.onabort = () => reject(tx.error ?? Error('Не удалось сохранить вычитанный текст.'));
+    tx.onabort = () => reject(tx.error ?? Error(tr('Не удалось сохранить вычитанный текст.')));
     const applied = store.get(marker);
     applied.onsuccess = () => {
       if (applied.result) return;
@@ -2132,7 +2399,7 @@ function applyLocalLessonCopyedit(db) {
   });
 }
 async function localApi(url) {
-  if(url!=='/api/manual') throw Error('Эта операция недоступна офлайн.');
+  if(url!=='/api/manual') throw Error(tr('Эта операция недоступна офлайн.'));
   const db=await openLocalDb();
   await applyLocalLessonCopyedit(db);
   const data=await localGet('manual','current') ?? {revision:'initial',...structuredClone(LOCAL_SEED)};
@@ -2148,17 +2415,17 @@ async function storeOfflineStepMedia(step,blob,name,ext) {
 async function upload(file,step) {
   if (busy) return;
   if (file.size < 1 || file.size > maxMedia) {
-    status('Выбери непустой файл размером до '+maxMediaMiB+' МиБ.',true);return;
+    status(tr('Выбери непустой файл размером до %1 МиБ.',maxMediaMiB),true);return;
   }
   const inferred={mp4:'video/mp4',webm:'video/webm',gif:'image/gif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
   const ext=file.name.split('.').at(-1).toLowerCase();
   const type=inferred[ext];
-  if (!type) {status('Этот формат не поддерживается.',true);return;}
-  setBusy(true);status('Сохраняю файл в браузере…',false,true);
+  if (!type) {status(tr('Этот формат не поддерживается.'),true);return;}
+  setBusy(true);status(tr('Сохраняю файл в браузере…'),false,true);
   try {
     await storeOfflineStepMedia(step,file.slice(0,file.size,type),file.name,ext);
     setBusy(false);render();
-    status('Файл готов. Сохрани урок, чтобы прикрепить его к шагу.');
+    status(tr('Файл готов. Сохрани урок, чтобы прикрепить его к шагу.'));
   } catch(e) {setBusy(false);status(e.message,true);}
 }
 
@@ -2170,13 +2437,13 @@ async function writeProjectSnapshot(root,{sections,lessons},getBlob) {
   const refs=new Set(lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
   const pending=[];
   for (const key of refs) {
-    if (!/^[a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp)$/.test(key)) throw Error('Недопустимое имя вложения: '+key);
+    if (!/^[a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp)$/.test(key)) throw Error(tr('Недопустимое имя вложения: %1',key));
     try {
       const existing=await (await assets.getFileHandle(key)).getFile();
       if (existing.size>0 && existing.size<=100*1024*1024) continue;
     } catch (error) { if (error.name!=='NotFoundError') throw error; }
     const blob=await getBlob(key);
-    if (!(blob instanceof Blob) || !blob.size || blob.size>100*1024*1024) throw Error('Не найдено подходящее вложение: '+key);
+    if (!(blob instanceof Blob) || !blob.size || blob.size>100*1024*1024) throw Error(tr('Не найдено подходящее вложение: %1',key));
     pending.push([key,blob]);
   }
   async function write(file,value) {
@@ -2190,15 +2457,15 @@ async function writeProjectSnapshot(root,{sections,lessons},getBlob) {
 }
 async function exportForSite() {
   if (busy) return;
-  if (!globalThis.showDirectoryPicker) {status('Для экспорта открой редактор в Chrome или Edge.',true);return;}
+  if (!globalThis.showDirectoryPicker) {status(tr('Для экспорта открой редактор в Chrome или Edge.'),true);return;}
   setBusy(true);
   try {
     const root=await showDirectoryPicker({mode:'readwrite',id:'bakh-manual-project'});
-    status('Экспортирую уроки и вложения…',false,true);
+    status(tr('Экспортирую уроки и вложения…'),false,true);
     await writeProjectSnapshot(root,manual,localMediaBlob);
-    status('Готово. Выполни npm run build:manual, затем проверь изменения в Git.');
+    status(tr('Готово. Выполни npm run build:manual, затем проверь изменения в Git.'));
   } catch(error) {
-    if (error.name==='NotFoundError') status('Выбери корневую папку репозитория BAKH Manual.',true,true);
+    if (error.name==='NotFoundError') status(tr('Выбери корневую папку репозитория BAKH Manual.'),true,true);
     else if (error.name!=='AbortError') status(error.message,true,true);
   } finally {setBusy(false);}
 }
@@ -2254,18 +2521,18 @@ function field(name, value, onInput, spec = {}) {
   return label;
 }
 function showEditor(current) {
-  main.append(heading(current ? 'Редактирование урока' : 'Новый урок',null,'Редактор курса'));
+  main.append(heading(current ? tr('Редактирование урока') : tr('Новый урок'),manualLanguage==='en' ? tr('Здесь редактируется русский оригинал урока.') : null,tr('Редактор курса')));
   const form = create('form','author lesson-author');
   form.id='lesson-editor';
   const settings = create('section','lesson-settings');
-  const settingsTitle = create('h2',null,'Настройки урока');
+  const settingsTitle = create('h2',null,tr('Настройки урока'));
   settingsTitle.id='lesson-settings-heading';
   settings.setAttribute('aria-labelledby',settingsTitle.id);
   const settingsGrid = create('div','lesson-settings-grid');
   const details = create('div','lesson-fields');
   details.append(
-    field('Название урока',draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}),
-    field('Краткое описание',draft.intro,(v)=>{draft.intro=v;},{max:360,placeholder:'Что получится в конце урока?'})
+    field(tr('Название урока'),draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}),
+    field(tr('Краткое описание'),draft.intro,(v)=>{draft.intro=v;},{max:360,placeholder:tr('Что получится в конце урока?')})
   );
   const lbl = create('label','field');
   const select = create('select');
@@ -2273,18 +2540,18 @@ function showEditor(current) {
     const op = create('option',null,title); op.value=id; select.append(op);
   }
   select.value=draft.section;
-  lbl.append(create('span','field-label','Блок'),select);
+  lbl.append(create('span','field-label',tr('Блок')),select);
   const position=create('select');
   position.id='lesson-position';
   const positionLabel=create('label','field');
-  positionLabel.append(create('span','field-label','Место в блоке'),position);
+  positionLabel.append(create('span','field-label',tr('Место в блоке')),position);
   const fillPositions=()=>{
     position.replaceChildren();
     for (const lesson of manual.lessons) {
       if (lesson.section!==draft.section || lesson.id===draft.id) continue;
-      const op=create('option',null,'Перед «'+lesson.title+'»');op.value=lesson.id;position.append(op);
+      const op=create('option',null,tr('Перед «%1»',lesson.title));op.value=lesson.id;position.append(op);
     }
-    const last=create('option',null,'В конце блока');last.value='';position.append(last);
+    const last=create('option',null,tr('В конце блока'));last.value='';position.append(last);
     position.value=draft.beforeId;
   };
   select.addEventListener('change',()=>{
@@ -2301,11 +2568,11 @@ function showEditor(current) {
   settings.append(settingsTitle,settingsGrid);
 
   const steps = create('section','lesson-steps');
-  const stepsTitle = create('h2',null,'Шаги урока');
+  const stepsTitle = create('h2',null,tr('Шаги урока'));
   stepsTitle.id='lesson-steps-heading';
   steps.setAttribute('aria-labelledby',stepsTitle.id);
   const stepsHead = create('header');
-  stepsHead.append(stepsTitle,create('p','hint','К каждому шагу можно прикрепить видео или изображение.'));
+  stepsHead.append(stepsTitle,create('p','hint',tr('К каждому шагу можно прикрепить видео или изображение.')));
   const stepList = create('div','step-editor-list');
   steps.append(stepsHead,stepList);
   draft.steps.forEach((s,i)=>{
@@ -2313,33 +2580,33 @@ function showEditor(current) {
     const number = i+1;
     const stepHeading = create('h3','step-heading');
     stepHeading.id='edit-step-'+number;
-    stepHeading.append(create('span',null,'Шаг'),' ',create('span','step-number',String(number).padStart(2,'0')));
+    stepHeading.append(create('span',null,tr('Шаг')),' ',create('span','step-number',String(number).padStart(2,'0')));
     card.setAttribute('aria-labelledby',stepHeading.id);
     const copy = create('div','step-copy');
     copy.append(
-      field('Заголовок',s.title,(v)=>{s.title=v;},{multi:true,rows:2,required:true,id:'step-title-'+number,max:120}),
-      field('Что делать',s.body,(v)=>{s.body=v;},{multi:true,required:true,max:10000})
+      field(tr('Заголовок'),s.title,(v)=>{s.title=v;},{multi:true,rows:2,required:true,id:'step-title-'+number,max:120}),
+      field(tr('Что делать'),s.body,(v)=>{s.body=v;},{multi:true,required:true,max:10000})
     );
     const attachment = create('section','step-attachment');
     const tools = create('div','inline-actions');
-    const picker = create('label','button file-button',s.media ? 'Заменить файл' : 'Загрузить файл');
+    const picker = create('label','button file-button',s.media ? tr('Заменить файл') : tr('Загрузить файл'));
     const input = create('input');
     input.type='file'; input.accept='video/mp4,video/webm,image/gif,image/png,image/jpeg,image/webp,.mp4,.webm,.gif,.png,.jpg,.jpeg,.webp';
-    input.setAttribute('aria-label',(s.media ? 'Заменить' : 'Загрузить')+' видео или изображение для шага '+number);
+    input.setAttribute('aria-label',tr(s.media ? 'Заменить видео или изображение для шага %1' : 'Загрузить видео или изображение для шага %1',number));
     input.addEventListener('change',()=>{ if (input.files[0]) upload(input.files[0],s); });
     picker.append(input); tools.append(picker);
     if (s.media?.type==='image/gif' && typeof openGifTrim==='function') {
-      tools.append(button('Обрезать GIF',(e)=>openGifTrim(s,e.currentTarget),'button gif-trim-trigger'));
+      tools.append(button(tr('Обрезать GIF'),(e)=>openGifTrim(s,e.currentTarget),'button gif-trim-trigger'));
     }
     if (s.media?.type.startsWith('video/') && typeof openVideoEditor==='function') {
-      tools.append(button('Редактировать видео',(e)=>openVideoEditor(s,e.currentTarget),'button video-editor-trigger'));
+      tools.append(button(tr('Редактировать видео'),(e)=>openVideoEditor(s,e.currentTarget),'button video-editor-trigger'));
     }
-    if (s.media) tools.append(button('Убрать файл',()=>{s.media=null;render();},'button subtle'));
-    attachment.append(create('h4',null,'Вложение'),tools,
-      create('p','hint',s.media ? (s.media.name || 'Медиа готово') : 'MP4, WebM, GIF, PNG, JPG или WebP. До '+maxMediaMiB+'\u00a0МиБ на файл.'));
+    if (s.media) tools.append(button(tr('Убрать файл'),()=>{s.media=null;render();},'button subtle'));
+    attachment.append(create('h4',null,tr('Вложение')),tools,
+      create('p','hint',s.media ? (s.media.name || tr('Медиа готово')) : tr('MP4, WebM, GIF, PNG, JPG или WebP. До %1 МиБ на файл.',maxMediaMiB)));
     if (s.media) {
-      attachment.append(field('Подпись к файлу',s.caption,(v)=>{s.caption=v;},{max:280}),
-        mediaBlock({...s.media,caption:s.caption},s.title || 'Медиа шага',mediaUrl(s.media.key)));
+      attachment.append(field(tr('Подпись к файлу'),s.caption,(v)=>{s.caption=v;},{max:280}),
+        mediaBlock({...s.media,caption:s.caption},s.title || tr('Медиа шага'),mediaUrl(s.media.key)));
     }
     card.append(stepHeading,copy,attachment);
     if (draft.steps.length > 1) {
@@ -2348,30 +2615,30 @@ function showEditor(current) {
         [draft.steps[i],draft.steps[i+offset]]=[draft.steps[i+offset],draft.steps[i]];
         render(); q('#step-title-'+(number+offset))?.focus();
       };
-      if (i > 0) order.append(button('Выше',()=>move(-1),'button subtle'));
-      if (i < draft.steps.length-1) order.append(button('Ниже',()=>move(1),'button subtle'));
-      order.append(button('Удалить шаг',()=>{draft.steps.splice(i,1);render();},'button subtle danger'));
+      if (i > 0) order.append(button(tr('Выше'),()=>move(-1),'button subtle'));
+      if (i < draft.steps.length-1) order.append(button(tr('Ниже'),()=>move(1),'button subtle'));
+      order.append(button(tr('Удалить шаг'),()=>{draft.steps.splice(i,1);render();},'button subtle danger'));
       card.append(order);
     }
     stepList.append(card);
   });
-  if (draft.steps.length < 30) steps.append(button('+ Добавить шаг',()=>{
+  if (draft.steps.length < 30) steps.append(button(tr('+ Добавить шаг'),()=>{
     draft.steps.push({title:'',body:'',media:null,caption:''}); render();
     q('#step-title-'+draft.steps.length)?.focus();
   }));
   const saveChanges = () => {
-    const save=create('button','button primary','Сохранить изменения');
+    const save=create('button','button primary',tr('Сохранить изменения'));
     save.type='submit';
     return save;
   };
   const headerSave=saveChanges();
   headerSave.setAttribute('form',form.id);
   actions.append(headerSave);
-  const close=create('button','button','Сохранить и закрыть');
+  const close=create('button','button',tr('Сохранить и закрыть'));
   close.type='submit';
   const footer = create('footer','edit-footer');
-  footer.append(button('Отмена',()=>{
-    if (hasUnsavedLesson() && !confirm('Отменить несохранённые правки в этом уроке?')) return;
+  footer.append(button(tr('Отмена'),()=>{
+    if (hasUnsavedLesson() && !confirm(tr('Отменить несохранённые правки в этом уроке?'))) return;
     draft=null; render();
     actions.querySelector('button')?.focus();
   },'button subtle'),close,saveChanges());
@@ -2386,7 +2653,7 @@ function showEditor(current) {
 }
 function beginBlock(section) {
   if (busy) return;
-  if (!section && manual.sections.length>=60) {status('Можно создать не больше 60 блоков.',true);return;}
+  if (!section && manual.sections.length>=60) {status(tr('Можно создать не больше 60 блоков.'),true);return;}
   blockDraft=section ? {...section,beforeId:nextBlockId(section)} : {id:'block-'+crypto.randomUUID(),title:'',icon:null,beforeId:''};
   render();
   q('#block-title').focus();
@@ -2394,7 +2661,7 @@ function beginBlock(section) {
 async function loadBlockIcon(file) {
   if (busy) return;
   if (!/\.(png|jpe?g|webp)$/i.test(file.name) || file.size<1 || file.size>1024*1024) {
-    status('Выбери PNG, JPG или WebP размером до 1 МиБ.',true);return;
+    status(tr('Выбери PNG, JPG или WebP размером до 1 МиБ.'),true);return;
   }
   setBusy(true);
   let image;
@@ -2408,27 +2675,27 @@ async function loadBlockIcon(file) {
     canvas.getContext('2d').drawImage(image,(64-width)/2,(64-height)/2,width,height);
     blockDraft.icon=canvas.toDataURL('image/png');
     render(); q('#block-icon').focus(); status('');
-  } catch {status('Не удалось открыть изображение. Попробуй другой файл.',true);}
+  } catch {status(tr('Не удалось открыть изображение. Попробуй другой файл.'),true);}
   finally {image?.close();setBusy(false);}
 }
 function showBlockEditor() {
   const existing=manual.sections.find((s)=>s.id===blockDraft.id);
-  main.append(heading(existing ? 'Редактирование блока' : 'Новый блок'));
+  main.append(heading(existing ? tr('Редактирование блока') : tr('Новый блок'),manualLanguage==='en' ? tr('Здесь редактируется название блока на русском.') : null));
   const form=create('form','author');
-  form.append(field('Название блока',blockDraft.title,(v)=>{blockDraft.title=v;},{required:true,id:'block-title',max:100}));
+  form.append(field(tr('Название блока'),blockDraft.title,(v)=>{blockDraft.title=v;},{required:true,id:'block-title',max:100}));
   const position=create('select');
   position.id='block-position';
   for (const section of manual.sections) {
     if (section.id===blockDraft.id) continue;
-    const option=create('option',null,'Перед «'+section.title+'»');option.value=section.id;position.append(option);
+    const option=create('option',null,tr('Перед «%1»',section.title));option.value=section.id;position.append(option);
   }
-  const last=create('option',null,'В конце каталога');last.value='';position.append(last);
+  const last=create('option',null,tr('В конце каталога'));last.value='';position.append(last);
   position.value=blockDraft.beforeId;
   position.addEventListener('change',()=>{blockDraft.beforeId=position.value;});
-  const label=create('label','field');label.append(create('span','field-label','Место в каталоге'),position);form.append(label);
+  const label=create('label','field');label.append(create('span','field-label',tr('Место в каталоге')),position);form.append(label);
   const tools=create('div','inline-actions');
   if (blockDraft.icon) tools.append(sectionIcon(blockDraft.icon));
-  const picker=create('label','button file-button',blockDraft.icon ? 'Заменить иконку' : 'Загрузить иконку');
+  const picker=create('label','button file-button',blockDraft.icon ? tr('Заменить иконку') : tr('Загрузить иконку'));
   const input=create('input');
   input.id='block-icon'; input.type='file'; input.accept='image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp';
   input.addEventListener('change',()=>{
@@ -2437,11 +2704,11 @@ function showBlockEditor() {
     if (file) loadBlockIcon(file);
   });
   picker.append(input); tools.append(picker);
-  if (blockDraft.icon) tools.append(button('Убрать иконку',()=>{blockDraft.icon=null;render();q('#block-icon').focus();},'button subtle'));
-  form.append(tools,create('p','hint','Иконка необязательна. PNG, JPG или WebP до 1 МиБ.'));
+  if (blockDraft.icon) tools.append(button(tr('Убрать иконку'),()=>{blockDraft.icon=null;render();q('#block-icon').focus();},'button subtle'));
+  form.append(tools,create('p','hint',tr('Иконка необязательна. PNG, JPG или WebP до 1 МиБ.')));
   const footer=create('div','edit-footer');
-  const save=create('button','button primary','Сохранить блок');
-  save.type='submit'; footer.append(save,button('Отмена',()=>{blockDraft=null;render();main.focus();},'button subtle'));
+  const save=create('button','button primary',tr('Сохранить блок'));
+  save.type='submit'; footer.append(save,button(tr('Отмена'),()=>{blockDraft=null;render();main.focus();},'button subtle'));
   form.append(footer);
   form.addEventListener('submit',(e)=>{e.preventDefault();saveBlock();});
   main.append(form);
@@ -2461,7 +2728,7 @@ async function saveLesson(closeEditor) {
   const item={id:draft.id, title:draft.title, intro:draft.intro, section:draft.section,steps:draft.steps.map((s)=>({
     title:s.title,body:s.body,media:s.media ? {...s.media,caption:s.caption} : null
   }))};
-  setBusy(true); status('Сохраняю урок…',false,true);
+  setBusy(true); status(tr('Сохраняю урок…'),false,true);
   try {
     if (snapshot!==savedLessonDraft) await saveCatalog(placeLesson(item,draft.beforeId));
     const route=lessonUrl(item.id);
@@ -2475,10 +2742,10 @@ async function saveLesson(closeEditor) {
         // Give a new lesson its URL without firing hashchange and closing the form.
         history.pushState(null,'',route);
         lastRoute=location.hash;
-        main.querySelector('h1').textContent='Редактирование урока';
+        main.querySelector('h1').textContent=tr('Редактирование урока');
       }
     }
-    status('Урок сохранён.');
+    status(tr('Урок сохранён.'));
   } catch(e) {status(e.message,true,true);}
   finally {setBusy(false);}
 }
@@ -2529,7 +2796,7 @@ async function changeHistory(direction) {
     });
     setBusy(false);
     refreshCatalog();
-    status(direction==='undo' ? 'Действие отменено.' : 'Действие повторено.');
+    status(direction==='undo' ? tr('Действие отменено.') : tr('Действие повторено.'));
   } catch(e) {setBusy(false);status(e.message,true,true);}
 }
 async function removeFromCatalog(lessons,sections,message) {
@@ -2541,15 +2808,15 @@ async function removeFromCatalog(lessons,sections,message) {
   } catch(e) {setBusy(false);status(e.message,true,true);}
 }
 function deleteLesson(lesson) {
-  if (busy || !confirm('Удалить урок «'+lesson.title+'»? Отмена: Ctrl+Z.')) return;
-  return removeFromCatalog(manual.lessons.filter((item)=>item.id!==lesson.id),manual.sections,'Урок удалён. Отменить: Ctrl+Z.');
+  if (busy || !confirm(tr('Удалить урок «%1»? Отмена: Ctrl+Z.',lesson.title))) return;
+  return removeFromCatalog(manual.lessons.filter((item)=>item.id!==lesson.id),manual.sections,tr('Урок удалён. Отменить: Ctrl+Z.'));
 }
 function deleteBlock(section) {
   const lessons=manual.lessons.filter((lesson)=>lesson.section!==section.id);
   const count=manual.lessons.length-lessons.length;
-  const details=count ? ' В этом блоке будет удалено уроков: '+count+'.' : '';
-  if (busy || !confirm('Удалить блок «'+section.title+'»?'+details+' Отмена: Ctrl+Z.')) return;
-  return removeFromCatalog(lessons,manual.sections.filter((item)=>item.id!==section.id),'Блок удалён. Отменить: Ctrl+Z.');
+  const details=count ? tr(' В этом блоке будет удалено уроков: %1.',count) : '';
+  if (busy || !confirm(tr('Удалить блок «%1»?%2 Отмена: Ctrl+Z.',section.title,details))) return;
+  return removeFromCatalog(lessons,manual.sections.filter((item)=>item.id!==section.id),tr('Блок удалён. Отменить: Ctrl+Z.'));
 }
 function nextBlockId(section) {
   const index=manual.sections.findIndex((s)=>s.id===section.id);
@@ -2565,18 +2832,18 @@ async function saveBlock() {
   if (busy) return;
   const {beforeId,...section}=blockDraft;
   const item={...section,title:section.title.trim()};
-  if (!item.title) {status('Введи название блока.',true);q('#block-title').focus();return;}
-  setBusy(true);status('Сохраняю блок…',false,true);
+  if (!item.title) {status(tr('Введи название блока.'),true);q('#block-title').focus();return;}
+  setBusy(true);status(tr('Сохраняю блок…'),false,true);
   try {
     await saveCatalog(manual.lessons,placeBlock(item,beforeId));
     blockDraft=null; render();
     main.querySelector(`[data-section="${item.id}"] .catalog-head button`)?.focus();
-    status('Блок сохранён.');
+    status(tr('Блок сохранён.'));
   } catch(e) {status(e.message,true,true);}
   finally {setBusy(false);}
 }
 async function saveMove(lessons,sections,message) {
-  setBusy(true);status('Сохраняю порядок…',false,true);
+  setBusy(true);status(tr('Сохраняю порядок…'),false,true);
   try {
     await saveCatalog(lessons,sections);
     render(true);
@@ -2621,17 +2888,17 @@ function insertionTarget(e,node,key,itemId,nextId) {
 }
 function catalogDelete(label,item,onDelete) {
   const control=button('×',()=>onDelete(item),'button subtle danger catalog-delete');
-  control.title=label;
-  control.setAttribute('aria-label',label+' «'+item.title+'»');
+  control.title=tr(label);
+  control.setAttribute('aria-label',tr(label)+': '+item.title);
   return control;
 }
 function enableCatalogEditing() {
   for (const group of main.querySelectorAll('.catalog-section')) {
     const section=manual.sections.find((s)=>s.id===group.dataset.section);
     const head=group.querySelector('.catalog-head');
-    if (manual.sections.length>1) head.querySelector('h2').prepend(catalogGrip(section,'block','Перетащи блок выше или ниже',group));
-    const edit=button('Редактировать блок',()=>beginBlock(section),'button subtle');
-    edit.setAttribute('aria-label','Редактировать блок «'+section.title+'»');
+    if (manual.sections.length>1) head.querySelector('h2').prepend(catalogGrip(section,'block',tr('Перетащи блок выше или ниже'),group));
+    const edit=button(tr('Редактировать блок'),()=>beginBlock(section),'button subtle');
+    edit.setAttribute('aria-label',tr('Редактировать блок «%1»',section.title));
     const tools=create('div','catalog-head-actions');
     tools.append(edit,catalogDelete('Удалить блок',section,deleteBlock));
     head.append(tools);
@@ -2658,13 +2925,13 @@ function enableCatalogEditing() {
       e.preventDefault();
       const {item,kind}=catalogDrag;
       endCatalogDrag();
-      if (kind==='block') saveMove(manual.lessons,placeBlock(item,target.beforeId),'Порядок блоков сохранён.');
+      if (kind==='block') saveMove(manual.lessons,placeBlock(item,target.beforeId),tr('Порядок блоков сохранён.'));
       else saveMove(placeLesson({...item,section:section.id},target.beforeId),manual.sections,
-        item.section===section.id ? 'Порядок уроков сохранён.' : 'Урок перемещён в «'+section.title+'».');
+        item.section===section.id ? tr('Порядок уроков сохранён.') : tr('Урок перемещён в «%1».',section.title));
     });
     for (const row of group.querySelectorAll('[data-lesson]')) {
       const lesson=manual.lessons.find((item)=>item.id===row.dataset.lesson);
-      row.prepend(catalogGrip(lesson,'lesson','Перетащи урок выше, ниже или в другой блок',row));
+      row.prepend(catalogGrip(lesson,'lesson',tr('Перетащи урок выше, ниже или в другой блок'),row));
       row.append(catalogDelete('Удалить урок',lesson,deleteLesson));
     }
   }
@@ -2675,13 +2942,13 @@ function render(keepScroll=false) {
   const current=getLesson();
   if (draft) {main.replaceChildren();showEditor(current);return;}
   if (blockDraft) {main.replaceChildren();showBlockEditor();return;}
-  if (canEdit && current) actions.append(button('Редактировать',()=>begin(current)));
+  if (canEdit && current) actions.append(button(tr('Редактировать'),()=>begin(current)));
   if (canEdit && !current) {
-    const addLesson=button('+ Новый урок',()=>begin(null),'button primary');
+    const addLesson=button(tr('+ Новый урок'),()=>begin(null),'button primary');
     addLesson.dataset.needsBlock='';
-    if (!manual.sections.length) addLesson.title='Сначала создай блок.';
-    actions.append(addLesson,button('+ Новый блок',()=>beginBlock(null)));
-    if (typeof exportForSite==='function') actions.append(button('Экспорт в проект',exportForSite,'button subtle'));
+    if (!manual.sections.length) addLesson.title=tr('Сначала создай блок.');
+    actions.append(addLesson,button(tr('+ Новый блок'),()=>beginBlock(null)));
+    if (typeof exportForSite==='function') actions.append(button(tr('Экспорт в проект'),exportForSite,'button subtle'));
   }
   renderReading(manual,current,mediaUrl);
   if (canEdit && !current) enableCatalogEditing();
@@ -2690,7 +2957,7 @@ function render(keepScroll=false) {
 }
 function navigate() {
   if (!manual) return;
-  if ((hasUnsavedLesson() || blockDraft) && (busy || !confirm('Покинуть редактор без сохранения?'))) {
+  if ((hasUnsavedLesson() || blockDraft) && (busy || !confirm(tr('Покинуть редактор без сохранения?')))) {
     history.replaceState(null,'',lastRoute || home()); return;
   }
   if (typeof closeGifTrim==='function') closeGifTrim();
@@ -2699,6 +2966,12 @@ function navigate() {
   main.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',navigate);
+window.addEventListener('bakh-language-change',()=>{
+  if (!manual) return;
+  const top=window.scrollY;
+  render(true);
+  window.scrollTo(0,top);
+});
 window.addEventListener('keydown',(e)=>{
   if (!canEdit || busy || draft || blockDraft || e.defaultPrevented || e.altKey || !(e.ctrlKey || e.metaKey)) return;
   if (e.target.closest?.('input,textarea,select,[contenteditable],dialog')) return;
@@ -2719,8 +2992,8 @@ async function initialize() {
     if (typeof localSave==='function' && data.history) editHistory=data.history;
     lastRoute=location.hash; render();
   } catch(e) {
-    main.replaceChildren(heading('Мануал BAKH','Не удалось загрузить уроки.'));
-    main.append(button('Попробовать ещё раз',initialize));
+    main.replaceChildren(heading(tr('Мануал BAKH'),tr('Не удалось загрузить уроки.')));
+    main.append(button(tr('Попробовать ещё раз'),initialize));
   }
 }
 initialize();

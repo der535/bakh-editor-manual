@@ -23,9 +23,9 @@ function openLocalDb() {
         }
       };
       req.onsuccess=()=>resolve(req.result);
-      req.onblocked=()=>reject(new Error('Закрой другие вкладки со старым мануалом и обнови страницу.'));
-      req.onerror=()=>reject(new Error('Браузер заблокировал локальное хранилище. Открой файл в обычном окне Chrome или Edge.'));
-    } catch { reject(new Error('Локальное хранилище недоступно в этом браузере.')); }
+      req.onblocked=()=>reject(new Error(tr('Закрой другие вкладки со старым мануалом и обнови страницу.')));
+      req.onerror=()=>reject(new Error(tr('Браузер заблокировал локальное хранилище. Открой файл в обычном окне Chrome или Edge.')));
+    } catch { reject(new Error(tr('Локальное хранилище недоступно в этом браузере.'))); }
   });
   return localDbPromise;
 }
@@ -34,7 +34,7 @@ async function localGet(store,key) {
   return new Promise((resolve,reject)=>{
     const req=db.transaction(store,'readonly').objectStore(store).get(key);
     req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(new Error('Не удалось прочитать локальные данные.'));
+    req.onerror=()=>reject(new Error(tr('Не удалось прочитать локальные данные.')));
   });
 }
 async function localPut(store,key,value) {
@@ -43,7 +43,7 @@ async function localPut(store,key,value) {
     const tx=db.transaction(store,'readwrite');
     tx.objectStore(store).put(value,key);
     tx.oncomplete=()=>resolve();
-    tx.onerror=tx.onabort=()=>reject(new Error('Не удалось сохранить данные. Возможно, исчерпано место браузера.'));
+    tx.onerror=tx.onabort=()=>reject(new Error(tr('Не удалось сохранить данные. Возможно, исчерпано место браузера.')));
   });
 }
 async function localSave(input) {
@@ -54,10 +54,10 @@ async function localSave(input) {
     const storage=tx.objectStore('manual');
     const check=storage.get('current');
     let next;
-    let message='Не удалось сохранить изменения в браузере.';
+    let message=tr('Не удалось сохранить изменения в браузере.');
     check.onsuccess=()=>{
       if(input.revision!==(check.result?.revision ?? 'initial')) {
-        message='Мануал изменён в другой вкладке. Скопируй правки и обнови страницу.'; tx.abort(); return;
+        message=tr('Мануал изменён в другой вкладке. Скопируй правки и обнови страницу.'); tx.abort(); return;
       }
       next={revision:crypto.randomUUID(),sections:input.sections,lessons:input.lessons,history:input.history};
       storage.put(next,'current');
@@ -108,7 +108,7 @@ function applyLocalLessonCopyedit(db) {
     const tx = db.transaction('manual', 'readwrite');
     const store = tx.objectStore('manual');
     tx.oncomplete = () => resolve();
-    tx.onabort = () => reject(tx.error ?? Error('Не удалось сохранить вычитанный текст.'));
+    tx.onabort = () => reject(tx.error ?? Error(tr('Не удалось сохранить вычитанный текст.')));
     const applied = store.get(marker);
     applied.onsuccess = () => {
       if (applied.result) return;
@@ -127,7 +127,7 @@ function applyLocalLessonCopyedit(db) {
   });
 }
 async function localApi(url) {
-  if(url!=='/api/manual') throw Error('Эта операция недоступна офлайн.');
+  if(url!=='/api/manual') throw Error(tr('Эта операция недоступна офлайн.'));
   const db=await openLocalDb();
   await applyLocalLessonCopyedit(db);
   const data=await localGet('manual','current') ?? {revision:'initial',...structuredClone(LOCAL_SEED)};
@@ -143,16 +143,16 @@ async function storeOfflineStepMedia(step,blob,name,ext) {
 async function upload(file,step) {
   if (busy) return;
   if (file.size < 1 || file.size > maxMedia) {
-    status('Выбери непустой файл размером до '+maxMediaMiB+' МиБ.',true);return;
+    status(tr('Выбери непустой файл размером до %1 МиБ.',maxMediaMiB),true);return;
   }
   const inferred={mp4:'video/mp4',webm:'video/webm',gif:'image/gif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
   const ext=file.name.split('.').at(-1).toLowerCase();
   const type=inferred[ext];
-  if (!type) {status('Этот формат не поддерживается.',true);return;}
-  setBusy(true);status('Сохраняю файл в браузере…',false,true);
+  if (!type) {status(tr('Этот формат не поддерживается.'),true);return;}
+  setBusy(true);status(tr('Сохраняю файл в браузере…'),false,true);
   try {
     await storeOfflineStepMedia(step,file.slice(0,file.size,type),file.name,ext);
     setBusy(false);render();
-    status('Файл готов. Сохрани урок, чтобы прикрепить его к шагу.');
+    status(tr('Файл готов. Сохрани урок, чтобы прикрепить его к шагу.'));
   } catch(e) {setBusy(false);status(e.message,true);}
 }

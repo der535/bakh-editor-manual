@@ -12,6 +12,11 @@ for (const key of mediaKeys) {
   if (!file.isFile() || !file.size || file.size>100*1024*1024) throw Error('Пустое или слишком большое вложение: '+key);
 }
 const reader=await readFile('web/reader.js','utf8');
+const locale=await readFile('web/locale.js','utf8');
+const translations=JSON.parse(await readFile('content/manual.en.json','utf8'));
+const dictionary=locale.match(/const uiEnglish = (\{[\s\S]*?\n\});/)[1];
+const readerWords=Object.fromEntries(Object.entries(JSON.parse(dictionary)).filter(([key])=>reader.includes(key)||html.includes(key)));
+const readerLocale=locale.replace(dictionary,()=>JSON.stringify(readerWords));
 const dataSlot='__BAKH_PUBLIC_DATA__';
 const jsonForHtml=(value)=>JSON.stringify(value).replaceAll('<','\\u003c');
 const replace=(s,a,b)=>{
@@ -25,7 +30,8 @@ function shell(mediaPolicy){
     '<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n  <link rel="icon" href="'+markUrl+'" type="image/png">');
   markup=replace(markup,'src="/mark.png"','src="'+markUrl+'"');
   markup=replace(markup,'<link rel="stylesheet" href="/site.css">','<style>\n'+css+'\n</style>');
-  return replace(markup,/^  <script src="\/(?:reader|app)\.js" defer><\/script>\n/gm,'');
+  markup=replace(markup,/^  <script src="\/(?:locale|reader|app)\.js" defer><\/script>\n/gm,'');
+  return replace(markup,'</body>','<script type="application/json" id="manual-en">'+jsonForHtml(translations)+'</script>\n</body>');
 }
 function pack(markup,scripts){
   const packed=scripts.join('\n').replaceAll('</script','<\\/script');
@@ -38,10 +44,15 @@ function publishedTemplate(){
   markup=replace(markup,'для просмотра уроков и загрузки медиа.','для просмотра уроков.');
   markup=replace(markup,'</body>','<script type="application/json" id="published-data">'+dataSlot+'</script>\n</body>');
   // Both the starter site and browser exports run this reader without a write API.
-  return pack(markup,[reader,`
+  return pack(markup,[readerLocale,reader,`
 const published=JSON.parse(q('#published-data').textContent);
 const showPublished=()=>renderReading(published,findLesson(published.lessons),(key)=>published.media?.[key]);
 showPublished();
+window.addEventListener('bakh-language-change',()=>{
+  const top=window.scrollY;
+  showPublished();
+  window.scrollTo(0,top);
+});
 window.addEventListener('hashchange',()=>{
   showPublished();
   main.focus({preventScroll:true});
@@ -82,7 +93,7 @@ if (!pagesOnly) {
     await readFile('scripts/gif-editor.css','utf8')+'\n</style>');
   const markup=replace(withStyles,
     '<title>BAKH · Мануал редактора</title>','<title>BAKH · Мануал редактора (офлайн)</title>');
-  await writeFile('BAKH-Manual.html',pack(markup,[reader,
+  await writeFile('BAKH-Manual.html',pack(markup,[locale,reader,
     'const LOCAL_SEED = '+jsonForHtml(seed)+';',
     'const LOCAL_LESSON_COPYEDIT = '+jsonForHtml(JSON.parse(await readFile('content/local-proofreading-2026-12-11.json','utf8')))+';',
     await authorRuntime()

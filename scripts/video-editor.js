@@ -41,8 +41,8 @@ function waitVideoEvent(video,event,signal) {
       if (error) reject(error); else resolve();
     };
     const ready=()=>finish();
-    const fail=()=>finish(Error('Браузер не смог прочитать видео. Проверь файл и его кодек.'));
-    const cancel=()=>finish(guard.reason.name==='TimeoutError' ? Error('Видео не ответило за 15 секунд. Попробуй другой файл.') : guard.reason);
+    const fail=()=>finish(Error(tr('Браузер не смог прочитать видео. Проверь файл и его кодек.')));
+    const cancel=()=>finish(guard.reason.name==='TimeoutError' ? Error(tr('Видео не ответило за 15 секунд. Попробуй другой файл.')) : guard.reason);
     if (guard.aborted) {cancel();return;}
     if (video.error) {fail();return;}
     video.addEventListener(event,ready);
@@ -62,7 +62,7 @@ async function playEditorVideo(video,range,signal,report=()=>{}) {
   let lastTime=video.currentTime, lastMove=performance.now();
   while (!video.ended && video.currentTime<range.end) {
     signal.throwIfAborted();
-    if (video.error || performance.now()-lastMove>15000) throw Error('Воспроизведение прервалось. Попробуй ещё раз.');
+    if (video.error || performance.now()-lastMove>15000) throw Error(tr('Воспроизведение прервалось. Попробуй ещё раз.'));
     if (video.paused) return;
     report((video.currentTime-range.start)/range.length);
     await new Promise(resolve=>setTimeout(resolve,25));
@@ -72,7 +72,7 @@ async function playEditorVideo(video,range,signal,report=()=>{}) {
 async function encodeVideoClip(video,range,format,signal,report) {
   await seekEditorVideo(video,range.start,signal);
   const budget=maxMedia*8*.8/range.length;
-  if (budget<180000) throw Error('Фрагмент слишком длинный для лимита '+maxMediaMiB+' МиБ. Выбери более короткий.');
+  if (budget<180000) throw Error(tr('Фрагмент слишком длинный для лимита %1 МиБ. Выбери более короткий.',maxMediaMiB));
   const muted=video.muted;
   const stream=video.captureStream();
   let recorder;
@@ -82,7 +82,7 @@ async function encodeVideoClip(video,range,format,signal,report) {
     let data, failure;
     const stopped=new Promise(resolve=>{recorder.onstop=resolve;});
     recorder.ondataavailable=(event)=>{data=event.data;};
-    recorder.onerror=(event)=>{failure=event.error || Error('Не удалось записать фрагмент.');};
+    recorder.onerror=(event)=>{failure=event.error || Error(tr('Не удалось записать фрагмент.'));};
     video.muted=true;
     // Without a timeslice Chromium finalizes the duration and seek index.
     recorder.start();
@@ -91,7 +91,7 @@ async function encodeVideoClip(video,range,format,signal,report) {
     await stopped;
     signal.throwIfAborted();
     if (failure) throw failure;
-    if (!data?.size) throw Error('Видео не записалось. Выбери более длинный фрагмент.');
+    if (!data?.size) throw Error(tr('Видео не записалось. Выбери более длинный фрагмент.'));
     return data.slice(0,data.size,format.split(';')[0]);
   } finally {
     if (recorder && recorder.state!=='inactive') recorder.stop();
@@ -113,7 +113,7 @@ async function encodeVideoGif(video,range,signal,report) {
     const pixels=ctx.getImageData(0,0,frame.width,frame.height).data;
     const indexed=GIFTrimCore.indexedPixels(pixels,false,gifenc);
     encoder.writeFrame(indexed.index,frame.width,frame.height,{palette:indexed.palette,delay:frameTime.delay,repeat:0});
-    if (encoder.bytesView().length>maxMedia) throw Error('GIF больше '+maxMediaMiB+' МиБ. Выбери более короткий фрагмент.');
+    if (encoder.bytesView().length>maxMedia) throw Error(tr('GIF больше %1 МиБ. Выбери более короткий фрагмент.',maxMediaMiB));
     report((index+1)/frames.length);
   }
   encoder.finish();
@@ -123,22 +123,22 @@ async function encodeVideoGif(video,range,signal,report) {
 async function openVideoEditor(step,trigger) {
   if (busy || videoDialog?.open || !step.media?.type.startsWith('video/')) return;
   if (!globalThis.HTMLDialogElement?.prototype.showModal || !globalThis.AbortSignal?.any) {
-    status('Для редактирования видео нужен актуальный браузер.',true);return;
+    status(tr('Для редактирования видео нужен актуальный браузер.'),true);return;
   }
   const source=step.media, url=mediaUrl(source.key);
-  if (!url) {status('Не нашёл исходное видео. Прикрепи файл заново.',true);return;}
+  if (!url) {status(tr('Не нашёл исходное видео. Прикрепи файл заново.'),true);return;}
   const dialog=create('dialog','gif-trim video-editor');
-  const title=create('h2',null,'Редактирование видео');
+  const title=create('h2',null,tr('Редактирование видео'));
   title.id='video-editor-title'; dialog.setAttribute('aria-labelledby',title.id);
   const video=create('video','gif-preview');
   video.controls=true; video.playsInline=true; video.preload='auto';
-  video.setAttribute('aria-label','Предпросмотр видео');
+  video.setAttribute('aria-label',tr('Предпросмотр видео'));
   const fields=create('div','video-range');
   function timeField(key,name) {
     const field=create('div','field'), label=create('label','field-label',name);
     const controls=create('div','video-time-controls'), input=create('input');
     input.id='video-editor-'+key; label.htmlFor=input.id;
-    input.placeholder='М:СС'; input.spellcheck=false;
+    input.placeholder=tr('М:СС'); input.spellcheck=false;
     input.setAttribute('aria-describedby','video-editor-status');
     let shown='', exact=NaN;
     // Keep the original timestamp until the author edits the displayed value.
@@ -146,11 +146,11 @@ async function openVideoEditor(step,trigger) {
     function setTime(time) {
       exact=time; shown=input.value=formatVideoTime(time);
     }
-    const fromPlayhead=button('С плейхэда',()=>{
+    const fromPlayhead=button(tr('С плейхэда'),()=>{
       if (playback) stopPreview();
       setTime(video.currentTime); update();
     },'button video-playhead');
-    fromPlayhead.setAttribute('aria-label','С плейхэда: '+name.toLowerCase());
+    fromPlayhead.setAttribute('aria-label',tr('С плейхэда: %1',name.toLowerCase()));
     function commitTime(seek) {
       if (input.value===shown || !selection()) return;
       setTime(readTime());
@@ -163,37 +163,37 @@ async function openVideoEditor(step,trigger) {
     controls.append(input,fromPlayhead); field.append(label,controls); fields.append(field);
     return {input,fromPlayhead,readTime,setTime};
   }
-  const start=timeField('start','Начало'), end=timeField('end','Конец');
-  const info=create('p','hint','Загружаю видео…');
+  const start=timeField('start',tr('Начало')), end=timeField('end',tr('Конец'));
+  const info=create('p','hint',tr('Загружаю видео…'));
   info.id='video-editor-status'; info.setAttribute('role','status');
   const progress=create('progress');
-  progress.hidden=true;progress.max=1;progress.setAttribute('aria-label','Готовность фрагмента');
+  progress.hidden=true;progress.max=1;progress.setAttribute('aria-label',tr('Готовность фрагмента'));
   const buttons=create('div','inline-actions');
-  const preview=button('Смотреть фрагмент',showPreview), trim=button('Обрезать видео',()=>apply(false),'button primary');
-  const gif=button('Сделать GIF',()=>apply(true)), close=button('Отмена',()=>dialog.close(),'button subtle');
+  const preview=button(tr('Смотреть фрагмент'),showPreview), trim=button(tr('Обрезать видео'),()=>apply(false),'button primary');
+  const gif=button(tr('Сделать GIF'),()=>apply(true)), close=button(tr('Отмена'),()=>dialog.close(),'button subtle');
   const lifetime=new AbortController(), signal=lifetime.signal;
   let playback, duration=NaN, format, working=false, committing=false;
   const ext=()=>format?.startsWith('video/mp4') ? 'mp4' : 'webm';
   const selection=()=>videoSelection(duration,start.readTime(),end.readTime());
   function stopPreview() {
-    playback?.abort(); playback=null; video.pause(); preview.textContent='Смотреть фрагмент';
+    playback?.abort(); playback=null; video.pause(); preview.textContent=tr('Смотреть фрагмент');
   }
   function update() {
     const range=selection();
     for (const {input,fromPlayhead} of [start,end]) input.disabled=fromPlayhead.disabled=working || !Number.isFinite(duration);
     preview.disabled=gif.disabled=working || !range;
     trim.disabled=working || !format || !range || range.length<.1;
-    trim.textContent=format ? 'Обрезать видео · '+ext().toUpperCase() : 'Обрезать видео';
+    trim.textContent=format ? tr('Обрезать видео · %1',ext().toUpperCase()) : tr('Обрезать видео');
     if (!Number.isFinite(duration)) return;
-    info.textContent=!range ? 'Укажи начало и конец в формате М:СС, от 0:00 до '+formatVideoTime(duration)+'.' :
-      'Фрагмент: '+formatVideoTime(range.length)+'. '+(!format ? 'Запись видео недоступна в этом браузере. Можно сделать GIF.' :
-        range.length<.1 ? 'Для видео выбери не менее 0,1 с.' : 'GIF будет без звука.');
+    info.textContent=!range ? tr('Укажи начало и конец в формате М:СС, от 0:00 до %1.',formatVideoTime(duration)) :
+      tr('Фрагмент: %1. %2',formatVideoTime(range.length),!format ? tr('Запись видео недоступна в этом браузере. Можно сделать GIF.') :
+        range.length<.1 ? tr('Для видео выбери не менее 0,1 с.') : tr('GIF будет без звука.'));
   }
   async function showPreview() {
     if (playback) {stopPreview();return;}
     const range=selection(); if (!range || working) return;
     const playing=new AbortController();
-    playback=playing; preview.textContent='Пауза';
+    playback=playing; preview.textContent=tr('Пауза');
     try {
       await seekEditorVideo(video,range.start,playing.signal);
       await playEditorVideo(video,range,playing.signal);
@@ -205,26 +205,26 @@ async function openVideoEditor(step,trigger) {
     if (working || !range || (!asGif && trim.disabled)) return;
     stopPreview(); setBusy(true); working=true; video.controls=false; update();
     progress.value=0; progress.hidden=false;
-    info.textContent=asGif ? 'Собираю GIF…' : 'Записываю фрагмент. Это займёт примерно '+formatVideoTime(range.length)+'…';
+    info.textContent=asGif ? tr('Собираю GIF…') : tr('Записываю фрагмент. Это займёт примерно %1…',formatVideoTime(range.length));
     let message;
     try {
       const report=(value)=>{progress.value=value;};
       const result=asGif ? await encodeVideoGif(video,range,signal,report) : await encodeVideoClip(video,range,format,signal,report);
       signal.throwIfAborted();
-      if (result.size>maxMedia) throw Error('Результат больше '+maxMediaMiB+' МиБ. Выбери более короткий фрагмент.');
+      if (result.size>maxMedia) throw Error(tr('Результат больше %1 МиБ. Выбери более короткий фрагмент.',maxMediaMiB));
       const extension=asGif ? 'gif' : ext();
       const name=(source.name || 'Видео').replace(/\.(mp4|webm)$/i,'').slice(0,100)+'-фрагмент.'+extension;
-      committing=true; close.disabled=true; info.textContent='Сохраняю файл в браузере…';
+      committing=true; close.disabled=true; info.textContent=tr('Сохраняю файл в браузере…');
       await storeOfflineStepMedia(step,result,name,extension);
       const index=draft.steps.indexOf(step);
       dialog.close(); setBusy(false); render();
       main.querySelectorAll('.step-editor')[index]?.querySelector(asGif ? '.gif-trim-trigger' : '.video-editor-trigger')?.focus({preventScroll:true});
-      status((asGif ? 'GIF готова.' : 'Видео обрезано.')+' Сохрани урок, чтобы оставить результат.');
+      status(tr('%1 Сохрани урок, чтобы оставить результат.',asGif ? tr('GIF готова.') : tr('Видео обрезано.')));
     } catch(error) {
-      message=error.message || 'Не удалось обработать видео.';
+      message=error.message || tr('Не удалось обработать видео.');
       if (!asGif && format?.startsWith('video/mp4') && ['NotSupportedError','EncodingError'].includes(error.name)) {
         format=videoRecorderFormat('video/webm');
-        if (format) message='Браузер не записал MP4. Попробуй сохранить фрагмент в WebM.';
+        if (format) message=tr('Браузер не записал MP4. Попробуй сохранить фрагмент в WebM.');
       }
     } finally {
       setBusy(false); working=committing=false;
@@ -254,7 +254,7 @@ async function openVideoEditor(step,trigger) {
       await seekEditorVideo(video,1e6,signal);
       await seekEditorVideo(video,0,signal);
     }
-    if (!Number.isFinite(video.duration) || video.duration<=0 || !video.videoWidth) throw Error('Не удалось определить длительность видео.');
+    if (!Number.isFinite(video.duration) || video.duration<=0 || !video.videoWidth) throw Error(tr('Не удалось определить длительность видео.'));
     duration=video.duration;
     start.setTime(0); end.setTime(duration);
     if (typeof video.captureStream==='function') format=videoRecorderFormat(source.type);

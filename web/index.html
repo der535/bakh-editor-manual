@@ -3,27 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
+  <meta name="description" data-i18n-content="Первые шаги и продвинутые уроки по редактору уровней BAKH." content="Первые шаги и продвинутые уроки по редактору уровней BAKH.">
   <meta name="color-scheme" content="dark">
   <title>BAKH · Мануал редактора</title>
   <link rel="icon" href="/mark.png" type="image/png">
   <link rel="stylesheet" href="/site.css">
+  <script src="/locale.js" defer></script>
   <script src="/reader.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
+  <a class="skip" href="#main" data-i18n="К содержанию">К содержанию</a>
   <header class="top" data-ai-id="manual-header">
     <div class="top-inner">
-      <a class="brand" href="#/">
-        <img class="mark" src="/mark.png" width="24" height="24" alt="">
-        <span class="logo">BAKH</span><span class="brand-label">Все уроки</span>
-      </a>
+      <div class="top-nav">
+        <a class="brand" href="#/">
+          <img class="mark" src="/mark.png" width="24" height="24" alt="">
+          <span class="logo">BAKH</span><span class="brand-label" data-i18n="Все уроки">Все уроки</span>
+        </a>
+        <button id="manual-language" type="button" class="button subtle language-switch" lang="en" hidden>English</button>
+      </div>
       <div id="actions" class="actions"></div>
     </div>
   </header>
   <main id="main" tabindex="-1" data-ai-id="manual-content">
-    <h1>Мануал BAKH</h1><p class="lead">Загружаются уроки…</p>
+    <h1 data-i18n="Мануал BAKH">Мануал BAKH</h1><p class="lead" data-i18n="Загружаются уроки…">Загружаются уроки…</p>
   </main>
   <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
   <noscript><p class="no-script">Включи JavaScript для просмотра уроков и загрузки медиа.</p></noscript>

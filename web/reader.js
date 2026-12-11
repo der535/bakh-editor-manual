@@ -27,10 +27,10 @@ function sectionIcon(src) {
   return img;
 }
 function showHome({sections,lessons}) {
-  main.append(heading('Мануал BAKH', 'Начни с первого уровня. Дальше можно добавить препятствия, композиции и скрипты.'));
+  main.append(heading(tr('Мануал BAKH'), tr('Начни с первого уровня. Дальше можно добавить препятствия, композиции и скрипты.')));
   const catalog = create('nav');
-  catalog.setAttribute('aria-label','Уроки');
-  if (!sections.length) catalog.append(create('p','catalog-empty muted','Пока нет блоков.'));
+  catalog.setAttribute('aria-label',tr('Уроки'));
+  if (!sections.length) catalog.append(create('p','catalog-empty muted',tr('Пока нет блоков.')));
   for (const {id,title,icon} of sections) {
     const entries = lessons.filter((x)=>x.section===id);
     const group = create('section','catalog-section');
@@ -50,13 +50,13 @@ function showHome({sections,lessons}) {
       li.append(a); list.append(li);
     }
     group.append(head,list);
-    if (!entries.length) group.append(create('p','catalog-empty muted','Пока нет уроков.'));
+    if (!entries.length) group.append(create('p','catalog-empty muted',tr('Пока нет уроков.')));
     catalog.append(group);
   }
   main.append(catalog);
 }
 function mediaBlock(m, title, src) {
-  if (!src) return create('p','hint','Файл недоступен в этой версии.');
+  if (!src) return create('p','hint',tr('Файл недоступен в этой версии.'));
   const isVideo = m.type.startsWith('video/');
   const figure = create('figure','media');
   const media = create(isVideo?'video':'img');
@@ -70,7 +70,7 @@ function mediaBlock(m, title, src) {
   if (isVideo) figure.append(media);
   else imageZoom(figure,media,m.caption || title);
   if (caption) figure.append(caption);
-  media.addEventListener('error',()=>figure.insertBefore(link('Открыть файл отдельно',src,'media-link'),caption), { once:true });
+  media.addEventListener('error',()=>figure.insertBefore(link(tr('Открыть файл отдельно'),src,'media-link'),caption), { once:true });
   media.src = src;
   return figure;
 }
@@ -83,7 +83,7 @@ function imageZoom(figure, image, label) {
   const spacer = create('span','media-spacer');
   let animation;
   const sync = () => {
-    view.setAttribute('aria-label',(dialog.open ? 'Уменьшить' : 'Увеличить') + ': ' + label);
+    view.setAttribute('aria-label',(dialog.open ? tr('Уменьшить') : tr('Увеличить')) + ': ' + label);
     // The authoring UI manages disabled separately while saving or uploading.
     view.inert = !dialog.open && !image.naturalWidth;
   };
@@ -141,11 +141,12 @@ function showLesson(lesson, {sections,lessons}, mediaUrl) {
   main.append(order);
   const local = lessons.filter((x)=>x.section===lesson.section);
   const next = local[local.findIndex((x)=>x.id===lesson.id)+1];
-  if (next) main.append(link('Следующий урок: ' + next.title,lessonUrl(next.id),'next'));
+  if (next) main.append(link(tr('Следующий урок: %1',next.title),lessonUrl(next.id),'next'));
 }
 function renderReading(manual, current, mediaUrl) {
+  const shown=localizeManual(manual);
   main.replaceChildren();
-  if (current) showLesson(current,manual,mediaUrl); else showHome(manual);
+  if (current) showLesson(shown.lessons.find(lesson=>lesson.id===current.id),shown,mediaUrl); else showHome(shown);
   window.scrollTo(0,0);
 }
 q('.skip').addEventListener('click',(e)=>{e.preventDefault();main.focus();main.scrollIntoView();});

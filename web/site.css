@@ -33,6 +33,9 @@ h3 { font-size: 1.0625rem; line-height: 1.4; }
 .skip { position: absolute; top: 8px; left: 8px; z-index: 6; transform: translateY(-150%); padding: 10px 16px; background: var(--bar); }
 .skip:focus { transform: none; }
 .top { position: sticky; top: 0; z-index: 5; background: var(--bar); border-bottom: 1px solid var(--line); }
+.top-nav { display: flex; flex: 1; justify-content: space-between; align-items: center; gap: 8px; }
+.language-switch { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 640px) { .top-nav { flex-basis: 100%; } }
 .top-inner, main { max-width: 54rem; margin-inline: auto; padding-inline: var(--gutter); }
 .top-inner { min-height: 48px; padding-block: 2px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }

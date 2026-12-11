@@ -5,6 +5,7 @@ import {readFile,stat} from 'node:fs/promises';
 import {Script,runInNewContext} from 'node:vm';
 import {memoryBucket} from '../scripts/memory-r2.mjs';
 import worker from '../dist/server/index.js';
+const localeForUnits="globalThis.navigator={languages:['ru-RU']};\n"+await readFile(new URL('../web/locale.js',import.meta.url),'utf8')+'\n';
 const origin='https://manual.test';
 const own={
   'oai-authenticated-user-id':'test-site-author',
@@ -40,7 +41,7 @@ test('manual serves the shell, scripts and Russian starter lessons', async()=>{
 });
 async function catalogEditor(initial) {
   const source=await readFile(new URL('../web/app.js',import.meta.url),'utf8');
-  return runInNewContext(source.replace(/\ninitialize\(\);\s*$/,'')+'\nmanual=initial;({placeLesson,placeBlock,nextBlockId});',
+  return runInNewContext(localeForUnits+source.replace(/\ninitialize\(\);\s*$/,'')+'\nmanual=initial;({placeLesson,placeBlock,nextBlockId});',
     {q:()=>null,window:{addEventListener(){}},initial});
 }
 test('lesson placement changes only the requested block order',async()=>{
@@ -74,7 +75,7 @@ test('lesson save keeps the draft open until the author chooses to close',async(
   const initial={revision:'initial',sections:[{id:'block',title:'Блок'}],lessons:[lesson]};
   let saved=initial, fail=false, renders=0;
   const messages=[];
-  const editor=runInNewContext(source.replace(/\ninitialize\(\);\s*$/,'')+`
+  const editor=runInNewContext(localeForUnits+source.replace(/\ninitialize\(\);\s*$/,'')+`
 manual=initial;
 setBusy=(next)=>{busy=next;}; render=redraw; status=(...message)=>messages.push(message);
 ({begin,saveLesson,hasUnsavedLesson,getDraft:()=>draft});`,{
@@ -170,7 +171,7 @@ test('photos and GIFs animate in the page and return to the same thumbnail',asyn
       return this.motion={frames,finished,finish,cancel(){}};
     }
   });
-  const renderMedia=runInNewContext(source+'\nmediaBlock;',{
+  const renderMedia=runInNewContext(localeForUnits+source+'\nmediaBlock;',{
     document:{createElement:makeElement,querySelector:()=>makeElement('div')},
     window:{matchMedia:()=>({matches:false})}
   });
@@ -224,7 +225,7 @@ test('an offline database upgrade preserves existing lessons and media',async()=
   for (const oldVersion of [0,1]) {
     const changes=[];
     const request={result:{objectStoreNames:{contains:()=>oldVersion>0},createObjectStore:(name)=>changes.push(name)}};
-    const ready=runInNewContext(runtime+'\nopenLocalDb();',{
+    const ready=runInNewContext(localeForUnits+runtime+'\nopenLocalDb();',{
       LOCAL_SEED:{lessons:[]},
       indexedDB:{open(name,version){
         assert.equal(name,'BAKH Manual Offline v1');
@@ -257,7 +258,7 @@ test('contributor export writes new media and only serializes the saved lessons'
   const steps=[{title:'Шаг',body:'Текст',media:{key:'existing.gif'}},{title:'Ещё шаг',body:'Текст',media:{key:'new.png'}}];
   const lessons=[{id:'tutorial',section:'mechanics',title:'Урок',steps}];
   const state={sections,lessons,revision:'private',history:{undo:[{title:'Старый черновик'}]}};
-  const write=runInNewContext(code+'\nwriteProjectSnapshot;',{Blob});
+  const write=runInNewContext(localeForUnits+code+'\nwriteProjectSnapshot;',{Blob});
   const img=new Blob(['test'],{type:'image/png'});
   await assert.rejects(write(root,state,async()=>undefined),/new\.png/);
   assert.equal(output.size,0);
@@ -373,7 +374,7 @@ test('catalog history restores block order, lesson attachments and survives a fa
     {id:'lesson',section:'a',steps:[{media:{key:'original.gif'}}]}
   ]};
   let last=initial, rejectWrite=false;
-  const editor=runInNewContext(source.replace(/\ninitialize\(\);\s*$/,'')+`
+  const editor=runInNewContext(localeForUnits+source.replace(/\ninitialize\(\);\s*$/,'')+`
 manual=initial; canEdit=true;
 setBusy=(next)=>{busy=next;}; refreshCatalog=()=>{}; status=()=>{};
 ({deleteBlock,changeHistory,saveCatalog});`,{

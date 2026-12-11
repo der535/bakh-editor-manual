@@ -26,7 +26,7 @@ async function api(url, opts) {
   const res = await fetch(url, opts);
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(body.error || 'Не удалось выполнить запрос (' + res.status + ').');
+    throw new Error(body.error || tr('Не удалось выполнить запрос (%1).',res.status));
   }
   return res.json();
 }
@@ -56,18 +56,18 @@ function field(name, value, onInput, spec = {}) {
   return label;
 }
 function showEditor(current) {
-  main.append(heading(current ? 'Редактирование урока' : 'Новый урок',null,'Редактор курса'));
+  main.append(heading(current ? tr('Редактирование урока') : tr('Новый урок'),manualLanguage==='en' ? tr('Здесь редактируется русский оригинал урока.') : null,tr('Редактор курса')));
   const form = create('form','author lesson-author');
   form.id='lesson-editor';
   const settings = create('section','lesson-settings');
-  const settingsTitle = create('h2',null,'Настройки урока');
+  const settingsTitle = create('h2',null,tr('Настройки урока'));
   settingsTitle.id='lesson-settings-heading';
   settings.setAttribute('aria-labelledby',settingsTitle.id);
   const settingsGrid = create('div','lesson-settings-grid');
   const details = create('div','lesson-fields');
   details.append(
-    field('Название урока',draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}),
-    field('Краткое описание',draft.intro,(v)=>{draft.intro=v;},{max:360,placeholder:'Что получится в конце урока?'})
+    field(tr('Название урока'),draft.title,(v)=>{draft.title=v;},{required:true,id:'lesson-title',max:100}),
+    field(tr('Краткое описание'),draft.intro,(v)=>{draft.intro=v;},{max:360,placeholder:tr('Что получится в конце урока?')})
   );
   const lbl = create('label','field');
   const select = create('select');
@@ -75,18 +75,18 @@ function showEditor(current) {
     const op = create('option',null,title); op.value=id; select.append(op);
   }
   select.value=draft.section;
-  lbl.append(create('span','field-label','Блок'),select);
+  lbl.append(create('span','field-label',tr('Блок')),select);
   const position=create('select');
   position.id='lesson-position';
   const positionLabel=create('label','field');
-  positionLabel.append(create('span','field-label','Место в блоке'),position);
+  positionLabel.append(create('span','field-label',tr('Место в блоке')),position);
   const fillPositions=()=>{
     position.replaceChildren();
     for (const lesson of manual.lessons) {
       if (lesson.section!==draft.section || lesson.id===draft.id) continue;
-      const op=create('option',null,'Перед «'+lesson.title+'»');op.value=lesson.id;position.append(op);
+      const op=create('option',null,tr('Перед «%1»',lesson.title));op.value=lesson.id;position.append(op);
     }
-    const last=create('option',null,'В конце блока');last.value='';position.append(last);
+    const last=create('option',null,tr('В конце блока'));last.value='';position.append(last);
     position.value=draft.beforeId;
   };
   select.addEventListener('change',()=>{
@@ -103,11 +103,11 @@ function showEditor(current) {
   settings.append(settingsTitle,settingsGrid);
 
   const steps = create('section','lesson-steps');
-  const stepsTitle = create('h2',null,'Шаги урока');
+  const stepsTitle = create('h2',null,tr('Шаги урока'));
   stepsTitle.id='lesson-steps-heading';
   steps.setAttribute('aria-labelledby',stepsTitle.id);
   const stepsHead = create('header');
-  stepsHead.append(stepsTitle,create('p','hint','К каждому шагу можно прикрепить видео или изображение.'));
+  stepsHead.append(stepsTitle,create('p','hint',tr('К каждому шагу можно прикрепить видео или изображение.')));
   const stepList = create('div','step-editor-list');
   steps.append(stepsHead,stepList);
   draft.steps.forEach((s,i)=>{
@@ -115,33 +115,33 @@ function showEditor(current) {
     const number = i+1;
     const stepHeading = create('h3','step-heading');
     stepHeading.id='edit-step-'+number;
-    stepHeading.append(create('span',null,'Шаг'),' ',create('span','step-number',String(number).padStart(2,'0')));
+    stepHeading.append(create('span',null,tr('Шаг')),' ',create('span','step-number',String(number).padStart(2,'0')));
     card.setAttribute('aria-labelledby',stepHeading.id);
     const copy = create('div','step-copy');
     copy.append(
-      field('Заголовок',s.title,(v)=>{s.title=v;},{multi:true,rows:2,required:true,id:'step-title-'+number,max:120}),
-      field('Что делать',s.body,(v)=>{s.body=v;},{multi:true,required:true,max:10000})
+      field(tr('Заголовок'),s.title,(v)=>{s.title=v;},{multi:true,rows:2,required:true,id:'step-title-'+number,max:120}),
+      field(tr('Что делать'),s.body,(v)=>{s.body=v;},{multi:true,required:true,max:10000})
     );
     const attachment = create('section','step-attachment');
     const tools = create('div','inline-actions');
-    const picker = create('label','button file-button',s.media ? 'Заменить файл' : 'Загрузить файл');
+    const picker = create('label','button file-button',s.media ? tr('Заменить файл') : tr('Загрузить файл'));
     const input = create('input');
     input.type='file'; input.accept='video/mp4,video/webm,image/gif,image/png,image/jpeg,image/webp,.mp4,.webm,.gif,.png,.jpg,.jpeg,.webp';
-    input.setAttribute('aria-label',(s.media ? 'Заменить' : 'Загрузить')+' видео или изображение для шага '+number);
+    input.setAttribute('aria-label',tr(s.media ? 'Заменить видео или изображение для шага %1' : 'Загрузить видео или изображение для шага %1',number));
     input.addEventListener('change',()=>{ if (input.files[0]) upload(input.files[0],s); });
     picker.append(input); tools.append(picker);
     if (s.media?.type==='image/gif' && typeof openGifTrim==='function') {
-      tools.append(button('Обрезать GIF',(e)=>openGifTrim(s,e.currentTarget),'button gif-trim-trigger'));
+      tools.append(button(tr('Обрезать GIF'),(e)=>openGifTrim(s,e.currentTarget),'button gif-trim-trigger'));
     }
     if (s.media?.type.startsWith('video/') && typeof openVideoEditor==='function') {
-      tools.append(button('Редактировать видео',(e)=>openVideoEditor(s,e.currentTarget),'button video-editor-trigger'));
+      tools.append(button(tr('Редактировать видео'),(e)=>openVideoEditor(s,e.currentTarget),'button video-editor-trigger'));
     }
-    if (s.media) tools.append(button('Убрать файл',()=>{s.media=null;render();},'button subtle'));
-    attachment.append(create('h4',null,'Вложение'),tools,
-      create('p','hint',s.media ? (s.media.name || 'Медиа готово') : 'MP4, WebM, GIF, PNG, JPG или WebP. До '+maxMediaMiB+'\u00a0МиБ на файл.'));
+    if (s.media) tools.append(button(tr('Убрать файл'),()=>{s.media=null;render();},'button subtle'));
+    attachment.append(create('h4',null,tr('Вложение')),tools,
+      create('p','hint',s.media ? (s.media.name || tr('Медиа готово')) : tr('MP4, WebM, GIF, PNG, JPG или WebP. До %1 МиБ на файл.',maxMediaMiB)));
     if (s.media) {
-      attachment.append(field('Подпись к файлу',s.caption,(v)=>{s.caption=v;},{max:280}),
-        mediaBlock({...s.media,caption:s.caption},s.title || 'Медиа шага',mediaUrl(s.media.key)));
+      attachment.append(field(tr('Подпись к файлу'),s.caption,(v)=>{s.caption=v;},{max:280}),
+        mediaBlock({...s.media,caption:s.caption},s.title || tr('Медиа шага'),mediaUrl(s.media.key)));
     }
     card.append(stepHeading,copy,attachment);
     if (draft.steps.length > 1) {
@@ -150,30 +150,30 @@ function showEditor(current) {
         [draft.steps[i],draft.steps[i+offset]]=[draft.steps[i+offset],draft.steps[i]];
         render(); q('#step-title-'+(number+offset))?.focus();
       };
-      if (i > 0) order.append(button('Выше',()=>move(-1),'button subtle'));
-      if (i < draft.steps.length-1) order.append(button('Ниже',()=>move(1),'button subtle'));
-      order.append(button('Удалить шаг',()=>{draft.steps.splice(i,1);render();},'button subtle danger'));
+      if (i > 0) order.append(button(tr('Выше'),()=>move(-1),'button subtle'));
+      if (i < draft.steps.length-1) order.append(button(tr('Ниже'),()=>move(1),'button subtle'));
+      order.append(button(tr('Удалить шаг'),()=>{draft.steps.splice(i,1);render();},'button subtle danger'));
       card.append(order);
     }
     stepList.append(card);
   });
-  if (draft.steps.length < 30) steps.append(button('+ Добавить шаг',()=>{
+  if (draft.steps.length < 30) steps.append(button(tr('+ Добавить шаг'),()=>{
     draft.steps.push({title:'',body:'',media:null,caption:''}); render();
     q('#step-title-'+draft.steps.length)?.focus();
   }));
   const saveChanges = () => {
-    const save=create('button','button primary','Сохранить изменения');
+    const save=create('button','button primary',tr('Сохранить изменения'));
     save.type='submit';
     return save;
   };
   const headerSave=saveChanges();
   headerSave.setAttribute('form',form.id);
   actions.append(headerSave);
-  const close=create('button','button','Сохранить и закрыть');
+  const close=create('button','button',tr('Сохранить и закрыть'));
   close.type='submit';
   const footer = create('footer','edit-footer');
-  footer.append(button('Отмена',()=>{
-    if (hasUnsavedLesson() && !confirm('Отменить несохранённые правки в этом уроке?')) return;
+  footer.append(button(tr('Отмена'),()=>{
+    if (hasUnsavedLesson() && !confirm(tr('Отменить несохранённые правки в этом уроке?'))) return;
     draft=null; render();
     actions.querySelector('button')?.focus();
   },'button subtle'),close,saveChanges());
@@ -188,7 +188,7 @@ function showEditor(current) {
 }
 function beginBlock(section) {
   if (busy) return;
-  if (!section && manual.sections.length>=60) {status('Можно создать не больше 60 блоков.',true);return;}
+  if (!section && manual.sections.length>=60) {status(tr('Можно создать не больше 60 блоков.'),true);return;}
   blockDraft=section ? {...section,beforeId:nextBlockId(section)} : {id:'block-'+crypto.randomUUID(),title:'',icon:null,beforeId:''};
   render();
   q('#block-title').focus();
@@ -196,7 +196,7 @@ function beginBlock(section) {
 async function loadBlockIcon(file) {
   if (busy) return;
   if (!/\.(png|jpe?g|webp)$/i.test(file.name) || file.size<1 || file.size>1024*1024) {
-    status('Выбери PNG, JPG или WebP размером до 1 МиБ.',true);return;
+    status(tr('Выбери PNG, JPG или WebP размером до 1 МиБ.'),true);return;
   }
   setBusy(true);
   let image;
@@ -210,27 +210,27 @@ async function loadBlockIcon(file) {
     canvas.getContext('2d').drawImage(image,(64-width)/2,(64-height)/2,width,height);
     blockDraft.icon=canvas.toDataURL('image/png');
     render(); q('#block-icon').focus(); status('');
-  } catch {status('Не удалось открыть изображение. Попробуй другой файл.',true);}
+  } catch {status(tr('Не удалось открыть изображение. Попробуй другой файл.'),true);}
   finally {image?.close();setBusy(false);}
 }
 function showBlockEditor() {
   const existing=manual.sections.find((s)=>s.id===blockDraft.id);
-  main.append(heading(existing ? 'Редактирование блока' : 'Новый блок'));
+  main.append(heading(existing ? tr('Редактирование блока') : tr('Новый блок'),manualLanguage==='en' ? tr('Здесь редактируется название блока на русском.') : null));
   const form=create('form','author');
-  form.append(field('Название блока',blockDraft.title,(v)=>{blockDraft.title=v;},{required:true,id:'block-title',max:100}));
+  form.append(field(tr('Название блока'),blockDraft.title,(v)=>{blockDraft.title=v;},{required:true,id:'block-title',max:100}));
   const position=create('select');
   position.id='block-position';
   for (const section of manual.sections) {
     if (section.id===blockDraft.id) continue;
-    const option=create('option',null,'Перед «'+section.title+'»');option.value=section.id;position.append(option);
+    const option=create('option',null,tr('Перед «%1»',section.title));option.value=section.id;position.append(option);
   }
-  const last=create('option',null,'В конце каталога');last.value='';position.append(last);
+  const last=create('option',null,tr('В конце каталога'));last.value='';position.append(last);
   position.value=blockDraft.beforeId;
   position.addEventListener('change',()=>{blockDraft.beforeId=position.value;});
-  const label=create('label','field');label.append(create('span','field-label','Место в каталоге'),position);form.append(label);
+  const label=create('label','field');label.append(create('span','field-label',tr('Место в каталоге')),position);form.append(label);
   const tools=create('div','inline-actions');
   if (blockDraft.icon) tools.append(sectionIcon(blockDraft.icon));
-  const picker=create('label','button file-button',blockDraft.icon ? 'Заменить иконку' : 'Загрузить иконку');
+  const picker=create('label','button file-button',blockDraft.icon ? tr('Заменить иконку') : tr('Загрузить иконку'));
   const input=create('input');
   input.id='block-icon'; input.type='file'; input.accept='image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp';
   input.addEventListener('change',()=>{
@@ -239,11 +239,11 @@ function showBlockEditor() {
     if (file) loadBlockIcon(file);
   });
   picker.append(input); tools.append(picker);
-  if (blockDraft.icon) tools.append(button('Убрать иконку',()=>{blockDraft.icon=null;render();q('#block-icon').focus();},'button subtle'));
-  form.append(tools,create('p','hint','Иконка необязательна. PNG, JPG или WebP до 1 МиБ.'));
+  if (blockDraft.icon) tools.append(button(tr('Убрать иконку'),()=>{blockDraft.icon=null;render();q('#block-icon').focus();},'button subtle'));
+  form.append(tools,create('p','hint',tr('Иконка необязательна. PNG, JPG или WebP до 1 МиБ.')));
   const footer=create('div','edit-footer');
-  const save=create('button','button primary','Сохранить блок');
-  save.type='submit'; footer.append(save,button('Отмена',()=>{blockDraft=null;render();main.focus();},'button subtle'));
+  const save=create('button','button primary',tr('Сохранить блок'));
+  save.type='submit'; footer.append(save,button(tr('Отмена'),()=>{blockDraft=null;render();main.focus();},'button subtle'));
   form.append(footer);
   form.addEventListener('submit',(e)=>{e.preventDefault();saveBlock();});
   main.append(form);
@@ -260,31 +260,31 @@ function hasUnsavedLesson() {
 function upload(file, step) {
   if (busy) return;
   if (file.size < 1 || file.size > maxMedia) {
-    status('Выбери непустой файл размером до '+maxMediaMiB+' МиБ.',true);return;
+    status(tr('Выбери непустой файл размером до %1 МиБ.',maxMediaMiB),true);return;
   }
   const inferred = {mp4:'video/mp4',webm:'video/webm',gif:'image/gif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
   const type = inferred[file.name.split('.').at(-1).toLowerCase()];
-  if (!type) {status('Этот формат не поддерживается.',true);return;}
+  if (!type) {status(tr('Этот формат не поддерживается.'),true);return;}
   setBusy(true);
-  status('Загрузка файла…',false,true);
+  status(tr('Загрузка файла…'),false,true);
   const xhr = new XMLHttpRequest();
   xhr.open('POST','/api/media');
   xhr.responseType='json';
   xhr.setRequestHeader('Content-Type',type);
   xhr.setRequestHeader('X-Manual-Edit','1');
   xhr.upload.addEventListener('progress',(e)=>{
-    if (e.lengthComputable) status('Загрузка: ' + Math.round(100*e.loaded/e.total) + '%',false,true);
+    if (e.lengthComputable) status(tr('Загрузка: %1%',Math.round(100*e.loaded/e.total)),false,true);
   });
   xhr.onload = () => {
     setBusy(false);
     if (xhr.status===201 && xhr.response?.key) {
       step.media={...xhr.response,name:file.name.slice(0,120),caption:step.caption};
-      render(); status('Файл загружен. Сохрани урок, чтобы прикрепить его к шагу.');
+      render(); status(tr('Файл загружен. Сохрани урок, чтобы прикрепить его к шагу.'));
     } else {
-      status(xhr.response?.error || 'Файл не загрузился. Попробуй ещё раз.',true);
+      status(xhr.response?.error || tr('Файл не загрузился. Попробуй ещё раз.'),true);
     }
   };
-  xhr.onerror = () => {setBusy(false);status('Загрузка прервалась. Попробуй ещё раз.',true);};
+  xhr.onerror = () => {setBusy(false);status(tr('Загрузка прервалась. Попробуй ещё раз.'),true);};
   xhr.send(file);
 }
 async function saveLesson(closeEditor) {
@@ -293,7 +293,7 @@ async function saveLesson(closeEditor) {
   const item={id:draft.id, title:draft.title, intro:draft.intro, section:draft.section,steps:draft.steps.map((s)=>({
     title:s.title,body:s.body,media:s.media ? {...s.media,caption:s.caption} : null
   }))};
-  setBusy(true); status('Сохраняю урок…',false,true);
+  setBusy(true); status(tr('Сохраняю урок…'),false,true);
   try {
     if (snapshot!==savedLessonDraft) await saveCatalog(placeLesson(item,draft.beforeId));
     const route=lessonUrl(item.id);
@@ -307,10 +307,10 @@ async function saveLesson(closeEditor) {
         // Give a new lesson its URL without firing hashchange and closing the form.
         history.pushState(null,'',route);
         lastRoute=location.hash;
-        main.querySelector('h1').textContent='Редактирование урока';
+        main.querySelector('h1').textContent=tr('Редактирование урока');
       }
     }
-    status('Урок сохранён.');
+    status(tr('Урок сохранён.'));
   } catch(e) {status(e.message,true,true);}
   finally {setBusy(false);}
 }
@@ -361,7 +361,7 @@ async function changeHistory(direction) {
     });
     setBusy(false);
     refreshCatalog();
-    status(direction==='undo' ? 'Действие отменено.' : 'Действие повторено.');
+    status(direction==='undo' ? tr('Действие отменено.') : tr('Действие повторено.'));
   } catch(e) {setBusy(false);status(e.message,true,true);}
 }
 async function removeFromCatalog(lessons,sections,message) {
@@ -373,15 +373,15 @@ async function removeFromCatalog(lessons,sections,message) {
   } catch(e) {setBusy(false);status(e.message,true,true);}
 }
 function deleteLesson(lesson) {
-  if (busy || !confirm('Удалить урок «'+lesson.title+'»? Отмена: Ctrl+Z.')) return;
-  return removeFromCatalog(manual.lessons.filter((item)=>item.id!==lesson.id),manual.sections,'Урок удалён. Отменить: Ctrl+Z.');
+  if (busy || !confirm(tr('Удалить урок «%1»? Отмена: Ctrl+Z.',lesson.title))) return;
+  return removeFromCatalog(manual.lessons.filter((item)=>item.id!==lesson.id),manual.sections,tr('Урок удалён. Отменить: Ctrl+Z.'));
 }
 function deleteBlock(section) {
   const lessons=manual.lessons.filter((lesson)=>lesson.section!==section.id);
   const count=manual.lessons.length-lessons.length;
-  const details=count ? ' В этом блоке будет удалено уроков: '+count+'.' : '';
-  if (busy || !confirm('Удалить блок «'+section.title+'»?'+details+' Отмена: Ctrl+Z.')) return;
-  return removeFromCatalog(lessons,manual.sections.filter((item)=>item.id!==section.id),'Блок удалён. Отменить: Ctrl+Z.');
+  const details=count ? tr(' В этом блоке будет удалено уроков: %1.',count) : '';
+  if (busy || !confirm(tr('Удалить блок «%1»?%2 Отмена: Ctrl+Z.',section.title,details))) return;
+  return removeFromCatalog(lessons,manual.sections.filter((item)=>item.id!==section.id),tr('Блок удалён. Отменить: Ctrl+Z.'));
 }
 function nextBlockId(section) {
   const index=manual.sections.findIndex((s)=>s.id===section.id);
@@ -397,18 +397,18 @@ async function saveBlock() {
   if (busy) return;
   const {beforeId,...section}=blockDraft;
   const item={...section,title:section.title.trim()};
-  if (!item.title) {status('Введи название блока.',true);q('#block-title').focus();return;}
-  setBusy(true);status('Сохраняю блок…',false,true);
+  if (!item.title) {status(tr('Введи название блока.'),true);q('#block-title').focus();return;}
+  setBusy(true);status(tr('Сохраняю блок…'),false,true);
   try {
     await saveCatalog(manual.lessons,placeBlock(item,beforeId));
     blockDraft=null; render();
     main.querySelector(`[data-section="${item.id}"] .catalog-head button`)?.focus();
-    status('Блок сохранён.');
+    status(tr('Блок сохранён.'));
   } catch(e) {status(e.message,true,true);}
   finally {setBusy(false);}
 }
 async function saveMove(lessons,sections,message) {
-  setBusy(true);status('Сохраняю порядок…',false,true);
+  setBusy(true);status(tr('Сохраняю порядок…'),false,true);
   try {
     await saveCatalog(lessons,sections);
     render(true);
@@ -453,17 +453,17 @@ function insertionTarget(e,node,key,itemId,nextId) {
 }
 function catalogDelete(label,item,onDelete) {
   const control=button('×',()=>onDelete(item),'button subtle danger catalog-delete');
-  control.title=label;
-  control.setAttribute('aria-label',label+' «'+item.title+'»');
+  control.title=tr(label);
+  control.setAttribute('aria-label',tr(label)+': '+item.title);
   return control;
 }
 function enableCatalogEditing() {
   for (const group of main.querySelectorAll('.catalog-section')) {
     const section=manual.sections.find((s)=>s.id===group.dataset.section);
     const head=group.querySelector('.catalog-head');
-    if (manual.sections.length>1) head.querySelector('h2').prepend(catalogGrip(section,'block','Перетащи блок выше или ниже',group));
-    const edit=button('Редактировать блок',()=>beginBlock(section),'button subtle');
-    edit.setAttribute('aria-label','Редактировать блок «'+section.title+'»');
+    if (manual.sections.length>1) head.querySelector('h2').prepend(catalogGrip(section,'block',tr('Перетащи блок выше или ниже'),group));
+    const edit=button(tr('Редактировать блок'),()=>beginBlock(section),'button subtle');
+    edit.setAttribute('aria-label',tr('Редактировать блок «%1»',section.title));
     const tools=create('div','catalog-head-actions');
     tools.append(edit,catalogDelete('Удалить блок',section,deleteBlock));
     head.append(tools);
@@ -490,13 +490,13 @@ function enableCatalogEditing() {
       e.preventDefault();
       const {item,kind}=catalogDrag;
       endCatalogDrag();
-      if (kind==='block') saveMove(manual.lessons,placeBlock(item,target.beforeId),'Порядок блоков сохранён.');
+      if (kind==='block') saveMove(manual.lessons,placeBlock(item,target.beforeId),tr('Порядок блоков сохранён.'));
       else saveMove(placeLesson({...item,section:section.id},target.beforeId),manual.sections,
-        item.section===section.id ? 'Порядок уроков сохранён.' : 'Урок перемещён в «'+section.title+'».');
+        item.section===section.id ? tr('Порядок уроков сохранён.') : tr('Урок перемещён в «%1».',section.title));
     });
     for (const row of group.querySelectorAll('[data-lesson]')) {
       const lesson=manual.lessons.find((item)=>item.id===row.dataset.lesson);
-      row.prepend(catalogGrip(lesson,'lesson','Перетащи урок выше, ниже или в другой блок',row));
+      row.prepend(catalogGrip(lesson,'lesson',tr('Перетащи урок выше, ниже или в другой блок'),row));
       row.append(catalogDelete('Удалить урок',lesson,deleteLesson));
     }
   }
@@ -507,13 +507,13 @@ function render(keepScroll=false) {
   const current=getLesson();
   if (draft) {main.replaceChildren();showEditor(current);return;}
   if (blockDraft) {main.replaceChildren();showBlockEditor();return;}
-  if (canEdit && current) actions.append(button('Редактировать',()=>begin(current)));
+  if (canEdit && current) actions.append(button(tr('Редактировать'),()=>begin(current)));
   if (canEdit && !current) {
-    const addLesson=button('+ Новый урок',()=>begin(null),'button primary');
+    const addLesson=button(tr('+ Новый урок'),()=>begin(null),'button primary');
     addLesson.dataset.needsBlock='';
-    if (!manual.sections.length) addLesson.title='Сначала создай блок.';
-    actions.append(addLesson,button('+ Новый блок',()=>beginBlock(null)));
-    if (typeof exportForSite==='function') actions.append(button('Экспорт в проект',exportForSite,'button subtle'));
+    if (!manual.sections.length) addLesson.title=tr('Сначала создай блок.');
+    actions.append(addLesson,button(tr('+ Новый блок'),()=>beginBlock(null)));
+    if (typeof exportForSite==='function') actions.append(button(tr('Экспорт в проект'),exportForSite,'button subtle'));
   }
   renderReading(manual,current,mediaUrl);
   if (canEdit && !current) enableCatalogEditing();
@@ -522,7 +522,7 @@ function render(keepScroll=false) {
 }
 function navigate() {
   if (!manual) return;
-  if ((hasUnsavedLesson() || blockDraft) && (busy || !confirm('Покинуть редактор без сохранения?'))) {
+  if ((hasUnsavedLesson() || blockDraft) && (busy || !confirm(tr('Покинуть редактор без сохранения?')))) {
     history.replaceState(null,'',lastRoute || home()); return;
   }
   if (typeof closeGifTrim==='function') closeGifTrim();
@@ -531,6 +531,12 @@ function navigate() {
   main.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',navigate);
+window.addEventListener('bakh-language-change',()=>{
+  if (!manual) return;
+  const top=window.scrollY;
+  render(true);
+  window.scrollTo(0,top);
+});
 window.addEventListener('keydown',(e)=>{
   if (!canEdit || busy || draft || blockDraft || e.defaultPrevented || e.altKey || !(e.ctrlKey || e.metaKey)) return;
   if (e.target.closest?.('input,textarea,select,[contenteditable],dialog')) return;
@@ -551,8 +557,8 @@ async function initialize() {
     if (typeof localSave==='function' && data.history) editHistory=data.history;
     lastRoute=location.hash; render();
   } catch(e) {
-    main.replaceChildren(heading('Мануал BAKH','Не удалось загрузить уроки.'));
-    main.append(button('Попробовать ещё раз',initialize));
+    main.replaceChildren(heading(tr('Мануал BAKH'),tr('Не удалось загрузить уроки.')));
+    main.append(button(tr('Попробовать ещё раз'),initialize));
   }
 }
 initialize();
