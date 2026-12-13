@@ -1,4 +1,4 @@
-import {mkdir,readFile,writeFile,stat} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,stat,copyFile} from 'node:fs/promises';
 const pagesOnly=process.argv.includes('--pages');
 const offlineOnly=process.argv.includes('--offline');
 const html=await readFile('web/index.html','utf8');
@@ -6,10 +6,29 @@ const css=await readFile('web/site.css','utf8');
 const markUrl='data:image/png;base64,'+await readFile('web/mark.png','base64');
 const seed=JSON.parse(await readFile('content/manual.json','utf8'));
 const mediaKeys=[...new Set(seed.lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])))];
+const originals=Object.create(null);
+const publishedMedia=Object.create(null);
+async function checkedAsset(path,{optional=false}={}){
+  let file;
+  try { file=await stat(path); }
+  catch(error) { if(optional && error.code==='ENOENT') return false; throw error; }
+  if(!file.isFile() || !file.size || file.size>100*1024*1024) throw Error('Пустое или слишком большое вложение: '+path);
+  return true;
+}
+if(!offlineOnly) await mkdir('docs/media',{recursive:true});
 for (const key of mediaKeys) {
   if (!/^[a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp)$/.test(key)) throw Error('Недопустимое имя вложения: '+key);
-  const file=await stat('docs/media/'+key);
-  if (!file.isFile() || !file.size || file.size>100*1024*1024) throw Error('Пустое или слишком большое вложение: '+key);
+  const isGif=key.endsWith('.gif');
+  const source='content/media/'+key;
+  const legacy='docs/media/'+key;
+  const original=isGif && await checkedAsset(source,{optional:true}) ? source : legacy;
+  await checkedAsset(original);
+  originals[key]=original;
+  const webp=isGif ? key.slice(0,-4)+'.webp' : '';
+  const published=webp && !mediaKeys.includes(webp) && await checkedAsset('docs/media/'+webp,{optional:true}) ? webp : key;
+  publishedMedia[key]='media/'+published;
+  // Newly authored animations work without additional tools; a checked WebP can be supplied later.
+  if(!offlineOnly && published===key && original!==legacy) await copyFile(original,legacy);
 }
 const reader=await readFile('web/reader.js','utf8');
 const locale=await readFile('web/locale.js','utf8');
@@ -83,8 +102,7 @@ async function authorRuntime(){
 }
 if (!offlineOnly) {
   await mkdir('docs',{recursive:true});
-  const media=Object.fromEntries(mediaKeys.map(key=>[key,'media/'+key]));
-  await writeFile('docs/index.html',replace(publishedTemplate(),dataSlot,jsonForHtml({...seed,media})));
+  await writeFile('docs/index.html',replace(publishedTemplate(),dataSlot,jsonForHtml({...seed,media:publishedMedia})));
   await writeFile('docs/.nojekyll','');
   console.log('Готово: docs/index.html');
 }
@@ -95,6 +113,7 @@ if (!pagesOnly) {
     '<title>BAKH · Мануал редактора</title>','<title>BAKH · Мануал редактора (офлайн)</title>');
   await writeFile('BAKH-Manual.html',pack(markup,[locale,reader,
     'const LOCAL_SEED = '+jsonForHtml(seed)+';',
+    'const LOCAL_MEDIA = '+jsonForHtml(originals)+';',
     'const LOCAL_LESSON_COPYEDIT = '+jsonForHtml(JSON.parse(await readFile('content/local-proofreading-2026-12-11.json','utf8')))+';',
     await authorRuntime()
   ]));

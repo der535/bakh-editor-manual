@@ -7,7 +7,8 @@ const types={html:'text/html; charset=utf-8',mp4:'video/mp4',webm:'video/webm',g
 createServer(async(req,res)=>{
   const path=req.url.split('?')[0];
   const media=/^\/(?:docs\/)?media\/([a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp))$/.exec(path);
-  const file=media ? 'docs/media/'+media[1] :
+  const source=!reader && /^\/content\/media\/([a-z0-9][a-z0-9-]{0,119}\.gif)$/.exec(path);
+  const file=source ? 'content/media/'+source[1] : media ? 'docs/media/'+media[1] :
     path==='/' || path==='/index.html' ? (reader?'docs/index.html':'BAKH-Manual.html') : null;
   if (!file || !['GET','HEAD'].includes(req.method)) {res.writeHead(404).end();return;}
   let size;

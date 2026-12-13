@@ -1,8 +1,7 @@
 
 const LOCAL_DB_NAME = 'BAKH Manual Offline v1';
 const localMediaUrls = new Map();
-const bundledMedia = new Set(LOCAL_SEED.lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
-const localRepoMedia = key => bundledMedia.has(key) ? 'docs/media/'+key : undefined;
+const localRepoMedia = key => Object.hasOwn(LOCAL_MEDIA,key) ? LOCAL_MEDIA[key] : undefined;
 async function localMediaBlob(key) {
   const stored=await localGet('media',key);
   if (stored instanceof Blob) return stored;

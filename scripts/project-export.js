@@ -5,22 +5,28 @@ async function writeProjectSnapshot(root,{sections,lessons},getBlob) {
   const assets=await docs.getDirectoryHandle('media',{create:true});
   const refs=new Set(lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
   const pending=[];
+  let originalGifs;
   for (const key of refs) {
     if (!/^[a-z0-9][a-z0-9-]{0,119}\.(mp4|webm|gif|png|jpg|webp)$/.test(key)) throw Error(tr('Недопустимое имя вложения: %1',key));
-    try {
-      const existing=await (await assets.getFileHandle(key)).getFile();
-      if (existing.size>0 && existing.size<=100*1024*1024) continue;
-    } catch (error) { if (error.name!=='NotFoundError') throw error; }
+    const isGif=key.endsWith('.gif');
+    const target=isGif ? (originalGifs ??= await content.getDirectoryHandle('media',{create:true})) : assets;
+    if (await validExisting(target,key) || (isGif && await validExisting(assets,key))) continue;
     const blob=await getBlob(key);
     if (!(blob instanceof Blob) || !blob.size || blob.size>100*1024*1024) throw Error(tr('Не найдено подходящее вложение: %1',key));
-    pending.push([key,blob]);
+    pending.push([target,key,blob]);
+  }
+  async function validExisting(dir,key) {
+    try {
+      const file=await (await dir.getFileHandle(key)).getFile();
+      return file.size>0 && file.size<=100*1024*1024;
+    } catch(error) { if(error.name!=='NotFoundError') throw error; return false; }
   }
   async function write(file,value) {
     const output=await file.createWritable();
     try { await output.write(value); await output.close(); }
     catch (error) { await output.abort().catch(()=>{}); throw error; }
   }
-  for(const [key,blob] of pending) await write(await assets.getFileHandle(key,{create:true}),blob);
+  for(const [target,key,blob] of pending) await write(await target.getFileHandle(key,{create:true}),blob);
   // The saved catalog contains only current lessons, not browser revisions or Undo drafts.
   await write(catalog,JSON.stringify({sections,lessons},null,2)+'\n');
 }

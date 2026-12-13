@@ -127,6 +127,13 @@ test('offline file contains the current course and authoring controls',async()=>
   const offline=await readFile(new URL('../BAKH-Manual.html',import.meta.url),'utf8');
   const seed=JSON.parse(await readFile(new URL('../content/manual.json',import.meta.url),'utf8'));
   assert.deepEqual(JSON.parse(offline.match(/^const LOCAL_SEED = (.*);$/m)[1]),seed);
+  const sources=JSON.parse(offline.match(/^const LOCAL_MEDIA = (.*);$/m)[1]);
+  const keys=new Set(seed.lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
+  assert.deepEqual(new Set(Object.keys(sources)),keys);
+  for (const [key,path] of Object.entries(sources)) {
+    assert.ok(path==='docs/media/'+key || (key.endsWith('.gif') && path==='content/media/'+key));
+    assert.ok((await stat(new URL('../'+path,import.meta.url))).size);
+  }
   assert.doesNotThrow(()=>new Script(offline.match(/<script>\n([\s\S]*?)\n<\/script>/)[1]));
   assert.match(offline,/\+ Новый урок/);
   assert.match(offline,/\+ Новый блок/);
@@ -147,7 +154,11 @@ test('GitHub Pages build contains the shared catalog and every attachment, witho
   const keys=new Set(data.lessons.flatMap(l=>l.steps.flatMap(s=>s.media?[s.media.key]:[])));
   assert.deepEqual(new Set(Object.keys(media)),keys);
   for (const key of keys) {
-    assert.equal(media[key],'media/'+key);
+    const published=media[key];
+    assert.ok(published==='media/'+key || (key.endsWith('.gif') && published==='media/'+key.slice(0,-4)+'.webp'));
+    if(published.endsWith('.webp') && key.endsWith('.gif')){
+      assert.ok((await stat(new URL('../content/media/'+key,import.meta.url))).size);
+    }
     assert.ok((await stat(new URL('../docs/'+media[key],import.meta.url))).size);
   }
   assert.match(html,/\.top \{ position: sticky; top: 0;/);
@@ -250,22 +261,28 @@ test('contributor export writes new media and only serializes the saved lessons'
     if (key==='existing.gif' || create) return file(key,42);
     const error=Error(key); error.name='NotFoundError'; throw error;
   }};
+  const originals={async getFileHandle(key,{create=false}={}){
+    if (create) return file('original:'+key,42);
+    const error=Error(key); error.name='NotFoundError'; throw error;
+  }};
   const root={async getDirectoryHandle(name){
-    if (name==='content') return {getFileHandle:async()=>file('manual.json',1)};
+    if (name==='content') return {getFileHandle:async()=>file('manual.json',1),getDirectoryHandle:async()=>originals};
     assert.equal(name,'docs');return {getDirectoryHandle:async()=>assetDir};
   }};
   const sections=[{id:'mechanics',title:'Механики'}];
-  const steps=[{title:'Шаг',body:'Текст',media:{key:'existing.gif'}},{title:'Ещё шаг',body:'Текст',media:{key:'new.png'}}];
+  const steps=[{title:'Один',body:'Первый',media:{key:'existing.gif'}},{title:'Два',body:'Второй',media:{key:'new.png'}},{title:'Три',body:'Третий',media:{key:'new.gif'}}];
   const lessons=[{id:'tutorial',section:'mechanics',title:'Урок',steps}];
   const state={sections,lessons,revision:'private',history:{undo:[{title:'Старый черновик'}]}};
   const write=runInNewContext(localeForUnits+code+'\nwriteProjectSnapshot;',{Blob});
   const img=new Blob(['test'],{type:'image/png'});
   await assert.rejects(write(root,state,async()=>undefined),/new\.png/);
   assert.equal(output.size,0);
-  await write(root,state,async key=>{assert.equal(key,'new.png');return img;});
+  const gif=new Blob(['gif'],{type:'image/gif'});
+  await write(root,state,async key=>({ 'new.png':img,'new.gif':gif }[key]));
   assert.equal(output.get('new.png'),img);
+  assert.equal(output.get('original:new.gif'),gif);
   assert.deepEqual(JSON.parse(output.get('manual.json')),{sections,lessons});
-  assert.deepEqual([...output.keys()],['new.png','manual.json']);
+  assert.deepEqual([...output.keys()],['new.png','original:new.gif','manual.json']);
   steps.at(-1).media.key='../outside.png';
   await assert.rejects(write(root,state,async()=>img),/Недопустимое имя/);
 });
