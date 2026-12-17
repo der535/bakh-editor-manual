@@ -102,7 +102,7 @@ function lessonCopyEdits(lessons, entries) {
 }
 
 function applyLocalLessonCopyedit(db) {
-  const marker = 'lesson-copyedit:2026-12-11';
+  const marker = 'lesson-copyedit:2026-12-17';
   return new Promise((resolve, reject) => {
     const tx = db.transaction('manual', 'readwrite');
     const store = tx.objectStore('manual');

@@ -114,7 +114,7 @@ if (!pagesOnly) {
   await writeFile('BAKH-Manual.html',pack(markup,[locale,reader,
     'const LOCAL_SEED = '+jsonForHtml(seed)+';',
     'const LOCAL_MEDIA = '+jsonForHtml(originals)+';',
-    'const LOCAL_LESSON_COPYEDIT = '+jsonForHtml(JSON.parse(await readFile('content/local-proofreading-2026-12-11.json','utf8')))+';',
+    'const LOCAL_LESSON_COPYEDIT = '+jsonForHtml((await Promise.all(['2026-12-11','2026-12-17'].map(async date=>JSON.parse(await readFile('content/local-proofreading-'+date+'.json','utf8'))))).flat())+';',
     await authorRuntime()
   ]));
   console.log('Готово: BAKH-Manual.html');

@@ -73,6 +73,10 @@
         "5kdoll": [
           "Jump to an exact tick",
           "In the time field next to Play, type 96 and press Enter."
+        ],
+        "163rtsh": [
+          "Zoom by dragging",
+          "Over the timeline or keyframe panel, hold Ctrl + Alt and drag left or right with the left mouse button. You can also hold Ctrl and drag with the middle mouse button."
         ]
       }
     },
@@ -109,6 +113,14 @@
         "1emhokz": [
           "Save and leave",
           "Press Esc, then choose Save and leave."
+        ],
+        "1ft0tis": [
+          "Set the music offset",
+          "Some MP3s start with a short silence. To line up tick zero with the start of the music, move the playhead to where the music begins. Right-click the current time field and choose Level timing → Set music offset."
+        ],
+        "15xqdyp": [
+          "Set the finish",
+          "Move the playhead to where the level should end. Right-click the current time field and choose Level timing → Set finish here. You can drag the finish marker later."
         ]
       }
     },
@@ -162,6 +174,10 @@
         "text": "Work with keyframes"
       },
       "steps": {
+        "695588": [
+          "Filter curves",
+          "Click a field's name in the Inspector to show only its curve. If you select a keyframe in the graph instead, the Inspector underlines its field and leaves the other curves visible."
+        ],
         "7ri2x2": [
           "Set the first keyframe",
           "1. Select the square on the timeline.\n2. Put the playhead at the start of the clip.\n3. In the Inspector, open Transform → Position and click the button to the right of X. A diamond appears on that row. It stores the square's current X position."
@@ -201,6 +217,30 @@
         "umcwbm": [
           "Move several Bézier handles",
           "Select multiple keyframes, then hold Shift while dragging to move several handles at once."
+        ],
+        "1l826h1": [
+          "Make your first animation",
+          "Select the clip and move the playhead to its start. Under Inspector → Transform → Position, click the diamond next to X to save the starting position. Move the playhead forward and change X. A second keyframe appears at the new tick."
+        ],
+        "no9vxc": [
+          "Play it back",
+          "Return the playhead to the first keyframe and press Space. The object moves from one position to the other."
+        ],
+        "ra2zyp": [
+          "Interpolation",
+          "The two keyframes set the positions. Interpolation determines how the object moves between them. The animation uses Linear interpolation for now, so X changes at a constant rate.\n\nUse the curve icon next to Duration to open the graph, then select a keyframe. Change its interpolation from the context menu or with a shortcut:\nF6 (Linear): the value changes at a constant rate.\nF7 (Bezier): use the curve handles to control how the motion speeds up or slows down.\nF8 (Hold): the value stays the same until the next keyframe, then jumps."
+        ],
+        "f0foyz": [
+          "Adjust a Bezier handle",
+          "Drag the tip of a Bezier handle. The keyframe stays put, but the curve between the keyframes changes shape. The steeper the curve, the faster the value changes."
+        ],
+        "10k5wmf": [
+          "Add another keyframe",
+          "Move the playhead to a new point inside the clip and change X. To add a keyframe without changing the value, click the diamond next to X at a tick that doesn't already have a keyframe."
+        ],
+        "mp1epi": [
+          "Animate the Y position",
+          "Add keyframes to Position Y the same way you added them to X. Change Y to move the object up or down. The X keyframes still control its horizontal motion."
         ]
       }
     },
@@ -237,6 +277,14 @@
         "uv8d13": [
           "Work with the insertion marker",
           "An insertion marker anchors the composition to a specific moment inside the clip, not to its start.\n\nFor the laser, we want the chosen tick to be when the beam hits the wall.\n\nFollow the video. In the creation window, set the center to the bottom of the laser: Y = -4.5. Now the center is where the beam starts, which makes copies easier to place. The camera is 9 units tall. Half of that is 4.5; the minus sign puts the point below the camera center at Y = 0.\n\nCheck Move markers from selected range to move the insertion marker into the composition."
+        ],
+        "1r2un6z": [
+          "Edit a composition",
+          "The second cube I copied disappears before it leaves the camera view. Double-click the composition to open it, then extend the cube's clip on the composition timeline."
+        ],
+        "15xfvce": [
+          "Drag compositions from the list",
+          "Open the Composition tab, select the compositions you want, and drag them onto the timeline. This lets you add several instances at once."
         ]
       }
     },
@@ -378,6 +426,50 @@
           "Pin a field to the timeline",
           "Pin an individual field to the timeline to keep it within reach."
         ]
+      }
+    },
+    "lesson-22b8f480-d07b-42ff-8063-09545757c1ee": {
+      "steps": {
+        "9dlszd": [
+          "What is a track?",
+          "A track is a row of clips on the timeline. Track order determines how objects overlap in the Scene."
+        ],
+        "12yagca": [
+          "Create a track by dragging",
+          "Drag a clip into the empty area below the last track. When you drop the clip, the editor creates a new track for it."
+        ],
+        "1rj60yo": [
+          "Hide or lock a track",
+          "Look for the eye and lock icons to the left of the timeline. The eye hides the track's objects in the Scene. The lock prevents edits to clips on that track."
+        ],
+        "1kwlqpo": [
+          "Add tracks from the menu",
+          "Right-click an empty area of the track list and choose Add Tracks. Enter how many you want (at least one), then press Enter.\n\nTo insert tracks next to an existing one, right-click that track and choose Insert Track Above or Insert Track Below. Enter the number the same way."
+        ],
+        "1uh5wvg": [
+          "Move clips between tracks",
+          "Select a clip and press ↑ or ↓ to move it to the neighboring track. Hold Shift to move it three tracks per keypress."
+        ]
+      },
+      "title": {
+        "source": "1v7fofc",
+        "text": "Working with tracks"
+      }
+    },
+    "lesson-ed31642a-1738-47b6-93f1-5562652d70b5": {
+      "steps": {
+        "nx5i4a": [
+          "Snap clips and keyframes",
+          "Hold Shift while dragging a clip or keyframe to snap to nearby targets. For example, you can line a clip up with another clip's edge, or a keyframe with another keyframe. Without Shift, dragging follows the Grid setting."
+        ],
+        "1cfey9": [
+          "Set the grid spacing",
+          "A tick is a unit of time on BAKH's musical timeline. There are 96 ticks in a beat and 384 in a four-beat bar. At 120 BPM a beat takes half a second, so 192 ticks take 1 second. At 60 BPM those same 192 ticks take 2 seconds.\n\nUse the Grid menu to set the snapping interval:\nStep: one beat (96 ticks).\n1/4: a quarter of a beat (24 ticks).\n1/48: 2 ticks.\nNone: round to the nearest whole tick."
+        ]
+      },
+      "title": {
+        "source": "ckotkq",
+        "text": "Snapping and the grid"
       }
     }
   }
