@@ -101,8 +101,7 @@ function lessonCopyEdits(lessons, entries) {
   return changed ? next : lessons;
 }
 
-function applyLocalLessonCopyedit(db) {
-  const marker = 'lesson-copyedit:2026-12-17';
+function applyLocalLessonCopyedit(db,marker,entries) {
   return new Promise((resolve, reject) => {
     const tx = db.transaction('manual', 'readwrite');
     const store = tx.objectStore('manual');
@@ -115,7 +114,7 @@ function applyLocalLessonCopyedit(db) {
       pending.onsuccess = () => {
         const previous = pending.result;
         if (!previous?.lessons) return;
-        const lessons = lessonCopyEdits(previous.lessons, LOCAL_LESSON_COPYEDIT);
+        const lessons = lessonCopyEdits(previous.lessons, entries);
         if (lessons === previous.lessons) return;
         const before = {sections: previous.sections ?? LOCAL_SEED.sections, lessons: previous.lessons};
         const history = {undo: [...(previous.history?.undo ?? []).slice(-19), before], redo: []};
@@ -128,7 +127,8 @@ function applyLocalLessonCopyedit(db) {
 async function localApi(url) {
   if(url!=='/api/manual') throw Error(tr('Эта операция недоступна офлайн.'));
   const db=await openLocalDb();
-  await applyLocalLessonCopyedit(db);
+  await applyLocalLessonCopyedit(db,'lesson-copyedit:2026-12-17',LOCAL_LESSON_COPYEDIT);
+  await applyLocalLessonCopyedit(db,'lesson-copyedit:no-em-dashes',LOCAL_DASH_COPYEDIT);
   const data=await localGet('manual','current') ?? {revision:'initial',...structuredClone(LOCAL_SEED)};
   await loadLocalMedia(data.lessons);
   return {sections:structuredClone(LOCAL_SEED.sections),...data,canEdit:true};

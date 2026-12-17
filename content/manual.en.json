@@ -285,6 +285,14 @@
         "15xfvce": [
           "Drag compositions from the list",
           "Open the Composition tab, select the compositions you want, and drag them onto the timeline. This lets you add several instances at once."
+        ],
+        "w60x7d": [
+          "What's a composition?",
+          "A composition is a reusable group of objects. Edit the original and all its instances update."
+        ],
+        "8y513": [
+          "Work with the insertion marker",
+          "An insertion marker anchors the composition to a specific moment inside the clip, not to its start.\n\nFor the laser, we want the chosen tick to be when the beam hits the wall.\n\nFollow the video. In the creation window, set the center to the bottom of the laser: Y = -4.5. Now the center is where the beam starts, which makes copies easier to place. The camera is 9 units tall. Half of that is 4.5; the minus sign puts the point below the camera center at Y = 0.\n\nCheck Move markers from selected range to move the insertion marker into the composition."
         ]
       }
     },
@@ -309,6 +317,10 @@
         "1ucaho4": [
           "Polygon collider",
           "Click Edit collider to change its shape. Drag points with the left mouse button, or click an edge to add a point. Right-click a point to remove it. Keep at least three points.\n\nEdge Collider limits collisions to the outline. It won't push the player out of the interior."
+        ],
+        "1h51d0g": [
+          "What the fields do",
+          "1. Size X and Y set the collider size.\n2. Offset X and Y move the collider relative to the object's center.\n3. Trigger lets the player pass through without a physical collision.\n4. Dangerous deals damage on contact.\n5. One Way Platform catches the player from above and lets them jump through from below.\n6. Carry Player moves a player who is standing on a moving collider.\n7. Transfer Boost passes momentum to the player when they stop touching the collider."
         ]
       }
     },
@@ -337,6 +349,10 @@
         "11jj43a": [
           "Set the color",
           "Click the color field and pick a tint.\n\nBlend mode controls how the sprite mixes with what's behind it. Try a few modes and compare them."
+        ],
+        "s99xbg": [
+          "Set up the image",
+          "Pixels per unit is how many image pixels fit in one scene unit. The preview shows how much space the sprite will take up after you click Set native size.\n\nFilter mode sets how the image is sampled. Point keeps hard pixel edges; Bilinear smooths them. Trilinear looks the same as Bilinear here."
         ]
       }
     },
@@ -375,6 +391,10 @@
           "Click the question mark in the top-left corner to see the available functions and what they do."
         ],
         "cs8hbq": [
+          "Use expressions in keyframes",
+          "Expressions work in keyframes too. Right-click the selected keyframe and choose Edit Value. Change the keyframe's value in the first tab, or enter an expression in the second."
+        ],
+        "r4fsc9": [
           "Use expressions in keyframes",
           "Expressions work in keyframes too. Right-click the selected keyframe and choose Edit Value. Change the keyframe's value in the first tab, or enter an expression in the second."
         ]
@@ -425,6 +445,10 @@
         "1yctbes": [
           "Pin a field to the timeline",
           "Pin an individual field to the timeline to keep it within reach."
+        ],
+        "11r57w": [
+          "Use a global variable for position",
+          "In the example, I created a square and entered global.Variable3 in its expression field.\n\nThe global prefix gives you access to global variables. Variable3 is the variable's name. You can rename it in the Variables tab."
         ]
       }
     },
@@ -449,6 +473,10 @@
         "1uh5wvg": [
           "Move clips between tracks",
           "Select a clip and press ↑ or ↓ to move it to the neighboring track. Hold Shift to move it three tracks per keypress."
+        ],
+        "vtr6xk": [
+          "What is a track?",
+          "A track is a row of clips on the timeline. Track order determines how objects overlap in the Scene."
         ]
       },
       "title": {
@@ -463,6 +491,14 @@
           "Hold Shift while dragging a clip or keyframe to snap to nearby targets. For example, you can line a clip up with another clip's edge, or a keyframe with another keyframe. Without Shift, dragging follows the Grid setting."
         ],
         "1cfey9": [
+          "Set the grid spacing",
+          "A tick is a unit of time on BAKH's musical timeline. There are 96 ticks in a beat and 384 in a four-beat bar. At 120 BPM a beat takes half a second, so 192 ticks take 1 second. At 60 BPM those same 192 ticks take 2 seconds.\n\nUse the Grid menu to set the snapping interval:\nStep: one beat (96 ticks).\n1/4: a quarter of a beat (24 ticks).\n1/48: 2 ticks.\nNone: round to the nearest whole tick."
+        ],
+        "1jo9fqe": [
+          "Snap clips and keyframes",
+          "Hold Shift while dragging a clip or keyframe to snap to nearby targets. For example, you can line a clip up with another clip's edge, or a keyframe with another keyframe. Without Shift, dragging follows the Grid setting."
+        ],
+        "e3py4d": [
           "Set the grid spacing",
           "A tick is a unit of time on BAKH's musical timeline. There are 96 ticks in a beat and 384 in a four-beat bar. At 120 BPM a beat takes half a second, so 192 ticks take 1 second. At 60 BPM those same 192 ticks take 2 seconds.\n\nUse the Grid menu to set the snapping interval:\nStep: one beat (96 ticks).\n1/4: a quarter of a beat (24 ticks).\n1/48: 2 ticks.\nNone: round to the nearest whole tick."
         ]

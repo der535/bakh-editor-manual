@@ -59,6 +59,10 @@ test('all catalog lessons and steps have current English translations',()=>{
   for(const [i,lesson] of russian.lessons.entries()){
     const translated=english.lessons[i];
     assert.notEqual(translated.title,lesson.title,lesson.id);
+    for (const edition of [lesson,translated]) {
+      const text=[edition.title,edition.intro,...edition.steps.flatMap(step=>[step.title,step.body,step.media?.caption])];
+      assert.doesNotMatch(text.join(' '),/[—–]/,lesson.id);
+    }
     for(const [j,step] of lesson.steps.entries()){
       const localized=translated.steps[j];
       assert.notEqual(localized,step,lesson.id+': '+step.title);

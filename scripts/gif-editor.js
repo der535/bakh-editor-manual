@@ -179,7 +179,7 @@ async function openGifTrim(step, trigger) {
       end.setAttribute('aria-valuemax',total);
       end.setAttribute('aria-valuenow',last+1);
       end.setAttribute('aria-valuetext',tr('%1, кадр %2',endTime,last+1));
-      info.textContent = tr('Останется %1 · Кадры %2–%3 из %4',fmt(offsets[last+1]-offsets[first]),first+1,last+1,total);
+      info.textContent = tr('Останется %1 · Кадры с %2 по %3 из %4',fmt(offsets[last+1]-offsets[first]),first+1,last+1,total);
       apply.disabled = first===0 && last===total-1;
     }
     function change(kind, value) {

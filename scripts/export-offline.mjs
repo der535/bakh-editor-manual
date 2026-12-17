@@ -115,6 +115,7 @@ if (!pagesOnly) {
     'const LOCAL_SEED = '+jsonForHtml(seed)+';',
     'const LOCAL_MEDIA = '+jsonForHtml(originals)+';',
     'const LOCAL_LESSON_COPYEDIT = '+jsonForHtml((await Promise.all(['2026-12-11','2026-12-17'].map(async date=>JSON.parse(await readFile('content/local-proofreading-'+date+'.json','utf8'))))).flat())+';',
+    'const LOCAL_DASH_COPYEDIT = '+jsonForHtml(JSON.parse(await readFile('content/local-proofreading-no-em-dashes.json','utf8')))+';',
     await authorRuntime()
   ]));
   console.log('Готово: BAKH-Manual.html');
